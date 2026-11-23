@@ -1,0 +1,234 @@
+@use '../../../styles/motifs' as m;
+
+// The page is phone-first (NFR-3). On a wider screen it stays a column and
+// centres, because the storybook reads as a narrow page by design.
+.home {
+  display: block;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--color-bg);
+  min-height: 100dvh;
+}
+
+// -- header ----------------------------------------------------------------
+.home__header { padding-bottom: 30px; }
+
+.home__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 26px;
+}
+
+.home__brandmark {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--strawberry-ink);
+}
+
+.home__scene {
+  margin: 0 auto;
+  width: 240px;
+  height: 260px;
+  @include m.arched-window();
+  @include m.art-placeholder();
+}
+
+// -- the language switch ---------------------------------------------------
+.langswitch {
+  display: flex;
+  gap: 2px;
+  background: #fff;
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.langswitch__opt {
+  border: 0;
+  cursor: pointer;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: #6b5d55;
+  font: 700 11px var(--font-body);
+
+  &--on {
+    background: var(--strawberry);
+    color: #fff;
+  }
+}
+
+// -- opening ---------------------------------------------------------------
+.home__opening {
+  padding: 18px 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+
+.home__once {
+  font-size: 28px;
+  color: var(--strawberry-deep);
+  transform: rotate(-3deg);
+}
+
+.home__when {
+  font: 500 15px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.home__turn {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-neutral-600);
+  margin-top: 22px;
+}
+
+// -- countdown -------------------------------------------------------------
+.countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 14px 22px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.countdown__part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown__value {
+  font: 400 30px var(--font-heading);
+  color: var(--strawberry);
+  // the seconds change every tick; a fixed advance stops the row jittering
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__unit {
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--color-neutral-700);
+}
+
+// -- chapters --------------------------------------------------------------
+.home__chapters {
+  padding: 28px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 22px 20px;
+}
+
+.chapter__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.chapter__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chapter__kicker {
+  font-size: 20px;
+  color: var(--strawberry-deep);
+}
+
+.chapter__art {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  white-space: pre-line;
+  font-size: 8px;
+  @include m.art-placeholder(#f6e2de, #efd5d0);
+  color: #8a5a55;
+}
+
+.chapter__desc {
+  margin: 0;
+  font: 500 15px/1.45 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.chapter__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+// -- the arcade card -------------------------------------------------------
+.arcade {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.arcade__kicker {
+  font-size: 20px;
+  color: var(--strawberry-accent);
+}
+
+.arcade__desc {
+  margin: 0;
+  font: 500 15px/1.45 var(--font-body);
+  opacity: 0.85;
+}
+
+// The strip runs off the right edge on purpose: it reads as "there is more".
+.arcade__strip {
+  display: flex;
+  gap: 8px;
+  overflow: hidden;
+  margin: 4px -22px 0 0;
+}
+
+.arcade__tile {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  background: #3a332f;
+  padding: 10px;
+  display: flex;
+  align-items: flex-end;
+  font: 600 12px/1.2 var(--font-body);
+}
+
+// -- footer ----------------------------------------------------------------
+.home__footer {
+  padding: 30px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.home__brand {
+  font: 400 18px var(--font-heading);
+  color: var(--strawberry-deep);
+}
+
+.home__footnote {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-neutral-700);
+}

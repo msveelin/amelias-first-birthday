@@ -1,0 +1,57 @@
+// ===========================================================================
+// Signature motifs — gingham, the scalloped edge, the arched window and the
+// tilted keepsake card. These four carry the storybook look; everything else
+// is ordinary layout (design handoff, "Signature motifs").
+// ===========================================================================
+
+/// Gingham: two half-stop gradients crossed over a pink ground.
+/// $size grows to 40–60px on large screens.
+@mixin gingham($size: 30px) {
+  background-color: var(--strawberry-pink);
+  background-image:
+    linear-gradient(90deg, rgba(200, 67, 79, 0.24) 50%, transparent 50%),
+    linear-gradient(rgba(200, 67, 79, 0.24) 50%, transparent 50%);
+  background-size: #{$size} #{$size};
+}
+
+/// The scalloped edge that bites the page ground out of a gingham header.
+/// Applied to an 18px strip pinned to the bottom of the header.
+@mixin scalloped-edge($ground: var(--color-bg)) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 18px;
+  background: radial-gradient(circle at 12px 18px, #{$ground} 12px, transparent 12.5px);
+  background-size: 24px 18px;
+}
+
+/// The arched window the hero illustration sits in.
+@mixin arched-window($border: 8px) {
+  border-radius: 120px 120px var(--radius-lg) var(--radius-lg);
+  border: #{$border} solid var(--color-card);
+  box-sizing: border-box;
+}
+
+/// Keepsake cards are tilted between -3deg and 4deg. Pass the index and the
+/// card picks a repeatable angle, so a list does not look randomised.
+@function keepsake-tilt($i) {
+  $angles: -3deg, 2deg, -1.5deg, 4deg, -2.5deg, 1deg;
+  @return nth($angles, (($i - 1) % length($angles)) + 1);
+}
+
+@mixin keepsake($i: 1) {
+  transform: rotate(keepsake-tilt($i));
+}
+
+/// The striped placeholder standing in for art that is not licensed yet
+/// (NFR-7). Replace each one with real artwork before the party.
+@mixin art-placeholder($a: #eadccc, $b: #e2d2c0) {
+  background: repeating-linear-gradient(45deg, #{$a} 0 8px, #{$b} 8px 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: 11px ui-monospace, Menlo, monospace;
+  color: #7a6a5e;
+}

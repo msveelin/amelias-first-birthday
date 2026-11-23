@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="stylesheet" href="_ds/organic-593186d4-dd79-42a5-a230-a45aa3235797/styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#ece3d3;font-family:Figtree,system-ui,sans-serif;color:#201e1d}a{color:#a8323d}a:hover{color:#7d222b}input::placeholder,textarea::placeholder{color:#9a8b7f}.dv-turn{padding:40px 44px 36px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-note{margin:0 0 28px;max-width:780px;font:13px/1.55 system-ui,sans-serif;color:rgba(0,0,0,.6);text-wrap:pretty}</style></helmet>
+<section class="dv-turn" id="web">
+<div class="dv-thd"><a class="dv-tid" href="#web">1</a><span class="dv-tname">Birthday website · guest phone</span></div>
+<p class="dv-note">Every screen follows the 3a homepage in <a href="Our Little Berry Mockups.dc.html#3a">Our Little Berry Mockups</a>: gingham header with a scalloped edge, Caveat chapter labels, Caprasimo titles, cream cards and pill buttons. Copy is English here; each screen carries the EN / SW switch. Schedule times, memories and messages are sample content to be replaced from the admin. Anything a guest submits is shown as "waiting for approval" (FR-A5).</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="W1" data-screen-label="W1 Schedule"><div class="dv-olabel"><a class="dv-oid" href="#W1">W1</a>Schedule</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">‹ Home</span><span style="font:700 20px/1 Caveat;color:#a8323d">Chapter one</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Schedule</h1><span style="font:500 14px var(--font-body);color:var(--color-neutral-700)">Sunday 13 December · Arusha</span></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:10px 22px 0;display:flex;flex-direction:column">
+<sc-for list="{{ schedule }}" as="s" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:62px 18px 1fr;gap:0 10px">
+<span style="font:400 18px/1.3 var(--font-heading);color:#a8323d;padding-top:14px">{{ s.t }}</span>
+<div style="display:flex;flex-direction:column;align-items:center"><span style="width:2px;height:18px;background:#ecd2c8"></span><span style="width:14px;height:14px;border-radius:50%;background:#c8434f;box-shadow:0 0 0 4px #f7e3df;flex:none"></span><span style="width:2px;flex:1;background:#ecd2c8"></span></div>
+<div style="padding:12px 0 14px;display:flex;flex-direction:column;gap:3px"><span style="font:700 16px var(--font-body)">{{ s.n }}</span><span style="font:500 14px/1.4 var(--font-body);color:var(--color-neutral-700)">{{ s.d }}</span></div>
+</div></sc-for>
+</div>
+</div></div>
+
+<div class="dv-opt" id="W3" data-screen-label="W3 Memory timeline"><div class="dv-olabel"><a class="dv-oid" href="#W3">W3</a>Memory timeline</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">‹ Home</span><span style="font:700 20px/1 Caveat;color:#a8323d">Chapter two</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Her first year</h1></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:6px 20px 0;display:flex;flex-direction:column;gap:18px">
+<sc-for list="{{ memories }}" as="m" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 11px;border-radius:999px;background:#c8434f;color:#fff;font:700 12px var(--font-body)">{{ m.age }}</span><span style="font:500 13px var(--font-body);color:var(--color-neutral-700)">{{ m.date }}</span></div>
+<div style="background:#fff;border-radius:var(--radius-lg);padding:10px 10px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)"><div style="height:150px;border-radius:20px;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e">{{ m.ph }}</div><div style="padding:0 8px;display:flex;flex-direction:column;gap:2px"><span style="font:400 19px var(--font-heading)">{{ m.t }}</span><span style="font:600 17px/1.2 Caveat;color:var(--color-neutral-700)">{{ m.d }}</span></div></div>
+</div></sc-for>
+</div>
+</div></div>
+
+<div class="dv-opt" id="W4" data-screen-label="W4 Gallery name check"><div class="dv-olabel"><a class="dv-oid" href="#W4">W4</a>Gallery · name check (FR-W7)</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">‹ Home</span><span style="font:700 20px/1 Caveat;color:#a8323d">Chapter two</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Gallery</h1></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="flex:1;padding:30px 28px 40px;display:flex;flex-direction:column;gap:18px">
+<div style="width:150px;height:150px;border-radius:50%;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:10px ui-monospace,Menlo,monospace;color:#7a6a5e;text-align:center;filter:blur(1.5px)">blurred<br>preview</div>
+<h2 style="margin:0;font:400 26px/1.15 var(--font-heading)">These photos are for Amelia's guests</h2>
+<p style="margin:0;font:500 15px/1.45 var(--font-body);color:var(--color-neutral-700)">Type your name as it is on the guest list to open the gallery.</p>
+<label style="display:flex;flex-direction:column;gap:6px;font:700 13px var(--font-body)">Your name<input placeholder="e.g. Neema Mushi" style="padding:15px 20px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 16px var(--font-body);outline:none"></input></label>
+<a style="padding:15px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Open the gallery</a>
+<div style="padding:12px 16px;border-radius:20px;background:#f7e3df;color:#7d222b;font:500 13.5px/1.4 var(--font-body)">We couldn't find that name. Try your full name, or ask Amelia's parents to add you.</div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="W5" data-screen-label="W5 Gallery"><div class="dv-olabel"><a class="dv-oid" href="#W5">W5</a>Gallery · photos + upload</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;position:relative;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">‹ Home</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Gallery</h1></div><span style="font:600 18px Caveat;color:var(--color-neutral-700)">Hi, Neema</span></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:4px 20px 0;display:flex;gap:6px"><span style="padding:7px 14px;border-radius:999px;background:var(--color-text);color:#fff;font:700 12.5px var(--font-body)">All</span><span style="padding:7px 14px;border-radius:999px;background:#fffaf3;font:600 12.5px var(--font-body)">First year</span><span style="padding:7px 14px;border-radius:999px;background:#fffaf3;font:600 12.5px var(--font-body)">Party day</span><span style="padding:7px 14px;border-radius:999px;background:#fffaf3;font:600 12.5px var(--font-body)">Photo hunt</span></div>
+<div style="padding:14px 20px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+<sc-for list="{{ gallery }}" as="g" hint-placeholder-count="12"><div style="aspect-ratio:1;border-radius:{{ g.r }};background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:flex-end;justify-content:flex-start;padding:6px;box-sizing:border-box;font:9px ui-monospace,Menlo,monospace;color:#7a6a5e">{{ g.l }}</div></sc-for>
+</div>
+<div style="position:absolute;left:20px;right:20px;bottom:30px;display:flex;flex-direction:column;gap:8px">
+<div style="padding:10px 16px;border-radius:999px;background:#fffaf3;box-shadow:var(--shadow-md);font:600 13px var(--font-body);color:var(--color-accent-2-700);display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent-2-500)"></span>2 of your photos are waiting for approval</div>
+<a style="padding:16px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;box-shadow:var(--shadow-md);cursor:pointer" style-hover="background:#a8323d">+ Add your photos</a>
+</div>
+</div></div>
+
+<div class="dv-opt" id="W6" data-screen-label="W6 Guestbook"><div class="dv-olabel"><a class="dv-oid" href="#W6">W6</a>Guestbook · read + sign</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">‹ Home</span><span style="font:700 20px/1 Caveat;color:#a8323d">Chapter three</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Guestbook</h1></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:6px 20px 0;display:flex;flex-direction:column;gap:12px">
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)">
+<input placeholder="Your name" style="padding:13px 18px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 15px var(--font-body);outline:none"></input>
+<textarea placeholder="Write a note for Amelia to read one day…" style="height:84px;padding:14px 18px;border-radius:22px;border:2px solid #e5d6c4;background:#fff;font:500 15px/1.4 var(--font-body);resize:none;outline:none"></textarea>
+<a style="padding:13px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 14.5px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Sign the guestbook</a>
+</div>
+<sc-for list="{{ notes }}" as="n" hint-placeholder-count="3"><div style="background:#fff;border-radius:var(--radius-lg);padding:16px 18px;display:flex;flex-direction:column;gap:6px;transform:rotate({{ n.rot }})"><span style="font:600 19px/1.25 Caveat;color:var(--color-text)">{{ n.m }}</span><span style="font:700 12.5px var(--font-body);color:#a8323d">— {{ n.by }}</span></div></sc-for>
+</div>
+</div></div>
+
+<div class="dv-opt" id="W7" data-screen-label="W7 Predictions"><div class="dv-olabel"><a class="dv-oid" href="#W7">W7</a>Predictions</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">‹ Home</span><span style="font:700 20px/1 Caveat;color:#a8323d">Chapter three</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Predictions</h1><span style="font:500 14px var(--font-body);color:var(--color-neutral-700)">Guess who Amelia will grow up to be.</span></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:6px 20px 0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ predictQs }}" as="q" hint-placeholder-count="4"><div style="background:#fffaf3;border-radius:var(--radius-lg);padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm)"><span style="font:700 14px var(--font-body)">{{ q.q }}</span><div style="padding:11px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #e5d6c4;font:500 14.5px var(--font-body);color:{{ q.c }}">{{ q.a }}</div></div></sc-for>
+<a style="padding:15px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Seal my predictions</a>
+<span style="text-align:center;font:600 17px Caveat;color:var(--color-neutral-700)">We'll open them on her 18th birthday</span>
+</div>
+</div></div>
+
+<div class="dv-opt" id="W8" data-screen-label="W8 Wishes"><div class="dv-olabel"><a class="dv-oid" href="#W8">W8</a>Birthday wishes · after sending</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">‹ Home</span><span style="font:700 20px/1 Caveat;color:#a8323d">Chapter three</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Birthday wishes</h1></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:6px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="background:var(--color-accent-2-200);border-radius:var(--radius-lg);padding:18px;display:flex;gap:14px;align-items:center"><div style="flex:none;width:56px;height:56px;border-radius:50%;background:repeating-linear-gradient(45deg,#e4ead9 0 6px,#cfdabd 6px 12px);display:flex;align-items:center;justify-content:center;font:8px ui-monospace,Menlo,monospace;color:var(--color-accent-2-800)">berry</div><div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 18px var(--font-heading);color:var(--color-accent-2-900)">Wish sent!</span><span style="font:500 13.5px/1.4 var(--font-body);color:var(--color-accent-2-800)">It will appear on the wall once it's approved.</span></div></div>
+<span style="font:700 20px Caveat;color:#a8323d;padding:6px 4px 0">The wishing wall</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<sc-for list="{{ wishes }}" as="w" hint-placeholder-count="6"><div style="background:{{ w.bg }};border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:8px;transform:rotate({{ w.rot }})"><span style="font:600 18px/1.2 Caveat">{{ w.m }}</span><span style="font:700 11.5px var(--font-body);color:var(--color-neutral-700)">{{ w.by }}</span></div></sc-for>
+</div>
+</div>
+</div></div>
+
+</div>
+</section>
+
+<section class="dv-turn" id="arcade">
+<div class="dv-thd"><a class="dv-tid" href="#arcade">2</a><span class="dv-tname">Strawberry Arcade · guest phone</span></div>
+<p class="dv-note">Shared game chrome: a dark HUD bar on top, the play area in the middle and a cream sheet for results. Berry Match and Dino Run boards are where the Phaser canvas mounts; the shapes inside are stand-ins for licensed sprites.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="A1" data-screen-label="A1 Arcade home"><div class="dv-olabel"><a class="dv-oid" href="#A1">A1</a>Arcade home</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 28px;background:var(--color-text);color:var(--color-bg)">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 10px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#3a332f;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="padding:4px 26px 0;display:flex;flex-direction:column;gap:4px"><span style="font:600 13px var(--font-body);opacity:.75">‹ Home</span><span style="font:700 20px/1 Caveat;color:#f3a9a5">Chapter four</span><h1 style="margin:0;font:400 34px/1 var(--font-heading)">Strawberry Arcade</h1></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:8px 16px 0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ games }}" as="g" hint-placeholder-count="7"><div style="display:flex;gap:12px;align-items:center;padding:10px;background:#fffaf3;border-radius:24px;box-shadow:var(--shadow-sm);cursor:pointer"><div style="flex:none;width:62px;height:62px;border-radius:50%;background:repeating-linear-gradient(45deg,#f6e2de 0 6px,#efd5d0 6px 12px)"></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:400 16.5px var(--font-heading)">{{ g.name }}</span><span style="font:500 12.5px/1.3 var(--font-body);color:var(--color-neutral-700)">{{ g.desc }}</span></div><span style="flex:none;padding:4px 9px;border-radius:999px;background:{{ g.bg }};color:{{ g.fg }};font:700 10px var(--font-body);text-transform:uppercase;letter-spacing:.04em">{{ g.type }}</span></div></sc-for>
+</div>
+</div></div>
+
+<div class="dv-opt" id="A2" data-screen-label="A2 Berry Match"><div class="dv-olabel"><a class="dv-oid" href="#A2">A2</a>Berry Match · Classic, Level 01</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.12) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.12) 50%,transparent 50%);background-size:30px 30px;box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="background:var(--color-text);color:var(--color-bg);padding:16px 22px 18px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;font:600 14px var(--font-body)"><span>✕ Exit</span><span>Level 01</span><span>♪ On</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 28px var(--font-heading);color:#f3a9a5">320</span><span style="font:600 11px var(--font-body);opacity:.7;text-transform:uppercase">Score</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 28px var(--font-heading)">500</span><span style="font:600 11px var(--font-body);opacity:.7;text-transform:uppercase">Goal</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 28px var(--font-heading)">11</span><span style="font:600 11px var(--font-body);opacity:.7;text-transform:uppercase">Moves</span></div>
+</div>
+<div style="height:10px;border-radius:999px;background:#3a332f;overflow:hidden"><div style="width:64%;height:100%;border-radius:999px;background:#c8434f"></div></div>
+</div>
+<div style="margin:22px 14px 0;padding:10px;border-radius:30px;background:#fffaf3;box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(6,1fr);gap:6px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="42"><div style="aspect-ratio:1;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:{{ c.ring }}"><div style="width:70%;height:70%;border-radius:50%;background:{{ c.bg }};box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font:7px ui-monospace,Menlo,monospace;color:rgba(0,0,0,.55)">{{ c.l }}</div></div></sc-for>
+</div>
+<div style="margin:16px 22px 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<span style="padding:7px 12px;border-radius:999px;background:#fffaf3;font:600 12px var(--font-body)">Jam Splash · 4 in a line</span>
+<span style="padding:7px 12px;border-radius:999px;background:#fffaf3;font:600 12px var(--font-body)">Daisy Burst · L or T</span>
+<span style="padding:7px 12px;border-radius:999px;background:#fffaf3;font:600 12px var(--font-body)">Golden Berry · 5 in a line</span>
+</div>
+<div style="margin:auto auto 34px;padding:10px 20px;border-radius:999px;background:var(--color-text);color:#fff;font:700 22px Caveat">Chain ×3! +90</div>
+</div></div>
+
+<div class="dv-opt" id="A3" data-screen-label="A3 Berry Dino Run"><div class="dv-olabel"><a class="dv-oid" href="#A3">A3</a>Berry Dino Run · run + game over</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-accent-2-100);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;position:relative;font-family:var(--font-body);color:var(--color-text)">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font:600 14px var(--font-body)"><span>✕ Exit</span><div style="display:flex;gap:8px"><span style="padding:6px 12px;border-radius:999px;background:#fff;font:700 14px var(--font-body)">1,284</span><span style="padding:6px 12px;border-radius:999px;background:#fff;font:700 14px var(--font-body);color:#a8323d">● 23</span></div><span style="width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">♪</span></div>
+<div style="flex:1;position:relative;margin:0 0 0;background:repeating-linear-gradient(45deg,#e4ead9 0 10px,#dbe3cd 10px 20px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:var(--color-accent-2-800)">
+<span style="position:absolute;top:40%;left:0;right:0;text-align:center">Phaser canvas · Strawberry Garden parallax</span>
+<div style="position:absolute;left:44px;bottom:118px;width:62px;height:62px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;font:8px ui-monospace,Menlo,monospace">dino</div>
+<div style="position:absolute;left:210px;bottom:118px;width:38px;height:38px;border-radius:12px;background:#b5824f;display:flex;align-items:center;justify-content:center;font:7px ui-monospace,Menlo,monospace;color:#fff">basket</div>
+<div style="position:absolute;left:300px;bottom:190px;width:22px;height:22px;border-radius:50%;background:#e8b631;box-shadow:0 0 0 5px rgba(232,182,49,.3)"></div>
+<div style="position:absolute;left:150px;bottom:210px;width:18px;height:18px;border-radius:50%;background:#c8434f"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:118px;background:var(--color-accent-2-600)"></div>
+</div>
+<div style="position:absolute;left:20px;right:20px;bottom:30px;background:#fffaf3;border-radius:34px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;box-shadow:var(--shadow-lg)">
+<span style="font:700 22px/1 Caveat;color:#a8323d">Oops, a mushroom!</span>
+<span style="font:400 30px/1 var(--font-heading)">1,284</span>
+<span style="font:500 14px var(--font-body);color:var(--color-neutral-700)">23 strawberries · 1 golden · Best today 2,010 (Daudi)</span>
+<div style="display:flex;gap:8px;width:100%"><a style="flex:1;padding:14px 0;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Run again</a><a style="flex:1;padding:14px 0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #e5d6c4;color:var(--color-text);font:700 15px var(--font-body);text-decoration:none;cursor:pointer">High scores</a></div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="A4" data-screen-label="A4 Heads Up setup"><div class="dv-olabel"><a class="dv-oid" href="#A4">A4</a>Berry Heads Up · set up a round</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 0;font:600 14px var(--font-body)"><span>‹ Arcade</span><span style="font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="padding:18px 24px 0;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font:700 20px/1 Caveat;color:#a8323d">Phone on your forehead</span><h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Berry Heads Up</h1></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:700 13px var(--font-body)">Category</span><div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ huCats }}" as="c" hint-placeholder-count="10"><span style="padding:8px 13px;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};font:600 13px var(--font-body)">{{ c.n }}</span></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:700 13px var(--font-body)">Level</span><div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:4px;border-radius:999px;background:#fffaf3;font:700 13.5px var(--font-body);text-align:center"><span style="padding:10px 0;border-radius:999px;background:var(--color-accent-2-500);color:#fff">Easy</span><span style="padding:10px 0">Medium</span><span style="padding:10px 0">Hard</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:700 13px var(--font-body)">Round</span><div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:4px;border-radius:999px;background:#fffaf3;font:700 13.5px var(--font-body);text-align:center"><span style="padding:10px 0">30 s</span><span style="padding:10px 0;border-radius:999px;background:var(--color-accent-2-500);color:#fff">60 s</span><span style="padding:10px 0">90 s</span></div></div>
+<div style="padding:14px 16px;border-radius:22px;background:#fffaf3;display:grid;grid-template-columns:1fr 1fr;gap:10px;font:500 13px/1.35 var(--font-body);color:var(--color-neutral-800)"><span><b style="color:var(--color-accent-2-700)">Tilt down</b><br>got it, +1</span><span><b style="color:#a8323d">Tilt up</b><br>pass, −1</span></div>
+<a style="padding:16px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Allow motion &amp; start</a>
+<span style="text-align:center;font:500 12.5px var(--font-body);color:var(--color-neutral-700)">No motion sensor? You'll get on-screen buttons.</span>
+</div>
+</div></div>
+
+<div class="dv-opt" id="A5" data-screen-label="A5 Heads Up playing"><div class="dv-olabel"><a class="dv-oid" href="#A5">A5</a>Heads Up · playing (landscape)</div>
+<div style="display:flex;flex-direction:column;gap:30px">
+<div style="width:844px;height:390px;border-radius:46px;overflow:hidden;background:#c8434f;color:#fff;box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);position:relative">
+<div style="display:flex;justify-content:space-between;padding:22px 40px 0;font:700 18px var(--font-body)"><span>Animals · Easy</span><span style="padding:6px 16px;border-radius:999px;background:rgba(0,0,0,.18)">0:41</span><span>Score 4</span></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;font:400 108px/1 var(--font-heading);letter-spacing:-.01em">Giraffe</div>
+<div style="display:flex;justify-content:space-between;padding:0 30px 26px"><span style="padding:14px 26px;border-radius:999px;background:rgba(0,0,0,.18);font:700 16px var(--font-body)">Pass</span><span style="padding:14px 26px;border-radius:999px;background:#fff;color:#7d222b;font:700 16px var(--font-body)">Got it</span></div>
+</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"><span style="font:700 22px Caveat;color:#a8323d">Time's up!</span><span style="font:400 92px/1 var(--font-heading);color:#c8434f">3</span><span style="font:600 14px var(--font-body);color:var(--color-neutral-700)">5 correct − 2 passes</span></div>
+<div style="margin:24px 20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="background:var(--color-accent-2-200);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font:700 13px var(--font-body);color:var(--color-accent-2-800)">Got it</span><sc-for list="{{ huCorrect }}" as="w" hint-placeholder-count="5"><span style="font:600 15px var(--font-body)">{{ w }}</span></sc-for></div>
+<div style="background:#f7e3df;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font:700 13px var(--font-body);color:#7d222b">Passed</span><sc-for list="{{ huPass }}" as="w" hint-placeholder-count="2"><span style="font:600 15px var(--font-body)">{{ w }}</span></sc-for></div>
+</div>
+<div style="margin:auto 20px 34px;display:flex;flex-direction:column;gap:8px"><a style="padding:15px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Next player</a><a style="padding:15px 0;text-align:center;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #e5d6c4;color:var(--color-text);font:700 15px var(--font-body);text-decoration:none;cursor:pointer">Leaderboard</a></div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="A6" data-screen-label="A6 Photo hunt"><div class="dv-olabel"><a class="dv-oid" href="#A6">A6</a>Photo Scavenger Hunt · my missions</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;position:relative;padding:0 0 30px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 12px;font:600 14px var(--font-body)"><span>9:41</span><span style="padding:3px 10px;border-radius:999px;background:#fff;font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="margin:0 20px;padding:16px 20px;border-radius:var(--radius-lg);background:#fffaf3;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 20px/1 Caveat;color:#a8323d">Team Daisies</span><span style="font:700 14px var(--font-body)">10 pts</span></div><h1 style="margin:0;font:400 28px/1.05 var(--font-heading)">Photo hunt</h1><div style="display:flex;gap:5px"><span style="flex:1;height:8px;border-radius:999px;background:var(--color-accent-2-500)"></span><span style="flex:1;height:8px;border-radius:999px;background:var(--color-accent-300)"></span><span style="flex:1;height:8px;border-radius:999px;background:#ecd2c8"></span><span style="flex:1;height:8px;border-radius:999px;background:#ecd2c8"></span><span style="flex:1;height:8px;border-radius:999px;background:#ecd2c8"></span></div><span style="font:500 12.5px var(--font-body);color:var(--color-neutral-700)">1 approved · 1 waiting for the host · 3 to go</span></div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:6px 18px 0;display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ missions }}" as="m" hint-placeholder-count="5"><div style="display:flex;gap:12px;align-items:center;padding:12px;background:#fffaf3;border-radius:24px;box-shadow:var(--shadow-sm)"><div style="flex:none;width:52px;height:52px;border-radius:18px;background:repeating-linear-gradient(45deg,#eadccc 0 6px,#e2d2c0 6px 12px)"></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font:400 16px var(--font-heading)">{{ m.n }}</span><span style="font:500 12.5px var(--font-body);color:var(--color-neutral-700)">{{ m.d }}</span></div><span style="flex:none;padding:8px 12px;border-radius:999px;background:{{ m.bg }};color:{{ m.fg }};font:700 12px var(--font-body)">{{ m.st }}</span></div></sc-for>
+</div>
+</div></div>
+
+<div class="dv-opt" id="A7" data-screen-label="A7 Charades performer"><div class="dv-olabel"><a class="dv-oid" href="#A7">A7</a>Charades · performer's phone (prompt never on TV)</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-text);color:var(--color-bg);box-shadow:0 0 0 10px #000,var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body)">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 0;font:600 14px var(--font-body)"><span>9:41</span><span>Team Strawberries</span></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:0 30px;text-align:center">
+<span style="font:700 24px Caveat;color:#f3a9a5">Your turn, Daudi. Shh!</span>
+<span style="padding:6px 14px;border-radius:999px;background:#3a332f;font:700 12px var(--font-body);text-transform:uppercase;letter-spacing:.06em">Baby things · Medium</span>
+<span style="font:400 48px/1.05 var(--font-heading);color:#fff">Changing a nappy in the dark</span>
+<span style="font:500 14px var(--font-body);opacity:.7">Hide this screen from your team</span>
+</div>
+<div style="margin:0 24px 40px;padding:16px 22px;border-radius:999px;background:#3a332f;display:flex;justify-content:space-between;align-items:center"><span style="font:600 14px var(--font-body)">Time left</span><span style="font:400 30px var(--font-heading);color:#f3a9a5">0:42</span></div>
+</div></div>
+
+<div class="dv-opt" id="A8" data-screen-label="A8 Guess That Song team phone"><div class="dv-olabel"><a class="dv-oid" href="#A8">A8</a>Guess That Song · team phone</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="display:flex;justify-content:space-between;padding:16px 26px 0;font:600 14px var(--font-body)"><span>9:41</span><span style="font:700 11px var(--font-body)">EN · SW</span></div>
+<div style="padding:24px 24px 0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 20px/1 Caveat;color:#a8323d">Team Cherries</span><span style="font:600 14px var(--font-body);color:var(--color-neutral-700)">7 pts</span></div>
+<h1 style="margin:0;font:400 32px/1.05 var(--font-heading)">Round 4</h1>
+<div style="display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:var(--radius-lg);background:var(--color-text);color:#fff"><div style="display:flex;gap:4px;align-items:flex-end;height:30px"><span style="width:5px;height:14px;border-radius:3px;background:#f3a9a5"></span><span style="width:5px;height:28px;border-radius:3px;background:#f3a9a5"></span><span style="width:5px;height:20px;border-radius:3px;background:#f3a9a5"></span><span style="width:5px;height:10px;border-radius:3px;background:#f3a9a5"></span><span style="width:5px;height:24px;border-radius:3px;background:#f3a9a5"></span></div><span style="flex:1;font:600 15px var(--font-body)">Listening…</span><span style="font:400 24px var(--font-heading)">0:11</span></div>
+<label style="display:flex;flex-direction:column;gap:6px;font:700 13px var(--font-body)">Song title<input placeholder="What's the song?" style="padding:15px 20px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 16px var(--font-body);outline:none"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font:700 13px var(--font-body)">Artist<input placeholder="Who sings it?" style="padding:15px 20px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 16px var(--font-body);outline:none"></input></label>
+<a style="padding:16px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Send our guess</a>
+<span style="text-align:center;font:500 13px var(--font-body);color:var(--color-neutral-700)">Or shout it out. The host marks it either way.</span>
+</div>
+</div></div>
+
+</div>
+</section>
+<section class="dv-turn" id="party">
+<div class="dv-thd"><a class="dv-tid" href="#party">3</a><span class="dv-tname">Party games · host controls (laptop) and TV display</span></div>
+<p class="dv-note">Each host screen is paired with the TV display it drives. Nappy Dash works for real here: press Start on <a class="dv-oid" href="#H1">H1</a> and the 3-2-1-GO countdown, stopwatch and leaderboard on <a class="dv-oid" href="#T1">T1</a> follow it, as the WebSocket sync will. The TV never shows a Charades prompt or an unrevealed song; the YouTube player stays on the host screen at 356×200 or larger until the reveal.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="H1" data-screen-label="H1 Host Nappy Dash"><div class="dv-olabel"><a class="dv-oid" href="#H1">H1</a>Host · Nappy Dash (interactive)</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;display:flex;align-items:center;gap:18px;padding:16px 28px;background:var(--color-text);color:var(--color-bg)"><span style="font:400 20px var(--font-heading);color:#f3a9a5">Host controls</span><div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#3a332f;font:600 13px var(--font-body)"><span style="padding:7px 14px;border-radius:999px;background:#c8434f;color:#fff">Nappy Dash</span><span style="padding:7px 14px">Charades</span><span style="padding:7px 14px">Guess That Song</span><span style="padding:7px 14px">Photo hunt</span></div><span style="margin-left:auto;font:600 13px var(--font-body);opacity:.75">TV connected ●</span><span style="padding:8px 16px;border-radius:999px;background:#3a332f;font:600 13px var(--font-body)">Open TV display ↗</span></div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 400px;gap:24px;padding:28px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:22px 26px;display:flex;gap:16px;align-items:flex-end;box-shadow:var(--shadow-sm)">
+<label style="flex:1;display:flex;flex-direction:column;gap:6px;font:700 13px var(--font-body)">Next participant or team<input placeholder="Type a name" style="padding:14px 20px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 16px var(--font-body);outline:none"></input></label>
+<span style="padding:14px 22px;border-radius:999px;background:var(--color-accent-2-500);color:#fff;font:700 14px var(--font-body)">Register</span>
+</div>
+<div style="flex:1;background:#fffaf3;border-radius:var(--radius-lg);padding:30px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:700 20px/1 Caveat;color:#a8323d">Now changing</span><span style="font:400 40px/1 var(--font-heading)">{{ who }}</span></div><span style="padding:8px 18px;border-radius:999px;background:#f7e3df;color:#7d222b;font:700 14px var(--font-body)">{{ status }}</span></div>
+<div style="font:700 130px/1 var(--font-body);font-variant-numeric:tabular-nums;letter-spacing:-.03em">{{ tm }}</div>
+<div style="display:flex;gap:12px;margin-top:auto">
+<a onClick="{{ start }}" style="flex:2;padding:22px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 20px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Start</a>
+<a onClick="{{ pause }}" style="flex:1;padding:22px 0;text-align:center;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #e5d6c4;color:var(--color-text);font:700 18px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#f7e3df">Pause</a>
+<a onClick="{{ stop }}" style="flex:1;padding:22px 0;text-align:center;border-radius:999px;background:var(--color-text);color:#fff;font:700 18px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#3a332f">Stop &amp; record</a>
+<a onClick="{{ reset }}" style="flex:1;padding:22px 0;text-align:center;border-radius:999px;background:transparent;color:var(--color-neutral-700);font:700 18px var(--font-body);text-decoration:none;cursor:pointer" style-hover="color:#a8323d">Reset</a>
+</div>
+</div>
+</div>
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)">
+<span style="font:400 24px var(--font-heading)">Leaderboard</span>
+<sc-for list="{{ lb }}" as="b" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:20px;background:{{ b.bg }}"><span style="font:400 20px var(--font-heading);color:#c8434f;width:22px">{{ b.r }}</span><span style="flex:1;font:600 17px var(--font-body)">{{ b.n }}</span><span style="font:600 15px Caveat;color:#a8323d">{{ b.you }}</span><span style="font:700 17px var(--font-body);font-variant-numeric:tabular-nums">{{ b.t }}</span></div></sc-for>
+<span style="margin-top:auto;padding:14px 0;text-align:center;border-radius:999px;box-shadow:inset 0 0 0 2px #e5d6c4;font:700 14px var(--font-body)">Announce fastest changer on TV</span>
+</div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="T1" data-screen-label="T1 TV Nappy Dash"><div class="dv-olabel"><a class="dv-oid" href="#T1">T1</a>TV · Nappy Dash (follows <a class="dv-oid" href="#H1">H1</a>)</div>
+<div style="width:1280px;height:720px;border-radius:18px;overflow:hidden;background:var(--color-text);color:var(--color-bg);display:grid;grid-template-columns:1fr 420px;box-shadow:var(--shadow-lg);position:relative;font-family:var(--font-body)">
+<div style="display:flex;flex-direction:column;justify-content:space-between;padding:52px 60px;background-color:#2a2522;background-image:linear-gradient(90deg,rgba(200,67,79,.12) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.12) 50%,transparent 50%);background-size:60px 60px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:400 36px var(--font-heading);color:#f3a9a5">Nappy Dash</span><span style="padding:10px 22px;border-radius:999px;background:#c8434f;font:700 20px var(--font-body)">{{ status }}</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:700 34px Caveat;color:#f3a9a5">Now changing</span><span style="font:400 66px/1 var(--font-heading)">{{ who }}</span></div>
+<div style="font:700 180px/1 var(--font-body);font-variant-numeric:tabular-nums;letter-spacing:-.03em">{{ tm }}</div>
+</div>
+<div style="background:var(--color-bg);color:var(--color-text);padding:40px 34px;display:flex;flex-direction:column;gap:12px">
+<span style="font:400 32px var(--font-heading)">Fastest changers</span>
+<sc-for list="{{ lb }}" as="b" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:24px;background:{{ b.bg }}"><span style="font:400 28px var(--font-heading);color:#c8434f;width:26px">{{ b.r }}</span><span style="flex:1;font:600 25px var(--font-body)">{{ b.n }}</span><span style="font:700 25px var(--font-body);font-variant-numeric:tabular-nums">{{ b.t }}</span></div></sc-for>
+<div style="margin-top:auto;padding:18px 22px;border-radius:28px;background:#c8434f;color:#fff;display:flex;flex-direction:column;gap:2px"><span style="font:700 24px Caveat">Fastest nappy changer</span><span style="font:400 30px var(--font-heading)">{{ fastest }} · {{ fastestT }}</span></div>
+</div>
+<sc-if value="{{ showPre }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(32,30,29,.92);display:flex;align-items:center;justify-content:center;font:400 260px/1 var(--font-heading);color:#f3a9a5">{{ pre }}</div></sc-if>
+</div></div>
+
+<div class="dv-opt" id="H2" data-screen-label="H2 Host Charades"><div class="dv-olabel"><a class="dv-oid" href="#H2">H2</a>Host · Strawberry Charades</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;display:flex;align-items:center;gap:18px;padding:16px 28px;background:var(--color-text);color:var(--color-bg)"><span style="font:400 20px var(--font-heading);color:#f3a9a5">Host controls</span><div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#3a332f;font:600 13px var(--font-body)"><span style="padding:7px 14px">Nappy Dash</span><span style="padding:7px 14px;border-radius:999px;background:#c8434f;color:#fff">Charades</span><span style="padding:7px 14px">Guess That Song</span><span style="padding:7px 14px">Photo hunt</span></div><span style="margin-left:auto;font:600 13px var(--font-body);opacity:.75">TV connected ● · Daudi's phone ●</span></div>
+<div style="flex:1;display:grid;grid-template-columns:340px 1fr;gap:24px;padding:28px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 22px var(--font-heading)">Teams</span><span style="font:600 13px var(--font-body);color:#a8323d">Edit teams</span></div>
+<sc-for list="{{ teams }}" as="t" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:20px;background:{{ t.bg }};color:{{ t.fg }};box-shadow:inset 0 0 0 2px #ecd9c6"><span style="font:700 16px var(--font-body)">{{ t.n }}</span><span style="font:400 22px var(--font-heading)">{{ t.s }}</span></div></sc-for>
+</div>
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)"><span style="font:700 13px var(--font-body)">Timer</span><div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #ecd9c6;font:700 14px var(--font-body);text-align:center"><span style="padding:10px 0">30 s</span><span style="padding:10px 0;border-radius:999px;background:var(--color-accent-2-500);color:#fff">60 s</span><span style="padding:10px 0">90 s</span></div>
+<span style="font:700 13px var(--font-body);margin-top:6px">Difficulty</span><div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #ecd9c6;font:700 14px var(--font-body);text-align:center"><span style="padding:10px 0">Easy</span><span style="padding:10px 0;border-radius:999px;background:var(--color-accent-2-500);color:#fff">Medium</span><span style="padding:10px 0">Hard</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:20px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)"><span style="font:700 13px var(--font-body)">Category</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="9"><span style="padding:9px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #ecd9c6;font:600 14px var(--font-body)">{{ c }}</span></sc-for></div></div>
+<div style="flex:1;background:var(--color-text);color:var(--color-bg);border-radius:var(--radius-lg);padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:700 22px/1 Caveat;color:#f3a9a5">Team Strawberries · performing</span><span style="font:400 38px var(--font-heading)">Daudi</span></div><span style="font:400 90px/1 var(--font-heading);color:#f3a9a5">0:42</span></div>
+<div style="padding:16px 20px;border-radius:22px;background:#3a332f;display:flex;justify-content:space-between;align-items:center"><span style="font:600 16px var(--font-body)">Prompt sent to Daudi's phone · Baby things, Medium</span><span style="font:600 14px var(--font-body);opacity:.7">Peek</span></div>
+<div style="display:flex;gap:12px;margin-top:auto">
+<span style="flex:2;padding:22px 0;text-align:center;border-radius:999px;background:var(--color-accent-2-500);color:#fff;font:700 20px var(--font-body)">Correct +1</span>
+<span style="flex:1;padding:22px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 18px var(--font-body)">Incorrect</span>
+<span style="flex:1;padding:22px 0;text-align:center;border-radius:999px;background:#3a332f;color:#fff;font:700 18px var(--font-body)">Skip prompt</span>
+<span style="flex:1;padding:22px 0;text-align:center;border-radius:999px;box-shadow:inset 0 0 0 2px #5a4e47;color:#fff;font:700 18px var(--font-body)">Next team →</span>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="T2" data-screen-label="T2 TV Charades"><div class="dv-olabel"><a class="dv-oid" href="#T2">T2</a>TV · Charades</div>
+<div style="width:1280px;height:720px;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr 1fr;font-family:var(--font-body);color:var(--color-text)">
+<div style="background:#c8434f;color:#fff;padding:52px 60px;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font:400 36px var(--font-heading)">Strawberry Charades</span>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:700 38px Caveat">Team Strawberries</span><span style="font:400 72px/1 var(--font-heading)">Daudi is acting</span><span style="font:600 26px var(--font-body);opacity:.85">No talking! Category: Baby things</span></div>
+<div style="width:250px;height:250px;border-radius:50%;background:conic-gradient(#fff 0 70%,rgba(255,255,255,.25) 70% 100%);display:flex;align-items:center;justify-content:center"><div style="width:206px;height:206px;border-radius:50%;background:#c8434f;display:flex;align-items:center;justify-content:center;font:400 84px var(--font-heading)">42</div></div>
+</div>
+<div style="padding:52px 56px;display:flex;flex-direction:column;gap:16px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.14) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.14) 50%,transparent 50%);background-size:50px 50px">
+<span style="font:400 34px var(--font-heading)">Scoreboard</span>
+<sc-for list="{{ teams }}" as="t" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;align-items:center;padding:22px 30px;border-radius:32px;background:#fffaf3;box-shadow:var(--shadow-sm)"><span style="font:700 30px var(--font-body)">{{ t.n }}</span><span style="font:400 48px var(--font-heading);color:#c8434f">{{ t.s }}</span></div></sc-for>
+<span style="margin-top:auto;font:700 30px Caveat;color:#7d222b">Up next: Team Daisies</span>
+</div>
+</div></div>
+
+<div class="dv-opt" id="H3" data-screen-label="H3 Host Guess That Song"><div class="dv-olabel"><a class="dv-oid" href="#H3">H3</a>Host · Guess That Song</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;display:flex;align-items:center;gap:18px;padding:16px 28px;background:var(--color-text);color:var(--color-bg)"><span style="font:400 20px var(--font-heading);color:#f3a9a5">Host controls</span><div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#3a332f;font:600 13px var(--font-body)"><span style="padding:7px 14px">Nappy Dash</span><span style="padding:7px 14px">Charades</span><span style="padding:7px 14px;border-radius:999px;background:#c8434f;color:#fff">Guess That Song</span><span style="padding:7px 14px">Photo hunt</span></div><span style="margin-left:auto;font:600 13px var(--font-body);opacity:.75">TV connected ● · 3 team phones ●</span></div>
+<div style="flex:1;display:grid;grid-template-columns:360px 1fr 320px;gap:22px;padding:26px">
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm)"><div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px"><span style="font:400 22px var(--font-heading)">Playlist</span><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">15 songs</span></div>
+<sc-for list="{{ songs }}" as="s" hint-placeholder-count="8"><div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:{{ s.bg }}"><span style="font:400 15px var(--font-heading);color:#c8434f;width:24px">{{ s.n }}</span><div style="flex:1;display:flex;flex-direction:column"><span style="font:600 14px var(--font-body)">{{ s.t }}</span><span style="font:500 12px var(--font-body);color:var(--color-neutral-700)">{{ s.a }}</span></div><span style="font:700 11px var(--font-body);color:var(--color-neutral-700)">{{ s.st }}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="background:var(--color-text);color:var(--color-bg);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 30px var(--font-heading)">Round 4</span><span style="font:400 48px/1 var(--font-heading);color:#f3a9a5">0:11</span></div>
+<div style="width:400px;height:225px;border-radius:14px;background:repeating-linear-gradient(45deg,#3a332f 0 10px,#332d29 10px 20px);display:flex;align-items:center;justify-content:center;font:12px ui-monospace,Menlo,monospace;color:#cbbfb3;text-align:center">YouTube embedded player<br>400×225 · visible, unobscured<br>starts 0:45 · stops after 15 s</div>
+<div style="display:flex;gap:10px"><span style="flex:1;padding:16px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 16px var(--font-body)">Play clip</span><span style="flex:1;padding:16px 0;text-align:center;border-radius:999px;background:#3a332f;color:#fff;font:700 16px var(--font-body)">Reveal title</span><span style="flex:1;padding:16px 0;text-align:center;border-radius:999px;background:#3a332f;color:#fff;font:700 16px var(--font-body)">Reveal artist</span></div>
+</div>
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm)"><span style="font:400 20px var(--font-heading)">Guesses from phones</span>
+<sc-for list="{{ guesses }}" as="g" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:#fff"><span style="flex:1;font:700 15px var(--font-body)">{{ g.t }}</span><span style="font:500 13px var(--font-body);color:var(--color-neutral-700)">{{ g.g }} · {{ g.time }}</span><span style="padding:7px 12px;border-radius:999px;background:var(--color-accent-2-500);color:#fff;font:700 12px var(--font-body)">✓ +1</span><span style="padding:7px 12px;border-radius:999px;background:#f7e3df;color:#7d222b;font:700 12px var(--font-body)">✕</span></div></sc-for>
+</div>
+</div>
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)"><span style="font:400 22px var(--font-heading)">Scores</span>
+<sc-for list="{{ teams }}" as="t" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;padding:12px 16px;border-radius:18px;background:#fff"><span style="font:700 15px var(--font-body)">{{ t.n }}</span><span style="font:400 20px var(--font-heading);color:#c8434f">{{ t.s }}</span></div></sc-for>
+<span style="font:700 13px var(--font-body);margin-top:10px">Round history</span>
+<span style="font:500 13.5px/1.6 var(--font-body);color:var(--color-neutral-800)">R1 · Strawberries (title + artist)<br>R2 · Cherries (artist)<br>R3 · nobody</span>
+</div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="T3" data-screen-label="T3 TV Guess That Song"><div class="dv-olabel"><a class="dv-oid" href="#T3">T3</a>TV · Guess That Song (during a round; no player until reveal)</div>
+<div style="width:1280px;height:720px;border-radius:18px;overflow:hidden;background:var(--color-text);color:var(--color-bg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;position:relative;font-family:var(--font-body)">
+<span style="position:absolute;top:44px;left:56px;font:400 34px var(--font-heading);color:#f3a9a5">Guess That Song</span>
+<span style="position:absolute;top:44px;right:56px;padding:10px 24px;border-radius:999px;background:#3a332f;font:700 22px var(--font-body)">Round 4 of 15</span>
+<div style="display:flex;gap:14px;align-items:flex-end;height:170px"><span style="width:34px;height:80px;border-radius:17px;background:#c8434f"></span><span style="width:34px;height:150px;border-radius:17px;background:#f3a9a5"></span><span style="width:34px;height:110px;border-radius:17px;background:#c8434f"></span><span style="width:34px;height:170px;border-radius:17px;background:#f3a9a5"></span><span style="width:34px;height:60px;border-radius:17px;background:#c8434f"></span><span style="width:34px;height:130px;border-radius:17px;background:#f3a9a5"></span><span style="width:34px;height:90px;border-radius:17px;background:#c8434f"></span></div>
+<span style="font:400 64px/1 var(--font-heading)">Listen closely…</span>
+<span style="font:400 110px/1 var(--font-heading);color:#f3a9a5">0:11</span>
+<div style="position:absolute;bottom:40px;left:56px;right:56px;display:flex;gap:16px"><sc-for list="{{ teams }}" as="t" hint-placeholder-count="3"><div style="flex:1;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-radius:999px;background:#3a332f"><span style="font:700 26px var(--font-body)">{{ t.n }}</span><span style="font:400 34px var(--font-heading);color:#f3a9a5">{{ t.s }}</span></div></sc-for></div>
+</div></div>
+
+<div class="dv-opt" id="H4" data-screen-label="H4 Host photo review"><div class="dv-olabel"><a class="dv-oid" href="#H4">H4</a>Host · photo hunt review</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;display:flex;align-items:center;gap:18px;padding:16px 28px;background:var(--color-text);color:var(--color-bg)"><span style="font:400 20px var(--font-heading);color:#f3a9a5">Host controls</span><div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#3a332f;font:600 13px var(--font-body)"><span style="padding:7px 14px">Nappy Dash</span><span style="padding:7px 14px">Charades</span><span style="padding:7px 14px">Guess That Song</span><span style="padding:7px 14px;border-radius:999px;background:#c8434f;color:#fff">Photo hunt</span></div><span style="margin-left:auto;font:600 13px var(--font-body);opacity:.75">Mode: Teams · 6 waiting</span></div>
+<div style="flex:1;padding:26px 28px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;gap:8px;align-items:center"><span style="padding:9px 16px;border-radius:999px;background:var(--color-text);color:#fff;font:700 13.5px var(--font-body)">Waiting · 6</span><span style="padding:9px 16px;border-radius:999px;background:#fffaf3;font:600 13.5px var(--font-body)">Approved · 14</span><span style="padding:9px 16px;border-radius:999px;background:#fffaf3;font:600 13.5px var(--font-body)">Rejected · 2</span><span style="margin-left:auto;padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 2px #e5d6c4;font:700 13.5px var(--font-body)">Announce winner</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+<sc-for list="{{ subs }}" as="s" hint-placeholder-count="6"><div style="background:#fffaf3;border-radius:var(--radius-lg);padding:10px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)"><div style="height:170px;border-radius:20px;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e">submitted photo</div><div style="display:flex;align-items:center;gap:10px;padding:0 6px 4px"><div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font:400 16px var(--font-heading)">{{ s.m }}</span><span style="font:500 12.5px var(--font-body);color:var(--color-neutral-700)">{{ s.by }} · {{ s.t }}</span></div><span style="padding:9px 14px;border-radius:999px;background:var(--color-accent-2-500);color:#fff;font:700 13px var(--font-body)">Approve</span><span style="padding:9px 14px;border-radius:999px;background:#f7e3df;color:#7d222b;font:700 13px var(--font-body)">Reject</span></div></div></sc-for>
+</div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="T4" data-screen-label="T4 TV photo hunt"><div class="dv-olabel"><a class="dv-oid" href="#T4">T4</a>TV · photo hunt feed</div>
+<div style="width:1280px;height:720px;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr 380px;font-family:var(--font-body);color:var(--color-text)">
+<div style="position:relative;padding:40px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.14) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.14) 50%,transparent 50%);background-size:50px 50px">
+<span style="font:400 34px var(--font-heading)">Berry Photo Hunt</span>
+<div style="position:absolute;left:60px;top:120px;width:420px;padding:14px 14px 54px;background:#fff;border-radius:16px;transform:rotate(-3deg);box-shadow:var(--shadow-lg)"><div style="height:320px;border-radius:10px;background:repeating-linear-gradient(45deg,#eadccc 0 10px,#e2d2c0 10px 20px);display:flex;align-items:center;justify-content:center;font:12px ui-monospace,Menlo,monospace;color:#7a6a5e">latest approved photo</div><span style="position:absolute;left:20px;bottom:14px;font:700 28px Caveat">The Sweetest Hug · Team Daisies</span></div>
+<div style="position:absolute;left:470px;top:180px;width:300px;padding:12px 12px 44px;background:#fff;border-radius:14px;transform:rotate(4deg);box-shadow:var(--shadow-md)"><div style="height:220px;border-radius:8px;background:repeating-linear-gradient(45deg,#eadccc 0 10px,#e2d2c0 10px 20px)"></div><span style="position:absolute;left:16px;bottom:10px;font:700 22px Caveat">Strike a Pose · Grace</span></div>
+</div>
+<div style="padding:40px 30px;display:flex;flex-direction:column;gap:12px">
+<span style="font:400 30px var(--font-heading)">Leaderboard</span>
+<sc-for list="{{ huntBoard }}" as="b" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:24px;background:#fffaf3"><span style="font:400 26px var(--font-heading);color:#c8434f;width:24px">{{ b.r }}</span><span style="flex:1;font:600 24px var(--font-body)">{{ b.n }}</span><span style="font:700 24px var(--font-body)">{{ b.p }}</span></div></sc-for>
+<span style="margin-top:auto;font:700 26px/1.2 Caveat;color:#7d222b">Scan the QR code by the cake table to join</span>
+</div>
+</div></div>
+
+</div>
+</section>
+<section class="dv-turn" id="admin">
+<div class="dv-thd"><a class="dv-tid" href="#admin">4</a><span class="dv-tname">Admin dashboard · laptop</span></div>
+<p class="dv-note">The same palette with calmer decoration: no gingham inside the working area, so it stays dense. A signed-in admin can open host controls from the sidebar (FR-H1). There is no RSVP view; the guest list drives gallery access.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="AD1" data-screen-label="AD1 Admin login"><div class="dv-olabel"><a class="dv-oid" href="#AD1">AD1</a>Admin sign-in</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr 1fr;font-family:var(--font-body);color:var(--color-text);background:var(--color-bg)">
+<div style="background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:40px 40px;display:flex;align-items:center;justify-content:center"><div style="width:300px;height:330px;border-radius:150px 150px 30px 30px;border:10px solid #fffaf3;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e;box-sizing:border-box">storybook scene</div></div>
+<div style="display:flex;flex-direction:column;justify-content:center;gap:20px;padding:0 120px">
+<span style="font:700 24px Caveat;color:#a8323d">Our Little Berry</span>
+<h1 style="margin:0;font:400 42px/1.05 var(--font-heading)">Admin sign-in</h1>
+<label style="display:flex;flex-direction:column;gap:6px;font:700 13px var(--font-body)">Email<input value="joh@ourlittleberry.site" style="padding:15px 20px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 16px var(--font-body);outline:none"></input></label>
+<label style="display:flex;flex-direction:column;gap:6px;font:700 13px var(--font-body)">Password<input type="password" value="strawberry" style="padding:15px 20px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 16px var(--font-body);outline:none"></input></label>
+<a style="padding:16px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">Sign in</a>
+</div>
+</div></div>
+
+<div class="dv-opt" id="AD2" data-screen-label="AD2 Admin guests"><div class="dv-olabel"><a class="dv-oid" href="#AD2">AD2</a>Guest list</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:240px 1fr;font-family:var(--font-body);color:var(--color-text);background:var(--color-bg)">
+<div style="background:var(--color-text);color:var(--color-bg);padding:26px 18px;display:flex;flex-direction:column;gap:4px">
+<span style="font:400 20px var(--font-heading);color:#f3a9a5;padding:0 12px 18px">Our Little Berry</span>
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="8"><span style="padding:11px 14px;border-radius:999px;background:{{ n.bg }};font:600 14px var(--font-body);display:flex;justify-content:space-between">{{ n.n }}<span style="opacity:.8">{{ n.c }}</span></span></sc-for>
+<span style="margin-top:auto;padding:12px 14px;border-radius:999px;background:#c8434f;font:700 14px var(--font-body);text-align:center">Open host controls</span>
+</div>
+<div style="padding:30px 36px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:700 20px/1 Caveat;color:#a8323d">15 guests expected</span><h1 style="margin:0;font:400 34px var(--font-heading)">Guest list</h1></div><div style="display:flex;gap:10px"><input placeholder="Search names" style="width:240px;padding:12px 18px;border-radius:999px;border:2px solid #e5d6c4;background:#fff;font:500 14px var(--font-body);outline:none"></input><span style="padding:12px 20px;border-radius:999px;background:#c8434f;color:#fff;font:700 14px var(--font-body)">+ Add guest</span></div></div>
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:8px 24px;box-shadow:var(--shadow-sm)">
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 80px;padding:14px 0;font:700 12px var(--font-body);text-transform:uppercase;letter-spacing:.06em;color:var(--color-neutral-700);border-bottom:2px solid #ecd9c6"><span>Name (as typed by guest)</span><span>Group</span><span>Gallery opened</span><span>Uploads</span><span></span></div>
+<sc-for list="{{ guests }}" as="g" hint-placeholder-count="7"><div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 80px;padding:15px 0;align-items:center;font:500 15px var(--font-body);border-bottom:1.5px dashed #ecd9c6"><span style="font-weight:700">{{ g.n }}</span><span>{{ g.g }}</span><span>{{ g.gal }}</span><span>{{ g.up }}</span><span style="font:600 13px var(--font-body);color:#a8323d">Edit</span></div></sc-for>
+</div>
+</div>
+</div></div>
+
+<div class="dv-opt" id="AD3" data-screen-label="AD3 Admin approvals"><div class="dv-olabel"><a class="dv-oid" href="#AD3">AD3</a>Approval queue (guestbook, wishes, predictions, photos)</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:240px 1fr;font-family:var(--font-body);color:var(--color-text);background:var(--color-bg)">
+<div style="background:var(--color-text);color:var(--color-bg);padding:26px 18px;display:flex;flex-direction:column;gap:4px">
+<span style="font:400 20px var(--font-heading);color:#f3a9a5;padding:0 12px 18px">Our Little Berry</span>
+<sc-for list="{{ nav2 }}" as="n" hint-placeholder-count="8"><span style="padding:11px 14px;border-radius:999px;background:{{ n.bg }};font:600 14px var(--font-body);display:flex;justify-content:space-between">{{ n.n }}<span style="opacity:.8">{{ n.c }}</span></span></sc-for>
+<span style="margin-top:auto;padding:12px 14px;border-radius:999px;background:#c8434f;font:700 14px var(--font-body);text-align:center">Open host controls</span>
+</div>
+<div style="padding:30px 36px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:700 20px/1 Caveat;color:#a8323d">Nothing shows until you approve it</span><h1 style="margin:0;font:400 34px var(--font-heading)">Approvals</h1></div><div style="display:flex;gap:6px"><span style="padding:9px 16px;border-radius:999px;background:var(--color-text);color:#fff;font:700 13px var(--font-body)">All · 9</span><span style="padding:9px 16px;border-radius:999px;background:#fffaf3;font:600 13px var(--font-body)">Guestbook</span><span style="padding:9px 16px;border-radius:999px;background:#fffaf3;font:600 13px var(--font-body)">Wishes</span><span style="padding:9px 16px;border-radius:999px;background:#fffaf3;font:600 13px var(--font-body)">Predictions</span><span style="padding:9px 16px;border-radius:999px;background:#fffaf3;font:600 13px var(--font-body)">Photos</span></div></div>
+<sc-for list="{{ queue }}" as="q" hint-placeholder-count="4"><div style="display:flex;gap:18px;align-items:center;padding:18px 22px;background:#fffaf3;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)"><span style="flex:none;width:96px;padding:6px 0;text-align:center;border-radius:999px;background:#f7e3df;color:#7d222b;font:700 12px var(--font-body)">{{ q.k }}</span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:600 19px/1.3 Caveat">{{ q.m }}</span><span style="font:600 13px var(--font-body);color:var(--color-neutral-700)">{{ q.by }}</span></div><span style="padding:11px 20px;border-radius:999px;background:var(--color-accent-2-500);color:#fff;font:700 14px var(--font-body)">Approve</span><span style="padding:11px 20px;border-radius:999px;box-shadow:inset 0 0 0 2px #e5d6c4;font:700 14px var(--font-body)">Reject</span></div></sc-for>
+</div>
+</div></div>
+
+<div class="dv-opt" id="AD4" data-screen-label="AD4 Admin game config"><div class="dv-olabel"><a class="dv-oid" href="#AD4">AD4</a>Game configuration · song playlist</div>
+<div style="width:1280px;height:800px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:240px 1fr;font-family:var(--font-body);color:var(--color-text);background:var(--color-bg)">
+<div style="background:var(--color-text);color:var(--color-bg);padding:26px 18px;display:flex;flex-direction:column;gap:4px">
+<span style="font:400 20px var(--font-heading);color:#f3a9a5;padding:0 12px 18px">Our Little Berry</span>
+<sc-for list="{{ nav3 }}" as="n" hint-placeholder-count="8"><span style="padding:11px 14px;border-radius:999px;background:{{ n.bg }};font:600 14px var(--font-body);display:flex;justify-content:space-between">{{ n.n }}<span style="opacity:.8">{{ n.c }}</span></span></sc-for>
+<span style="margin-top:auto;padding:12px 14px;border-radius:999px;background:#c8434f;font:700 14px var(--font-body);text-align:center">Open host controls</span>
+</div>
+<div style="padding:30px 36px;display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font:400 34px var(--font-heading)">Games</h1>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ cfgTabs }}" as="t" hint-placeholder-count="6"><span style="padding:9px 16px;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font:700 13px var(--font-body)">{{ t.n }}</span></sc-for></div>
+<div style="background:#fffaf3;border-radius:var(--radius-lg);padding:8px 24px 18px;box-shadow:var(--shadow-sm)">
+<div style="display:grid;grid-template-columns:50px 2fr 1.4fr 90px 90px 150px;padding:14px 0;font:700 12px var(--font-body);text-transform:uppercase;letter-spacing:.06em;color:var(--color-neutral-700);border-bottom:2px solid #ecd9c6"><span>#</span><span>Title / artist (EN · SW)</span><span>YouTube link</span><span>Start</span><span>Clip</span><span>Embed check</span></div>
+<sc-for list="{{ playlist }}" as="p" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:50px 2fr 1.4fr 90px 90px 150px;padding:14px 0;align-items:center;font:500 14.5px var(--font-body);border-bottom:1.5px dashed #ecd9c6"><span style="font:400 15px var(--font-heading);color:#c8434f">{{ p.n }}</span><span style="color:var(--color-neutral-700)">Song title TBC · Artist TBC</span><span style="font:13px ui-monospace,Menlo,monospace;color:var(--color-neutral-700)">{{ p.url }}</span><span>{{ p.st }}</span><span>{{ p.len }}</span><span style="font:700 13px var(--font-body);color:{{ p.okc }}">{{ p.ok }}</span></div></sc-for>
+<div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px"><span style="font:600 13.5px var(--font-body);color:var(--color-neutral-700)">6 of 15 songs added · picking the songs is an open question</span><span style="padding:11px 20px;border-radius:999px;background:#c8434f;color:#fff;font:700 14px var(--font-body)">+ Add song</span></div>
+</div>
+</div>
+</div></div>
+
+</div>
+</section></x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { run: false, base: 0, startAt: 0, now: 0, pre: null, board: [['Baba Joh', 38040], ['Mama Amina', 41900], ['Uncle Baraka', 47550]], who: 'Auntie Neema', done: false };
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.pt); }
+  elapsed() { const s = this.state; return s.base + (s.run ? s.now - s.startAt : 0); }
+  start = () => {
+    if (this.state.run || this.state.pre) return;
+    if (this.elapsed() > 0) return this.go();
+    let n = 3; this.setState({ pre: '3', done: false });
+    const tick = () => { n--; if (n > 0) { this.setState({ pre: String(n) }); this.pt = setTimeout(tick, 700); } else { this.setState({ pre: 'GO!' }); this.pt = setTimeout(() => { this.setState({ pre: null }); this.go(); }, 500); } };
+    this.pt = setTimeout(tick, 700);
+  };
+  go() { const t = performance.now(); this.setState({ run: true, startAt: t, now: t }); clearInterval(this.iv); this.iv = setInterval(() => this.setState({ now: performance.now() }), 33); }
+  pause = () => { if (!this.state.run) return; clearInterval(this.iv); this.setState({ base: this.elapsed(), run: false }); };
+  reset = () => { clearInterval(this.iv); clearTimeout(this.pt); this.setState({ run: false, base: 0, pre: null, done: false }); };
+  stop = () => { const e = this.elapsed(); if (!e) return; clearInterval(this.iv); this.setState(s => ({ run: false, base: e, done: true, board: [...s.board.filter(b => b[0] !== s.who), [s.who, e]] })); };
+  fmt(ms) { const p = n => String(n).padStart(2, '0'); const h = Math.floor(ms / 10); return p(Math.floor(h / 6000)) + ':' + p(Math.floor(h / 100) % 60) + '.' + p(h % 100); }
+  renderVals() {
+    const s = this.state, e = this.elapsed(), tm = this.fmt(e);
+    const sorted = [...s.board].sort((a, b) => a[1] - b[1]);
+    const lb = sorted.map((b, i) => ({ r: String(i + 1), n: b[0], t: this.fmt(b[1]), bg: i === 0 ? '#f7e3df' : '#fff', you: b[0] === s.who && s.done ? 'just now' : '' }));
+    const status = s.pre ? 'Get ready' : s.run ? 'Running' : s.done ? 'Finished' : e ? 'Paused' : 'Ready';
+    const piece = { S: ['#c8434f', 'berry'], F: ['#f3f0e6', 'daisy'], C: ['#e9b98f', 'cake'], H: ['#7d222b', 'cherry'], B: ['#b5824f', 'basket'], P: ['#f2a7b8', 'bow'] };
+    const rows = ['SFCHBP', 'FSSBCH', 'CHFSPB', 'BPCFSS', 'HSBPCF', 'PCSHFB', 'SBHCPF'];
+    const cells = rows.join('').split('').map((k, i) => ({ bg: piece[k][0], l: piece[k][1], ring: i === 15 || i === 16 ? '0 0 0 3px #201e1d' : 'none' }));
+    return {
+      tm, status, pre: s.pre || '', showPre: !!s.pre, who: s.who, lb, start: this.start, pause: this.pause, reset: this.reset, stop: this.stop,
+      fastest: sorted[0][0], fastestT: this.fmt(sorted[0][1]), done: s.done,
+      schedule: [
+        { t: '10:00', n: 'Welcome to the garden', d: 'Come into the decorated party tents and say hello to the birthday girl.' },
+        { t: '10:45', n: 'Strawberry Arcade', d: 'Nappy Dash, Charades and Guess That Song on the TV.' },
+        { t: '12:30', n: 'Lunch', d: 'Food is served in the party tents.' },
+        { t: '13:30', n: 'Cake for Amelia', d: 'Happy birthday song and candle.' },
+        { t: '14:30', n: 'Goodbyes and photos', d: 'One last picture by the strawberry arch.' },
+      ],
+      bring: ['A blanket or mat', 'Sun hat and sunscreen', 'A light jumper for the shade', 'Your phone, for the photo hunt'],
+      know: [
+        { h: 'Little ones', d: 'There is a quiet room and a changing mat inside the house.' },
+        { h: 'Parking', d: 'Park along the lane; the gate stays open from 9:30.' },
+        { h: 'If it rains', d: 'The picnic moves under the veranda. Nothing else changes.' },
+      ],
+      memories: [
+        { age: 'Day one', date: '13 Dec 2025', t: 'Hello, little berry', d: 'Tiny and perfect, with very loud opinions', ph: 'newborn photo' },
+        { age: '3 months', date: 'Mar 2026', t: 'Her first big smile', d: 'Aimed straight at Baba', ph: 'smile photo' },
+        { age: '6 months', date: 'Jun 2026', t: 'First taste of strawberry', d: 'And that was the end of plain porridge', ph: 'first food photo' },
+      ],
+      gallery: Array.from({ length: 15 }, (_, i) => ({ r: [ '20px', '50%', '20px 20px 6px 20px' ][i % 3] === '50%' && i % 5 ? '20px' : (i % 4 === 1 ? '50%' : '18px'), l: ['photo', 'by Neema', 'hunt', 'photo', 'first year'][i % 5] })),
+      notes: [
+        { m: 'Happy first birthday, sweet girl. You light up every room you crawl into!', by: 'Auntie Neema', rot: '-1deg' },
+        { m: 'May your year be full of strawberries and naps.', by: 'Uncle Baraka', rot: '1deg' },
+        { m: 'Karibu kwenye miaka mingi ya furaha, mpenzi.', by: 'Bibi', rot: '-.5deg' },
+      ],
+      predictQs: [
+        { q: 'Her first word will be…', a: '"Baba", obviously', c: 'var(--color-text)' },
+        { q: 'When she grows up she will be…', a: 'A pilot', c: 'var(--color-text)' },
+        { q: 'Her favourite food will be…', a: 'Type your guess', c: '#9a8b7f' },
+        { q: 'She will take her first steps in…', a: 'Pick a month', c: '#9a8b7f' },
+      ],
+      wishes: [
+        { m: 'Lots of love and laughter, little one', by: 'Grace', bg: '#fff', rot: '-1.5deg' },
+        { m: 'Heri ya siku ya kuzaliwa!', by: 'Daudi', bg: '#f7e3df', rot: '1deg' },
+        { m: 'May you always be this curious', by: 'Mama Amina', bg: '#f7e3df', rot: '1.2deg' },
+        { m: 'Big hugs from Nairobi', by: 'Cousin Wanjiru', bg: '#fff', rot: '-1deg' },
+        { m: 'Sweeter than every strawberry', by: 'Auntie Neema', bg: '#fff', rot: '-.6deg' },
+        { m: 'Keep dancing, berry', by: 'Uncle Baraka', bg: '#f7e3df', rot: '1.4deg' },
+      ],
+      games: [
+        ['Nappy Dash', 'Race to change the doll\'s nappy against the clock', 'Party'],
+        ['Strawberry Charades', 'Act it out, no talking, your team guesses', 'Party'],
+        ['Guess That Song', 'Name the title or artist from a short clip', 'Party'],
+        ['Berry Match', 'Swap berries, make lines, set off cascades', 'Solo'],
+        ['Berry Dino Run', 'Jump the garden obstacles, collect berries', 'Solo'],
+        ['Photo Scavenger Hunt', 'Five photo missions around the party', 'Hunt'],
+        ['Berry Heads Up', 'Phone on your forehead, guess from clues', 'Group'],
+      ].map(([name, desc, type]) => ({ name, desc, type, bg: type === 'Party' ? '#f7e3df' : type === 'Solo' ? 'var(--color-accent-2-200)' : 'var(--color-accent-200)', fg: type === 'Party' ? '#7d222b' : type === 'Solo' ? 'var(--color-accent-2-800)' : 'var(--color-accent-800)' })),
+      cells,
+      huCats: ['Baby Things', 'Animals', 'Food', 'Disney & Cartoons', 'Tanzania', 'Family', 'Everyday Life', 'Funny Situations', 'Music', 'Birthday Theme'].map(n => ({ n, bg: n === 'Animals' ? '#c8434f' : '#fffaf3', fg: n === 'Animals' ? '#fff' : 'var(--color-text)' })),
+      ...(() => { const names = [['Guests', '15'], ['Approvals', '9'], ['Event & schedule', ''], ['Picnic guide', ''], ['Memories', '12'], ['Gallery', '48'], ['Games', ''], ['Scores & sessions', '']];
+        const mk = a => names.map(([n, c]) => ({ n, c, bg: n === a ? '#c8434f' : 'transparent' }));
+        return { nav: mk('Guests'), nav2: mk('Approvals'), nav3: mk('Games') }; })(),
+      cfgTabs: ['Songs', 'Charades prompts', 'Heads Up words', 'Hunt missions', 'Berry Match levels', 'Teams'].map((n, i) => ({ n, bg: i ? '#fffaf3' : 'var(--color-text)', fg: i ? 'var(--color-text)' : '#fff' })),
+      missions: [
+        { n: 'The Sweetest Hug', d: 'Hug someone you just met', st: 'Approved', pts: '+10', bg: 'var(--color-accent-2-200)', fg: 'var(--color-accent-2-800)' },
+        { n: 'Strawberry Spotting', d: 'Find five strawberries in one shot', st: 'Waiting', pts: '', bg: 'var(--color-accent-200)', fg: 'var(--color-accent-800)' },
+        { n: 'Catch the Giggle', d: 'Photograph Amelia laughing', st: 'Try again', pts: '', bg: '#f7e3df', fg: '#7d222b' },
+        { n: 'Berry Besties', d: 'Two guests in matching colours', st: 'Take photo', pts: '', bg: 'var(--color-text)', fg: '#fff' },
+        { n: 'Strike a Pose', d: 'Your best birthday pose', st: 'Take photo', pts: '', bg: 'var(--color-text)', fg: '#fff' },
+      ],
+      huCorrect: ['Giraffe', 'Elephant', 'Lion', 'Zebra', 'Flamingo'], huPass: ['Chameleon', 'Warthog'],
+      teams: [
+        { n: 'Strawberries', s: '12', bg: '#c8434f', fg: '#fff', on: true },
+        { n: 'Daisies', s: '9', bg: '#fffaf3', fg: 'var(--color-text)', on: false },
+        { n: 'Cherries', s: '7', bg: '#fffaf3', fg: 'var(--color-text)', on: false },
+      ],
+      cats: ['Baby things', 'Animals', 'Movies', 'Everyday', 'Family', 'Funny', 'Disney', 'Tanzanian culture', 'Birthday'],
+      songs: Array.from({ length: 8 }, (_, i) => ({ n: String(i + 1).padStart(2, '0'), t: 'Song title TBC', a: 'Artist TBC', st: i < 3 ? 'Played' : i === 3 ? 'Now' : '', bg: i === 3 ? '#f7e3df' : 'transparent' })),
+      guesses: [
+        { t: 'Strawberries', g: 'Title + artist', time: '0:14' },
+        { t: 'Cherries', g: 'Artist only', time: '0:19' },
+        { t: 'Daisies', g: 'Title only', time: '0:22' },
+      ],
+      subs: [
+        { m: 'The Sweetest Hug', by: 'Team Daisies', t: '11:42' },
+        { m: 'Strawberry Spotting', by: 'Grace', t: '11:44' },
+        { m: 'Catch the Giggle', by: 'Daudi', t: '11:45' },
+        { m: 'Berry Besties', by: 'Team Cherries', t: '11:47' },
+        { m: 'Strike a Pose', by: 'Mama Amina', t: '11:48' },
+        { m: 'Berry Funny', by: 'Uncle Baraka', t: '11:50' },
+      ],
+      huntBoard: [['Team Daisies', '40'], ['Grace', '30'], ['Team Cherries', '30'], ['Daudi', '20']].map(([n, p], i) => ({ n, p, r: String(i + 1) })),
+      guests: [
+        ['Neema Mushi', 'Family', 'Yes', '3'], ['Baraka Mushi', 'Family', 'Yes', '1'], ['Amina Said', 'Friends', 'Yes', '2'], ['Grace Lyimo', 'Friends', 'No', '0'],
+        ['Daudi Kimaro', 'Neighbours', 'Yes', '1'], ['Wanjiru Njoroge', 'Family', 'No', '0'], ['Joseph Massawe', 'Friends', 'Yes', '0'],
+      ].map(([n, g, gal, up]) => ({ n, g, gal, up })),
+      queue: [
+        { k: 'Guestbook', by: 'Auntie Neema', m: 'Happy first birthday, sweet girl. You light up every room you crawl into!' },
+        { k: 'Wish', by: 'Daudi', m: 'Heri ya siku ya kuzaliwa!' },
+        { k: 'Photo', by: 'Grace Lyimo', m: '2 photos · gallery upload' },
+        { k: 'Prediction', by: 'Joseph Massawe', m: 'First word: "Baba", obviously' },
+      ],
+      playlist: Array.from({ length: 6 }, (_, i) => ({ n: String(i + 1).padStart(2, '0'), url: 'youtube.com/watch?v=…', st: '0:45', len: '15 s', ok: i === 4 ? 'Embedding blocked' : 'Embeds OK', okc: i === 4 ? '#7d222b' : 'var(--color-accent-2-700)' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

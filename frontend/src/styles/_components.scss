@@ -1,0 +1,82 @@
+// ===========================================================================
+// Shared components — the pieces every feature and game reuses, so the site
+// and the arcade read as one berry universe (NFR-1).
+// ===========================================================================
+@use 'motifs' as m;
+
+// -- buttons ---------------------------------------------------------------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  border: 0;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  padding: 14px 22px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--strawberry);
+  color: #fff;
+  &:hover { background: var(--strawberry-deep); }
+}
+
+.btn--pink {
+  background: var(--strawberry-pink);
+  color: var(--strawberry-ink);
+  font-size: 13.5px;
+  padding: 9px 16px;
+  white-space: nowrap;
+  &:hover { background: var(--strawberry-pink-deep); }
+}
+
+.btn--block { width: 100%; }
+
+// -- cards -----------------------------------------------------------------
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card--dark {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+// -- status pills: sage approves, terracotta waits, pink asks again --------
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill--approved { background: var(--color-accent-2-200); color: var(--color-accent-2-800); }
+.pill--waiting  { background: var(--color-accent-200);   color: var(--color-accent-800); }
+.pill--retry    { background: var(--strawberry-pink);    color: var(--strawberry-ink); }
+.pill--todo     { background: var(--color-text);         color: var(--color-bg); }
+
+// -- the gingham header with its scalloped edge ----------------------------
+.gingham-header {
+  position: relative;
+  @include m.gingham(30px);
+  padding-bottom: 30px;
+
+  @media (min-width: 768px) { @include m.gingham(48px); }
+
+  &::after {
+    content: '';
+    @include m.scalloped-edge();
+  }
+}

@@ -1,0 +1,91 @@
+<article class="home">
+
+  <!-- ----------------------------------------------- the gingham header -->
+  <header class="home__header gingham-header">
+    <div class="home__bar">
+      <span class="home__brandmark">{{ t().brand }}</span>
+
+      <!-- the language switch sits on every guest screen (NFR-15) -->
+      <div class="langswitch" role="group" [attr.aria-label]="'Language'">
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'en'"
+          [attr.aria-pressed]="lang() === 'en'"
+          (click)="toggleLang()">EN</button>
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'sw'"
+          [attr.aria-pressed]="lang() === 'sw'"
+          (click)="toggleLang()">SW</button>
+      </div>
+    </div>
+
+    <!-- placeholder art: replace with licensed illustration (NFR-7) -->
+    <div class="home__scene" role="img" aria-label="Amelia in the strawberry garden">
+      storybook scene:<br />Amelia in the<br />strawberry garden
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------ the opening -->
+  <section class="home__opening">
+    <span class="hand home__once">{{ t().once }}</span>
+    <h1>{{ t().title }}</h1>
+    <span class="home__when">{{ t().when }}</span>
+
+    <div class="countdown">
+      @for (part of countdown.parts(); track part.unitIndex) {
+        <div class="countdown__part">
+          <span class="countdown__value">{{ part.value }}</span>
+          <span class="hand countdown__unit">{{ t().countdownUnits[part.unitIndex] }}</span>
+        </div>
+      }
+    </div>
+
+    <span class="hand home__turn">&#8595; {{ t().turn }}</span>
+  </section>
+
+  <!-- -------------------------------------------------------- chapters -->
+  <section class="home__chapters">
+    @for (chapter of t().chapters; track chapter.title) {
+      <div class="card chapter">
+        <div class="chapter__head">
+          <div class="chapter__heading">
+            <span class="hand chapter__kicker">{{ chapter.kicker }}</span>
+            <h2>{{ chapter.title }}</h2>
+          </div>
+          <div class="chapter__art" aria-hidden="true">{{ chapter.art }}</div>
+        </div>
+
+        <p class="chapter__desc">{{ chapter.description }}</p>
+
+        <div class="chapter__links">
+          @for (link of chapter.links; track link.path) {
+            <a class="btn btn--pink" [routerLink]="link.path">{{ link.label }} &#8594;</a>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- chapter four: the arcade, the one dark card on the page -->
+    <div class="card card--dark arcade">
+      <span class="hand arcade__kicker">{{ t().arcadeKicker }}</span>
+      <h2>{{ t().arcadeTitle }}</h2>
+      <p class="arcade__desc">{{ t().arcadeDescription }}</p>
+
+      <div class="arcade__strip" aria-hidden="true">
+        @for (game of arcadeStrip; track game) {
+          <div class="arcade__tile">{{ game }}</div>
+        }
+      </div>
+
+      <a class="btn btn--primary btn--block" routerLink="/arcade">{{ t().play }}</a>
+    </div>
+  </section>
+
+  <footer class="home__footer">
+    <span class="home__brand">{{ t().brand }}</span>
+    <span class="hand home__footnote">{{ t().footer }}</span>
+  </footer>
+</article>

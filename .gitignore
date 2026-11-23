@@ -1,0 +1,28 @@
+# node
+node_modules/
+frontend/dist/
+frontend/.angular/
+
+# python
+__pycache__/
+*.py[cod]
+backend/.venv/
+backend/venv/
+backend/media/
+backend/staticfiles/
+db.sqlite3
+
+# env
+.env
+.env.*
+!.env.example
+
+# editors / os
+.DS_Store
+Thumbs.db
+*.log
+
+# installed agent skills — tooling, not project code
+.agents/
+.claude/skills/
+skills-lock.json

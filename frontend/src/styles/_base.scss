@@ -1,0 +1,64 @@
+// ===========================================================================
+// Base — the element defaults every screen inherits.
+// ===========================================================================
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-2);
+  text-wrap: balance;
+}
+
+h1 { font-size: 40px; }   // phone h1 is 32-40px
+h2 { font-size: 26px; }
+h3 { font-size: 22px; }
+h4 { font-size: 18px; }
+
+p { margin: 0 0 var(--space-3); text-wrap: pretty; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+
+// Caveat is for storybook asides only: chapter kickers, handwritten notes.
+// Never body text, never controls.
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.text-muted { color: var(--color-neutral-700); }
+
+// Focus is an accent outline with a 2px offset, on every interactive thing.
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--strawberry);
+  outline-offset: 2px;
+}
+
+::selection { background: color-mix(in srgb, var(--strawberry) 30%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

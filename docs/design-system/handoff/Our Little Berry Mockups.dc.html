@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="stylesheet" href="_ds/organic-593186d4-dd79-42a5-a230-a45aa3235797/styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@500;700&family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#ece3d3;font-family:Figtree,system-ui,sans-serif;color:#201e1d}a{color:#a8323d}a:hover{color:#7d222b}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}</style></helmet>
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">Developing <a class="dv-oid" href="#2b">2b</a>: the full homepage</span></div>
+<p style="margin:0 0 28px;max-width:760px;font:13px/1.55 system-ui,sans-serif;color:rgba(0,0,0,.6);text-wrap:pretty">The whole scrolling page at phone width. The sections are grouped into four storybook chapters, which keeps the list short and gives the Caveat asides a job. The page uses Organic tokens; strawberry red (#c8434f) is the one added accent. The EN / SW switch works.</p>
+<div class="dv-opts">
+<div class="dv-opt" id="3a"><div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Homepage, full length · first 844px is the opening screen</div>
+<div style="width:390px;border-radius:46px;overflow:hidden;background:var(--color-bg);box-shadow:0 0 0 10px var(--color-text),var(--shadow-lg);margin:10px;display:flex;flex-direction:column;font-family:var(--font-body);color:var(--color-text)">
+<div style="flex:none;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px;padding:0 0 30px;position:relative">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 26px 16px;font:600 14px var(--font-body)"><span>9:41</span>
+<div style="display:flex;gap:2px;background:#fff;border-radius:999px;padding:3px;font:700 11px var(--font-body);cursor:pointer" onClick="{{ toggleLang }}"><span style="padding:4px 9px;border-radius:999px;background:{{ enBg }};color:{{ enFg }}">EN</span><span style="padding:4px 9px;border-radius:999px;background:{{ swBg }};color:{{ swFg }}">SW</span></div></div>
+<div style="margin:0 auto;width:240px;height:260px;border-radius:120px 120px 28px 28px;border:8px solid #fffaf3;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e;text-align:center;box-sizing:border-box">storybook scene:<br>Amelia in the<br>strawberry garden</div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,var(--color-bg) 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:18px 28px 0;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+<span style="font:700 28px/1 Caveat;color:#a8323d;transform:rotate(-3deg)">{{ t.once }}</span>
+<h1 style="margin:0;font:400 40px/1.04 var(--font-heading);text-wrap:balance">{{ t.title }}</h1>
+<span style="font:500 15px var(--font-body);color:var(--color-neutral-700)">{{ t.when }}</span>
+<div style="display:flex;align-items:baseline;gap:18px;padding:14px 22px;margin-top:6px;border-radius:999px;background:#fffaf3;box-shadow:var(--shadow-sm)">
+<sc-for list="{{ cd }}" as="c" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;align-items:center"><span style="font:400 30px var(--font-heading);color:#c8434f">{{ c.v }}</span><span style="font:500 17px/1 Caveat;color:var(--color-neutral-700)">{{ c.l }}</span></div></sc-for>
+</div>
+<span style="font:600 18px Caveat;color:var(--color-neutral-600);margin-top:22px">↓ {{ t.turn }}</span>
+</div>
+<div style="padding:28px 20px 0;display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{ t.chapters }}" as="ch" hint-placeholder-count="3"><div style="background:#fffaf3;border-radius:var(--radius-lg);padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:700 20px/1 Caveat;color:#a8323d">{{ ch.k }}</span><h2 style="margin:0;font:400 26px/1.1 var(--font-heading)">{{ ch.title }}</h2></div><div style="flex:none;width:64px;height:64px;border-radius:50%;background:repeating-linear-gradient(45deg,#f6e2de 0 6px,#efd5d0 6px 12px);display:flex;align-items:center;justify-content:center;font:8px ui-monospace,Menlo,monospace;color:#8a5a55;text-align:center">{{ ch.art }}</div></div>
+<p style="margin:0;font:500 15px/1.45 var(--font-body);color:var(--color-neutral-700);text-wrap:pretty">{{ ch.desc }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><sc-for list="{{ ch.links }}" as="l" hint-placeholder-count="2"><a style="flex:none;white-space:nowrap;padding:9px 16px;border-radius:999px;background:#f7e3df;color:#7d222b;font:700 13.5px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#f0cfc9">{{ l }} →</a></sc-for></div>
+</div></sc-for>
+<div style="background:var(--color-text);color:var(--color-bg);border-radius:var(--radius-lg);padding:22px;display:flex;flex-direction:column;gap:10px">
+<span style="font:700 20px/1 Caveat;color:#f3a9a5">{{ t.arcadeK }}</span>
+<h2 style="margin:0;font:400 28px/1.1 var(--font-heading)">Strawberry Arcade</h2>
+<p style="margin:0;font:500 15px/1.45 var(--font-body);opacity:.85">{{ t.arcadeDesc }}</p>
+<div style="display:flex;gap:8px;overflow:hidden;margin:4px -22px 0 0">
+<sc-for list="{{ gamesShort }}" as="g" hint-placeholder-count="4"><div style="flex:none;width:96px;height:96px;border-radius:24px;background:#3a332f;padding:10px;box-sizing:border-box;display:flex;align-items:flex-end;font:600 12px/1.2 var(--font-body)">{{ g }}</div></sc-for>
+</div>
+<a style="margin-top:6px;padding:14px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px var(--font-body);text-decoration:none;cursor:pointer" style-hover="background:#a8323d">{{ t.play }}</a>
+</div>
+</div>
+<div style="padding:30px 28px 40px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+<span style="font:400 18px var(--font-heading);color:#a8323d">Our Little Berry</span>
+<span style="font:600 18px Caveat;color:var(--color-neutral-700)">{{ t.footer }}</span>
+</div>
+</div></div>
+</div>
+<p class="dv-next">Try next: "build the Schedule and Picnic guide pages" · "show the arcade home in this style" · "try a desktop width of <a class="dv-oid" href="#3a">3a</a>"</p>
+</section>
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Homepage: three storybook directions, varying type and illustration treatment</span></div>
+<p style="margin:0 0 28px;max-width:760px;font:13px/1.55 system-ui,sans-serif;color:rgba(0,0,0,.6);text-wrap:pretty">Same content and palette in all three. No invitation or RSVP on the site. Tap EN / SW on any phone to switch all three to the Swahili sample (Swahili copy should be checked by a native speaker). <b>2a</b> stays on Organic type (Caprasimo + Figtree) with round photo masks. <b>2b</b> adds Caveat handwriting for storybook asides and uses an arched window for one illustration scene. <b>2c</b> swaps the display face to Young Serif for a classic picture-book feel, with sticker-style spot illustrations; this departs from the system's Caprasimo-only rule.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="2a"><div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Caprasimo + Figtree · round photo masks, blob accents</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:#fbf4ea;box-shadow:0 0 0 10px #201e1d,0 20px 50px rgba(0,0,0,.25);margin:10px;display:flex;flex-direction:column;position:relative">
+<div style="position:absolute;right:-70px;top:-60px;width:260px;height:260px;border-radius:50%;background:#f3d3cf"></div>
+<div style="position:absolute;left:-50px;top:300px;width:130px;height:130px;border-radius:50%;background:#dfe5d3"></div>
+<div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font:600 14px Figtree"><span>9:41</span>
+<div style="display:flex;gap:2px;background:#fff;border-radius:999px;padding:3px;font:700 11px Figtree;cursor:pointer" onClick="{{ toggleLang }}"><span style="padding:4px 9px;border-radius:999px;background:{{ enBg }};color:{{ enFg }}">EN</span><span style="padding:4px 9px;border-radius:999px;background:{{ swBg }};color:{{ swFg }}">SW</span></div></div>
+<div style="position:relative;padding:16px 26px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:10px;align-items:flex-end">
+<div style="width:136px;height:136px;border-radius:50%;border:6px solid #fff;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e;box-shadow:0 8px 24px rgba(120,40,40,.15)">photo of Amelia</div>
+<div style="width:84px;height:84px;border-radius:50%;border:5px solid #fff;background:repeating-linear-gradient(45deg,#f6e2de 0 6px,#efd5d0 6px 12px);display:flex;align-items:center;justify-content:center;font:9px ui-monospace,Menlo,monospace;color:#8a5a55;text-align:center">berry<br>character</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font:700 12px Figtree;letter-spacing:.12em;text-transform:uppercase;color:#a8323d">Our Little Berry</span>
+<h1 style="margin:0;font:400 36px/1.02 Caprasimo;text-wrap:balance">{{ t.title }}</h1>
+<p style="margin:0;font:500 16px/1.45 Figtree;color:#4a403a;text-wrap:pretty">{{ t.story }}</p>
+<span style="font:600 14px Figtree;color:#4c5a37">{{ t.when }}</span>
+</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ cd }}" as="c" hint-placeholder-count="4"><div style="flex:1;padding:10px 0;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center"><span style="font:400 24px Caprasimo;color:#c8434f">{{ c.v }}</span><span style="font:600 10px Figtree;color:#6b5d55;text-transform:uppercase">{{ c.l }}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:7px">
+<sc-for list="{{ t.sections }}" as="s" hint-placeholder-count="8"><span style="padding:8px 13px;border-radius:999px;background:#fff;font:600 12.5px Figtree">{{ s }}</span></sc-for>
+</div>
+<div style="padding:14px 18px;border-radius:24px;background:#7a8a5e;color:#fff;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 19px Caprasimo">Strawberry Arcade</span><span style="font:500 12px Figtree">{{ t.games }}</span></div><span style="padding:8px 16px;border-radius:999px;background:#fff;color:#4c5a37;font:700 13px Figtree">{{ t.play }}</span></div>
+</div>
+</div></div>
+<div class="dv-opt" id="2b"><div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Caprasimo + Caveat asides · arched illustration window, scalloped edge</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:#fbf4ea;box-shadow:0 0 0 10px #201e1d,0 20px 50px rgba(0,0,0,.25);margin:10px;display:flex;flex-direction:column">
+<div style="flex:none;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.24) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.24) 50%,transparent 50%);background-size:30px 30px;padding:0 0 26px;position:relative">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 26px 14px;font:600 14px Figtree"><span>9:41</span>
+<div style="display:flex;gap:2px;background:#fff;border-radius:999px;padding:3px;font:700 11px Figtree;cursor:pointer" onClick="{{ toggleLang }}"><span style="padding:4px 9px;border-radius:999px;background:{{ enBg }};color:{{ enFg }}">EN</span><span style="padding:4px 9px;border-radius:999px;background:{{ swBg }};color:{{ swFg }}">SW</span></div></div>
+<div style="margin:0 auto;width:200px;height:200px;border-radius:100px 100px 24px 24px;border:8px solid #fffaf3;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e;text-align:center;box-sizing:border-box">storybook scene:<br>Amelia in the<br>strawberry garden</div>
+<div style="position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 18px,#fbf4ea 12px,transparent 12.5px);background-size:24px 18px"></div>
+</div>
+<div style="padding:10px 28px 0;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center">
+<span style="font:700 26px/1 Caveat;color:#a8323d;transform:rotate(-3deg)">{{ t.once }}</span>
+<h1 style="margin:0;font:400 33px/1.04 Caprasimo;text-wrap:balance">{{ t.title }}</h1>
+<span style="font:500 15px Figtree;color:#5a4e47">{{ t.when }}</span>
+<div style="display:flex;align-items:baseline;gap:14px;padding:2px 0">
+<sc-for list="{{ cd }}" as="c" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;align-items:center"><span style="font:400 30px Caprasimo;color:#c8434f">{{ c.v }}</span><span style="font:500 17px/1 Caveat;color:#6b5d55">{{ c.l }}</span></div></sc-for>
+</div>
+<div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;text-align:left;padding-top:0">
+<sc-for list="{{ t.sections }}" as="s" hint-placeholder-count="8"><div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1.5px dashed #ecd9c6;font:600 13px Figtree"><span style="width:8px;height:8px;border-radius:50%;background:#c8434f;flex:none"></span>{{ s }}</div></sc-for>
+</div>
+<div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:24px;background:#201e1d;color:#fbf4ea;text-align:left"><span style="font:400 18px Caprasimo;color:#f3a9a5">Strawberry Arcade</span><span style="font:700 20px Caveat">{{ t.play }} →</span></div>
+</div>
+</div></div>
+<div class="dv-opt" id="2c"><div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Young Serif + Figtree · sticker spot illustrations, taped polaroid</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:#f5ead8;box-shadow:0 0 0 10px #201e1d,0 20px 50px rgba(0,0,0,.25);margin:10px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font:600 14px Figtree"><span>9:41</span>
+<div style="display:flex;gap:2px;background:#fff;border-radius:999px;padding:3px;font:700 11px Figtree;cursor:pointer" onClick="{{ toggleLang }}"><span style="padding:4px 9px;border-radius:999px;background:{{ enBg }};color:{{ enFg }}">EN</span><span style="padding:4px 9px;border-radius:999px;background:{{ swBg }};color:{{ swFg }}">SW</span></div></div>
+<div style="padding:20px 28px 0;display:flex;flex-direction:column;gap:6px">
+<span style="font:600 13px Figtree;letter-spacing:.14em;text-transform:uppercase;color:#4c5a37">Our Little Berry</span>
+<h1 style="margin:0;font:400 40px/1.08 'Young Serif',serif;color:#201e1d;text-wrap:balance">{{ t.title }}</h1>
+</div>
+<div style="position:relative;height:270px;margin-top:12px">
+<div style="position:absolute;left:50px;top:14px;width:210px;padding:12px 12px 36px;background:#fff;border-radius:10px;transform:rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.13)">
+<div style="height:180px;border-radius:6px;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e">photo of Amelia</div>
+<span style="position:absolute;bottom:10px;left:14px;font:400 15px 'Young Serif',serif">{{ t.age }}</span>
+<div style="position:absolute;top:-10px;left:72px;width:70px;height:22px;background:rgba(243,211,207,.85);transform:rotate(4deg)"></div></div>
+<div style="position:absolute;right:22px;top:0;width:92px;height:92px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center"><div style="width:76px;height:76px;border-radius:50%;background:repeating-linear-gradient(45deg,#f6e2de 0 6px,#efd5d0 6px 12px);display:flex;align-items:center;justify-content:center;font:9px ui-monospace,Menlo,monospace;color:#8a5a55;text-align:center">strawberry<br>sticker</div></div>
+<div style="position:absolute;left:16px;bottom:6px;width:70px;height:70px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)"><div style="width:58px;height:58px;border-radius:50%;background:repeating-linear-gradient(45deg,#e4ead9 0 6px,#d9e1cb 6px 12px);display:flex;align-items:center;justify-content:center;font:8px ui-monospace,Menlo,monospace;color:#4c5a37;text-align:center">daisy<br>sticker</div></div>
+<div style="position:absolute;right:30px;bottom:18px;padding:12px 16px;border-radius:22px;background:#c8434f;color:#fff;display:flex;flex-direction:column;align-items:center;transform:rotate(5deg)"><span style="font:400 34px/1 'Young Serif',serif">{{ d }}</span><span style="font:600 11px Figtree;text-transform:uppercase;letter-spacing:.06em">{{ t.daysLeft }}</span></div>
+</div>
+<div style="padding:10px 28px 0;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font:400 17px/1.45 'Young Serif',serif;color:#3b332e;text-wrap:pretty">{{ t.story }}</p>
+<span style="font:600 14px Figtree;color:#5a4e47">{{ t.when }}</span>
+<div style="display:flex;gap:10px">
+<a style="flex:1;padding:14px 0;text-align:center;border-radius:999px;background:#7a8a5e;color:#fff;font:700 15px Figtree;text-decoration:none;cursor:pointer">Arcade</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 14px">
+<sc-for list="{{ t.sections }}" as="s" hint-placeholder-count="8"><span style="font:500 14px 'Young Serif',serif;color:#a8323d;text-decoration:underline;text-decoration-color:#f3a9a5;text-underline-offset:4px">{{ s }}</span></sc-for>
+</div>
+</div>
+</div></div>
+</div>
+<p class="dv-next">Try next: "<a class="dv-oid" href="#2b">2b</a>'s arched scene with <a class="dv-oid" href="#2c">2c</a>'s serif" · "push <a class="dv-oid" href="#2a">2a</a> further with more blobs" · "build Invitation + RSVP in the picked direction"</p>
+</section>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Homepage directions + two supporting screens</span></div>
+<p style="margin:0 0 28px;max-width:720px;font:13px/1.55 system-ui,sans-serif;color:rgba(0,0,0,.6);text-wrap:pretty">Built on the Organic system (cream ground, Caprasimo over Figtree, pill shapes) with a strawberry red added as the main accent and sage kept as the second voice. Gingham is CSS so the SCSS system can reproduce it. Illustrations and photos are placeholders; per NFR-7 they come from licensed sources. Countdown is live to 10:00 EAT, 13 Dec 2026.</p>
+<div class="dv-opts">
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Storybook card: gingham band, tile grid of sections</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:#fbf4ea;box-shadow:0 0 0 10px #201e1d,0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;margin:10px">
+<div style="flex:none;height:160px;position:relative;background-color:#fbf4ea;background-image:linear-gradient(90deg,rgba(200,67,79,.22) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.22) 50%,transparent 50%);background-size:28px 28px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font:600 14px Figtree">
+<span>9:41</span>
+<div style="display:flex;gap:2px;background:#fff;border-radius:999px;padding:3px;font:700 11px Figtree"><span style="padding:4px 9px;border-radius:999px;background:#c8434f;color:#fff">EN</span><span style="padding:4px 9px;color:#6b5d55">SW</span></div>
+</div>
+<div style="position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;border:6px solid #fbf4ea;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e;text-align:center">photo of<br>Amelia</div>
+</div>
+<div style="flex:1;overflow:hidden;padding:80px 24px 0;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+<div style="display:flex;flex-direction:column;gap:6px;align-items:center">
+<span style="font:700 12px Figtree;letter-spacing:.12em;text-transform:uppercase;color:#a8323d">You're invited</span>
+<h1 style="margin:0;font:400 40px/1.02 Caprasimo;color:#201e1d">Amelia is<br>turning one</h1>
+<span style="font:500 15px Figtree;color:#5a4e47">Sun 13 December · 10:00 am · Arusha</span>
+</div>
+<div style="display:flex;gap:8px">
+<div style="width:64px;padding:10px 0;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center"><span style="font:400 26px Caprasimo;color:#c8434f">{{ d }}</span><span style="font:600 10px Figtree;color:#6b5d55;text-transform:uppercase">days</span></div>
+<div style="width:64px;padding:10px 0;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center"><span style="font:400 26px Caprasimo;color:#c8434f">{{ h }}</span><span style="font:600 10px Figtree;color:#6b5d55;text-transform:uppercase">hrs</span></div>
+<div style="width:64px;padding:10px 0;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center"><span style="font:400 26px Caprasimo;color:#c8434f">{{ m }}</span><span style="font:600 10px Figtree;color:#6b5d55;text-transform:uppercase">min</span></div>
+<div style="width:64px;padding:10px 0;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center"><span style="font:400 26px Caprasimo;color:#c8434f">{{ s }}</span><span style="font:600 10px Figtree;color:#6b5d55;text-transform:uppercase">sec</span></div>
+</div>
+<div style="display:flex;gap:10px;width:100%">
+<a style="flex:1;padding:15px 0;border-radius:999px;background:#c8434f;color:#fff;font:700 15px Figtree;text-decoration:none" style-hover="background:#a8323d">RSVP</a>
+<a style="flex:1;padding:15px 0;border-radius:999px;background:#fff;color:#201e1d;font:700 15px Figtree;text-decoration:none;box-shadow:inset 0 0 0 2px #e5d6c4">Invitation</a>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;text-align:left">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="9"><div style="padding:12px 12px 10px;border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#f3d3cf"></span><span style="font:600 12.5px Figtree">{{ t }}</span></div></sc-for>
+</div>
+<div style="width:100%;padding:14px 18px;border-radius:24px;background:#7a8a5e;color:#fff;display:flex;justify-content:space-between;align-items:center;text-align:left"><div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 19px Caprasimo">Strawberry Arcade</span><span style="font:500 12px Figtree;opacity:.9">7 party games</span></div><span style="padding:8px 14px;border-radius:999px;background:#fff;color:#4c5a37;font:700 13px Figtree">Play</span></div>
+</div>
+</div></div>
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Picnic blanket: full gingham, letter-style invitation card</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;box-shadow:0 0 0 10px #201e1d,0 20px 50px rgba(0,0,0,.25);margin:10px;background-color:#f7e3df;background-image:linear-gradient(90deg,rgba(200,67,79,.28) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.28) 50%,transparent 50%);background-size:40px 40px;display:flex;flex-direction:column;padding:0 16px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 10px 12px;font:600 14px Figtree"><span>9:41</span><span style="padding:5px 12px;border-radius:999px;background:#fff;font:700 11px Figtree">EN · SW</span></div>
+<div style="background:#fffaf3;border-radius:36px;padding:28px 24px 22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 30px rgba(120,40,40,.18)">
+<div style="height:120px;border-radius:999px 999px 24px 24px;background:repeating-linear-gradient(45deg,#f1e3d3 0 8px,#e9d8c5 8px 16px);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;color:#7a6a5e">strawberry character art</div>
+<h1 style="margin:0;font:400 36px/1.05 Caprasimo;color:#a8323d">Our Little Berry</h1>
+<p style="margin:0;font:500 16px/1.45 Figtree;color:#3b332e;text-wrap:pretty">Join us to celebrate Amelia's first birthday with a picnic in the garden.</p>
+<div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:500 14px Figtree;color:#3b332e"><span style="color:#8a7a6e">When</span><span>Sun 13 Dec 2026, 10:00 am</span><span style="color:#8a7a6e">Where</span><span>At home, Arusha</span><span style="color:#8a7a6e">In</span><span style="font-weight:700;color:#c8434f">{{ d }} days, {{ h }} hrs</span></div>
+<a style="padding:15px 0;text-align:center;border-radius:999px;background:#c8434f;color:#fff;font:700 15px Figtree;text-decoration:none" style-hover="background:#a8323d">RSVP now</a>
+</div>
+<div style="margin-top:14px;background:#fffaf3;border-radius:32px;padding:8px 20px;display:flex;flex-direction:column">
+<sc-for list="{{ menu }}" as="it" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1.5px dashed #ecd9c6"><span style="font:400 14px Caprasimo;color:#c8434f;width:22px">{{ it.n }}</span><span style="flex:1;font:600 15px Figtree">{{ it.t }}</span><span style="font:600 14px Figtree;color:#b9a796">›</span></div></sc-for>
+</div>
+</div></div>
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Scrapbook: big countdown, tilted keepsake cards, arcade block</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:#f5ead8;box-shadow:0 0 0 10px #201e1d,0 20px 50px rgba(0,0,0,.25);margin:10px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font:600 14px Figtree"><span>9:41</span><span style="font:700 11px Figtree;color:#a8323d">EN / SW</span></div>
+<div style="padding:22px 26px 0;display:flex;flex-direction:column;gap:4px">
+<span style="font:700 12px Figtree;letter-spacing:.12em;text-transform:uppercase;color:#4c5a37">Amelia's first birthday</span>
+<div style="display:flex;align-items:baseline;gap:10px"><span style="font:400 120px/0.9 Caprasimo;color:#c8434f;letter-spacing:-.02em">{{ d }}</span><span style="font:400 26px/1.05 Caprasimo">days<br>to go</span></div>
+<span style="font:500 14px Figtree;color:#5a4e47">{{ h }}h {{ m }}m {{ s }}s · 13 Dec, 10:00 am</span>
+</div>
+<div style="position:relative;height:250px;margin:18px 0 0">
+<div style="position:absolute;left:26px;top:10px;width:170px;padding:10px 10px 30px;background:#fff;border-radius:14px;transform:rotate(-5deg);box-shadow:0 8px 20px rgba(0,0,0,.12)"><div style="height:150px;border-radius:8px;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:10px ui-monospace,Menlo,monospace;color:#7a6a5e">newborn photo</div><span style="position:absolute;bottom:8px;left:12px;font:600 12px Figtree">Memory timeline</span></div>
+<div style="position:absolute;left:180px;top:40px;width:170px;padding:10px 10px 30px;background:#fff;border-radius:14px;transform:rotate(4deg);box-shadow:0 8px 20px rgba(0,0,0,.12)"><div style="height:150px;border-radius:8px;background:repeating-linear-gradient(45deg,#eadccc 0 8px,#e2d2c0 8px 16px);display:flex;align-items:center;justify-content:center;font:10px ui-monospace,Menlo,monospace;color:#7a6a5e">gallery photo</div><span style="position:absolute;bottom:8px;left:12px;font:600 12px Figtree">Photo gallery</span></div>
+<div style="position:absolute;right:20px;top:0;width:58px;height:58px;border-radius:50%;background:#c8434f;color:#fff;display:flex;align-items:center;justify-content:center;font:400 13px/1 Caprasimo;text-align:center;transform:rotate(10deg)">RSVP</div>
+</div>
+<div style="padding:0 20px;display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="7"><span style="padding:9px 15px;border-radius:999px;background:#fffaf3;font:600 13px Figtree;box-shadow:inset 0 0 0 1.5px #e5d6c4">{{ c }}</span></sc-for>
+</div>
+<div style="margin:18px 20px 0;flex:1;border-radius:32px 32px 0 0;background:#201e1d;color:#fbf4ea;padding:20px 22px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 22px Caprasimo;color:#f3a9a5">Strawberry Arcade</span><span style="font:600 12px Figtree;opacity:.7">7 games ›</span></div>
+<div style="display:flex;gap:8px;overflow:hidden">
+<sc-for list="{{ gamesShort }}" as="g" hint-placeholder-count="4"><div style="flex:none;width:92px;height:70px;border-radius:18px;background:#3a332f;padding:10px;box-sizing:border-box;display:flex;align-items:flex-end;font:600 12px/1.2 Figtree">{{ g }}</div></sc-for>
+</div>
+</div>
+</div></div>
+<div class="dv-opt" id="1d"><div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Arcade home (guest phone): seven games, equal weight</div>
+<div style="width:390px;height:844px;border-radius:46px;overflow:hidden;background:#fbf4ea;box-shadow:0 0 0 10px #201e1d,0 20px 50px rgba(0,0,0,.25);margin:10px;display:flex;flex-direction:column">
+<div style="padding:16px 26px 18px;background-color:#7a8a5e;background-image:linear-gradient(90deg,rgba(255,255,255,.14) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.14) 50%,transparent 50%);background-size:28px 28px;color:#fff;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;font:600 14px Figtree"><span>9:41</span><span>‹ Home</span></div>
+<h1 style="margin:0;font:400 34px/1 Caprasimo">Strawberry<br>Arcade</h1>
+</div>
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ games }}" as="g" hint-placeholder-count="7"><div style="display:flex;gap:12px;align-items:center;padding:10px;background:#fff;border-radius:22px"><div style="flex:none;width:58px;height:58px;border-radius:16px;background:repeating-linear-gradient(45deg,#f6e2de 0 6px,#efd5d0 6px 12px)"></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:400 16px Caprasimo">{{ g.name }}</span><span style="font:500 12.5px/1.3 Figtree;color:#5a4e47">{{ g.desc }}</span></div><span style="flex:none;padding:4px 9px;border-radius:999px;background:{{ g.bg }};color:{{ g.fg }};font:700 10px Figtree;text-transform:uppercase;letter-spacing:.04em">{{ g.type }}</span></div></sc-for>
+</div>
+</div></div>
+<div class="dv-opt" id="1e"><div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Nappy Dash, TV display (1280×720, no controls)</div>
+<div style="width:1280px;height:720px;border-radius:20px;overflow:hidden;background:#201e1d;color:#fbf4ea;display:grid;grid-template-columns:1fr 400px;box-shadow:0 20px 50px rgba(0,0,0,.25)">
+<div style="display:flex;flex-direction:column;justify-content:space-between;padding:52px 60px;background-color:#2a2522;background-image:linear-gradient(90deg,rgba(200,67,79,.12) 50%,transparent 50%),linear-gradient(rgba(200,67,79,.12) 50%,transparent 50%);background-size:60px 60px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:400 34px Caprasimo;color:#f3a9a5">Nappy Dash</span><span style="padding:10px 22px;border-radius:999px;background:#c8434f;font:700 20px Figtree">Running</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:600 26px Figtree;opacity:.75">Now changing</span><span style="font:400 64px/1 Caprasimo">Auntie Neema</span></div>
+<div style="font:700 190px/1 Figtree;font-variant-numeric:tabular-nums;letter-spacing:-.03em">00:42<span style="color:#f3a9a5">.17</span></div>
+</div>
+<div style="background:#fbf4ea;color:#201e1d;padding:44px 36px;display:flex;flex-direction:column;gap:16px">
+<span style="font:400 32px Caprasimo">Fastest changers</span>
+<sc-for list="{{ board }}" as="b" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:22px;background:{{ b.bg }}"><span style="font:400 26px Caprasimo;color:#c8434f;width:26px">{{ b.r }}</span><span style="flex:1;font:600 24px Figtree">{{ b.n }}</span><span style="font:700 24px Figtree;font-variant-numeric:tabular-nums">{{ b.t }}</span></div></sc-for>
+</div>
+</div></div>
+</div>
+<p class="dv-next">Try next: "go with <a class="dv-oid" href="#1a">1a</a> but use the scrapbook countdown from <a class="dv-oid" href="#1c">1c</a>" · "mock Invitation + RSVP in <a class="dv-oid" href="#1b">1b</a>'s style" · "add host controls for Nappy Dash"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { now: Date.now() };
+  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const diff = Math.max(0, Date.parse('2026-12-13T10:00:00+03:00') - this.state.now);
+    const sec = Math.floor(diff / 1000), p = n => String(n).padStart(2, '0');
+    const sections = ['Invitation','RSVP','Schedule','Memories','Gallery','Guestbook','Predictions','Wishes','Picnic guide'];
+    const types = { party: ['#f3d3cf','#7d222b'], solo: ['#dfe5d3','#3f4a2d'], group: ['#f2dcc6','#7a3f17'] };
+    const games = [
+      ['Nappy Dash','Race to change the doll\'s nappy against the clock','party','Party'],
+      ['Strawberry Charades','Act it out, no talking, your team guesses','party','Party'],
+      ['Guess That Song','Name the title or artist from a short clip','party','Party'],
+      ['Berry Match','Swap berries, make lines, set off cascades','solo','Solo'],
+      ['Berry Dino Run','Jump the garden obstacles, collect berries','solo','Solo'],
+      ['Photo Scavenger Hunt','Five photo missions around the party','group','Hunt'],
+      ['Berry Heads Up','Phone on your forehead, guess from clues','group','Group'],
+    ].map(([name, desc, k, type]) => ({ name, desc, type, bg: types[k][0], fg: types[k][1] }));
+    const sw = this.state.lang === 'sw';
+    const T = sw ? {
+      invited: 'Umealikwa', title: 'Amelia anatimiza mwaka mmoja', once: 'Hapo zamani za kale…',
+      story: 'Beri yetu ndogo ilifika mwaka mmoja uliopita. Karibu kwenye sherehe yake tusherehekee pamoja.',
+      when: 'Jumapili 13 Desemba · Saa 4:00 asubuhi · Arusha', rsvp: 'Thibitisha', invite: 'Mwaliko',
+      games: 'Michezo 7 ya sherehe', play: 'Cheza', age: 'Mwaka mmoja', daysLeft: 'siku zimebaki',
+      units: ['siku', 'saa', 'dakika', 'sekunde'],
+      turn: 'Fungua ukurasa', arcadeK: 'Sura ya nne', arcadeDesc: 'Michezo saba ya kucheza kwenye sherehe.', footer: 'Imetengenezwa kwa upendo kwa Amelia',
+      chapters: [
+        { k: 'Sura ya kwanza', title: 'Siku yenyewe', desc: 'Kinachoendelea kwenye sherehe, saa kwa saa.', art: 'party\ntent', links: ['Ratiba'] },
+        { k: 'Sura ya pili', title: 'Mwaka wake wa kwanza', desc: 'Mwaka wa matukio madogo, kwa picha.', art: 'baby\nsteps', links: ['Kumbukumbu', 'Picha'] },
+        { k: 'Sura ya tatu', title: 'Maneno kwa Amelia', desc: 'Acha ujumbe, salamu ya heri au utabiri kuhusu maisha yake ya baadaye.', art: 'letter', links: ['Kitabu cha wageni', 'Salamu za heri', 'Utabiri'] },
+      ],
+      sections: ['Ratiba', 'Mwongozo wa pikiniki', 'Kumbukumbu', 'Picha', 'Kitabu cha wageni', 'Utabiri', 'Salamu za heri', 'Misimbo ya QR'],
+    } : {
+      invited: "You're invited", title: 'Amelia is turning one', once: 'Once upon a time…',
+      story: 'Our little berry arrived a year ago. Come and celebrate with us at her party.',
+      when: 'Sunday 13 December · 10:00 am · Arusha', rsvp: 'RSVP', invite: 'Invitation',
+      games: '7 party games', play: 'Play', age: 'One year old', daysLeft: 'days to go',
+      units: ['days', 'hrs', 'min', 'sec'],
+      turn: 'Turn the page', arcadeK: 'Chapter four', arcadeDesc: 'Seven games to play at the party.', footer: 'Made with love for Amelia',
+      chapters: [
+        { k: 'Chapter one', title: 'The big day', desc: "What's happening at the party, hour by hour.", art: 'party\ntent', links: ['Schedule'] },
+        { k: 'Chapter two', title: 'Her first year', desc: 'A year of little moments, in photos.', art: 'baby\nsteps', links: ['Memory timeline', 'Gallery'] },
+        { k: 'Chapter three', title: 'Words for Amelia', desc: 'Leave a note, a wish or a guess about her future.', art: 'letter', links: ['Guestbook', 'Wishes', 'Predictions'] },
+      ],
+      sections: ['Schedule', 'Picnic guide', 'Memories', 'Gallery', 'Guestbook', 'Predictions', 'Wishes', 'QR codes'],
+    };
+    const vals = [Math.floor(sec / 86400), p(Math.floor(sec % 86400 / 3600)), p(Math.floor(sec % 3600 / 60)), p(sec % 60)];
+    const on = ['#c8434f', '#fff'], off = ['transparent', '#6b5d55'];
+    return {
+      t: T, cd: vals.map((v, i) => ({ v, l: T.units[i] })),
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'sw' ? 'en' : 'sw' })),
+      enBg: (sw ? off : on)[0], enFg: (sw ? off : on)[1], swBg: (sw ? on : off)[0], swFg: (sw ? on : off)[1],
+      d: Math.floor(sec / 86400), h: p(Math.floor(sec % 86400 / 3600)), m: p(Math.floor(sec % 3600 / 60)), s: p(sec % 60),
+      tiles: sections,
+      menu: ['Invitation','Schedule','Picnic guide','Memory timeline','Gallery','Guestbook, wishes & predictions','Strawberry Arcade'].map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t })),
+      chips: ['Schedule','Picnic guide','Guestbook','Predictions','Wishes','Invitation'],
+      gamesShort: ['Nappy Dash','Charades','Guess That Song','Berry Match','Dino Run'],
+      games,
+      board: [['1','Baba Joh','00:38.04'],['2','Mama Amina','00:41.90'],['3','Uncle Baraka','00:47.55'],['4','Grace','00:52.12'],['5','Daudi','01:03.40']].map(([r,n,t], i) => ({ r, n, t, bg: i === 0 ? '#f3d3cf' : '#fff' })),
+    };
+  }
+}
+</script>
+</body>
+</html>
