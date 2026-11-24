@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, catchError, map, of, tap, throwError } from 'rxjs';
+import { Observable, catchError, finalize, map, of, shareReplay, tap, throwError } from 'rxjs';
 
 import { Api } from '../api/api';
 
@@ -20,6 +20,12 @@ interface TokenPair {
   admin: Admin;
 }
 
+interface RefreshedPair {
+  access: string;
+  /** Present because tokens rotate on refresh. */
+  refresh?: string;
+}
+
 /**
  * Admin sign-in (FR-A1).
  *
@@ -33,6 +39,8 @@ export class Auth {
   private readonly api = inject(Api);
 
   private readonly _admin = signal<Admin | null>(null);
+  /** The one refresh in flight, shared so parallel 401s do not race. */
+  private refreshing: Observable<string> | null = null;
   /** Null until the stored token has been checked, so a guard can wait. */
   private readonly _restored = signal(false);
 
@@ -56,7 +64,34 @@ export class Auth {
     );
   }
 
+  /**
+   * Trades the refresh token for a new access token.
+   *
+   * Callers share whichever refresh is already in flight. Tokens rotate, so
+   * two refreshes at once would mean the second one presenting a token the
+   * first had already spent, and an admin signed out mid-game for no reason.
+   */
+  refresh(): Observable<string> {
+    const stored = this.read(REFRESH_KEY);
+    if (!stored) return throwError(() => new Error('No refresh token stored.'));
+
+    this.refreshing ??= this.api
+      .post<RefreshedPair>('/auth/token/refresh/', { refresh: stored })
+      .pipe(
+        tap((pair) => {
+          this.write(ACCESS_KEY, pair.access);
+          if (pair.refresh) this.write(REFRESH_KEY, pair.refresh);
+        }),
+        map((pair) => pair.access),
+        finalize(() => (this.refreshing = null)),
+        shareReplay({ bufferSize: 1, refCount: true }),
+      );
+
+    return this.refreshing;
+  }
+
   signOut(): void {
+    this.refreshing = null;
     this.clear(ACCESS_KEY);
     this.clear(REFRESH_KEY);
     this._admin.set(null);

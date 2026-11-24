@@ -1,0 +1,126 @@
+<section class="sched">
+
+  <div class="page-head">
+    <div class="page-head__heading">
+      <span class="hand page-head__kicker">{{ t().admin.scheduleKicker }}</span>
+      <h2 class="sched__title">{{ t().admin.scheduleTitle }}</h2>
+    </div>
+
+    <div class="page-head__tools">
+      <button class="btn btn--primary" type="button" (click)="startAdd()">
+        {{ t().admin.addScheduleLine }}
+      </button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="field__error" role="alert">{{ error() }}</p>
+  }
+
+  @if (editing() !== null) {
+    <form class="card sched__editor" (ngSubmit)="save()">
+      <label class="field sched__editor-time">
+        <span class="field__label">{{ t().admin.colTime }}</span>
+        <input
+          class="field__input field__input--sm"
+          type="time"
+          name="at"
+          required
+          [ngModel]="draft().at"
+          (ngModelChange)="patch({ at: $event })" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ t().admin.colTitleEn }}</span>
+        <input
+          class="field__input field__input--sm"
+          name="title_en"
+          required
+          [ngModel]="draft().title_en"
+          (ngModelChange)="patch({ title_en: $event })" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ t().admin.colTitleSw }}</span>
+        <input
+          class="field__input field__input--sm"
+          name="title_sw"
+          [ngModel]="draft().title_sw"
+          (ngModelChange)="patch({ title_sw: $event })" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ t().admin.colDescriptionEn }}</span>
+        <input
+          class="field__input field__input--sm"
+          name="description_en"
+          [ngModel]="draft().description_en"
+          (ngModelChange)="patch({ description_en: $event })" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ t().admin.colDescriptionSw }}</span>
+        <input
+          class="field__input field__input--sm"
+          name="description_sw"
+          [ngModel]="draft().description_sw"
+          (ngModelChange)="patch({ description_sw: $event })" />
+      </label>
+
+      <div class="sched__editor-actions">
+        <button class="btn btn--primary" type="submit">{{ t().admin.save }}</button>
+        <button class="btn btn--pink" type="button" (click)="cancel()">
+          {{ t().admin.cancel }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <div class="table sched__table">
+    <div class="table__head">
+      <span>{{ t().admin.colTime }}</span>
+      <span>{{ t().admin.colTitleEn }}</span>
+      <span>{{ t().admin.colTitleSw }}</span>
+      <span></span>
+    </div>
+
+    @if (loading()) {
+      <p class="table__empty">{{ t().admin.loading }}</p>
+    } @else if (rows().length === 0) {
+      <p class="table__empty">{{ t().admin.noScheduleLines }}</p>
+    } @else {
+      @for (item of rows(); track item.id) {
+        <div class="table__row">
+          <span class="sched__time">{{ item.at }}</span>
+
+          <span class="sched__cell">
+            {{ item.title_en }}
+            @if (item.description_en) {
+              <small class="sched__desc">{{ item.description_en }}</small>
+            }
+          </span>
+
+          <span class="sched__cell">
+            @if (item.title_sw) {
+              {{ item.title_sw }}
+              @if (item.description_sw) {
+                <small class="sched__desc">{{ item.description_sw }}</small>
+              }
+            } @else {
+              <small class="sched__missing">&mdash;</small>
+            }
+          </span>
+
+          <span class="sched__rowactions">
+            <button class="linkbtn" type="button" (click)="startEdit(item)">
+              {{ t().admin.edit }}
+            </button>
+            <button class="linkbtn" type="button" (click)="remove(item)">
+              {{ t().admin.remove }}
+            </button>
+          </span>
+        </div>
+      }
+    }
+  </div>
+</section>

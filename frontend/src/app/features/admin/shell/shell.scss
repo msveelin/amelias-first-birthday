@@ -91,3 +91,16 @@
   padding: 30px clamp(18px, 3vw, 36px);
   min-width: 0;
 }
+
+// -- on paper --------------------------------------------------------------
+// The sidebar is navigation; it has no business on a printed sheet.
+@media print {
+  .admin {
+    display: block;
+    min-height: 0;
+  }
+
+  .adminnav { display: none; }
+
+  .admin__work { padding: 0; }
+}

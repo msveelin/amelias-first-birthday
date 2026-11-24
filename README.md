@@ -13,7 +13,8 @@ Angular 20 · SCSS · Django 6.1 + DRF · MySQL · Django Channels · Phaser
 ```
 frontend/          Angular: website, arcade, host controls, TV display, admin
   src/styles/      the one SCSS design system (tokens, motifs, base, components)
-  src/app/core/    i18n, countdown + event config, API client, auth
+  src/app/core/    i18n, countdown + event config, schedule, API client, auth
+  src/app/shared/  pieces several features share (the guest page header)
   src/app/features/ one folder per feature; games under features/arcade/
   proxy.conf.json  /api, /media and /ws go to Django during development
 backend/           Django
@@ -84,7 +85,7 @@ Delivery order is SRS section 10. Done so far:
 - [x] **Homepage** (FR-W1, FR-W4) — storybook chapters and the live countdown
 - [x] **2c. Database** — MariaDB 11.4.14 on 3307, Django migrations applied
 - [x] **2d. Event configuration, admin login, guest list** (FR-A1, FR-A2, FR-A5)
-- [ ] 3. Schedule and QR codes
+- [x] **3. Schedule and QR codes** (FR-W1)
 - [ ] 4–11. The seven games, in SRS order
 
 ### What 2d covers
@@ -96,6 +97,30 @@ Delivery order is SRS section 10. Done so far:
 | `POST /api/auth/token/`, `/refresh/`, `GET /api/auth/me/` | JWT sign-in (FR-A1) |
 | `/api/guests/`, `/api/guests/<id>/` | the guest list (FR-A2), admin only |
 | `/admin/login`, `/admin/guests`, `/admin/event` | screens AD1 and AD2, plus event config |
+
+### What 3 covers
+
+| | |
+|---|---|
+| `GET /api/schedule/` | public, unpaginated — a party schedule is a handful of lines |
+| `POST /api/schedule/`, `/api/schedule/<id>/` | admin only |
+| `GET /api/qr/<target>.svg` | an SVG code for one printed card |
+| `/schedule` | screen W1, the guest timeline |
+| `/admin/qr` | the printable sheet of cards |
+
+The schedule editor sits on the **Event & schedule** screen, because the
+design's sidebar has one section for both. Each line is written in both
+languages side by side rather than behind a tab, so a line with no Swahili yet
+is visible at a glance — the guest page falls back to English, which is easy
+to miss otherwise.
+
+The five sample lines from the design ship as a starting point, in a data
+migration that runs only when the schedule is empty. Edit or delete them.
+
+**QR codes are built from the site address on the event screen, not from the
+machine that opens the page.** With no address set, the sheet refuses to draw
+anything and says why: a card printed from a laptop pointing at `localhost`
+would be worthless on the day. Set it before printing.
 
 The event row is the single source for the party's date, so the homepage
 countdown follows it rather than a constant in the Angular source. The date
@@ -130,3 +155,5 @@ written for this build and has had no review at all.
   [0003-database-version.md](docs/architecture/0003-database-version.md)
 - `DJANGO_DEBUG` must be false, and `DJANGO_SECRET_KEY` must be the generated
   one, not the placeholder in `.env.example`
+- **Set the site address** on the event screen, then print the QR cards from
+  `/admin/qr` — the codes are built from it

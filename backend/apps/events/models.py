@@ -23,6 +23,14 @@ class Event(models.Model):
     venue_name = models.CharField(max_length=120, blank=True)
     city = models.CharField(max_length=80, default="Arusha")
     map_url = models.URLField(blank=True)
+    site_base_url = models.URLField(
+        blank=True,
+        help_text=(
+            "Where the site answers on the day, e.g. https://ourlittleberry.site. "
+            "The printed QR codes are built from this, so a wrong value means "
+            "codes nobody can scan."
+        ),
+    )
 
     date_line_en = models.CharField(max_length=160, blank=True)
     date_line_sw = models.CharField(max_length=160, blank=True)
@@ -58,3 +66,38 @@ class Event(models.Model):
             "date_line_en": "Sunday 13 December · 10:00 am · Arusha",
             "date_line_sw": "Jumapili 13 Desemba · Saa 4:00 asubuhi · Arusha",
         }
+
+
+class ScheduleItem(models.Model):
+    """
+    One line of the party schedule (FR-W1), screen W1.
+
+    The time is a time of day, not an instant: the party is one afternoon in
+    one place, and "13:30" is what a guest reads off the page. Storing a full
+    timestamp would invite a timezone bug for no gain.
+
+    Titles and descriptions are stored in both languages rather than in the
+    Angular strings, because the owner writes them and may change them on the
+    morning (NFR-15).
+    """
+
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="schedule")
+    at = models.TimeField("time of day", help_text="East Africa Time.")
+    position = models.PositiveSmallIntegerField(
+        default=0,
+        help_text="Breaks ties between two items at the same time.",
+    )
+
+    title_en = models.CharField(max_length=80)
+    title_sw = models.CharField(max_length=80, blank=True)
+    description_en = models.CharField(max_length=240, blank=True)
+    description_sw = models.CharField(max_length=240, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("at", "position", "pk")
+
+    def __str__(self) -> str:
+        return f"{self.at:%H:%M} {self.title_en}"

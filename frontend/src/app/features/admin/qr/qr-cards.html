@@ -1,0 +1,38 @@
+<section class="qr">
+
+  <div class="page-head qr__head">
+    <div class="page-head__heading">
+      <span class="hand page-head__kicker">{{ t().admin.qrKicker }}</span>
+      <h1>{{ t().admin.qrTitle }}</h1>
+    </div>
+
+    @if (cards().length) {
+      <div class="page-head__tools">
+        <button class="btn btn--primary" type="button" (click)="print()">
+          {{ t().admin.qrPrint }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (!base()) {
+    <div class="card qr__blocked">
+      <p class="field__error">{{ t().admin.qrNeedsAddress }}</p>
+      <a class="btn btn--pink" routerLink="/admin/event">{{ t().admin.nav.event }} &#8594;</a>
+    </div>
+  } @else {
+    <div class="qr__sheet">
+      @for (card of cards(); track card.target) {
+        <div class="qrcard">
+          <span class="hand qrcard__scan">{{ t().admin.qrScan }}</span>
+          <span class="qrcard__label">{{ card.label }}</span>
+
+          <img class="qrcard__code" [src]="card.image" [attr.alt]="card.label" />
+
+          <span class="qrcard__url">{{ card.url }}</span>
+          <span class="qrcard__brand">{{ t().brand }}</span>
+        </div>
+      }
+    </div>
+  }
+</section>

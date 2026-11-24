@@ -1,0 +1,50 @@
+.gheader {
+  padding-bottom: 30px;
+}
+
+.gheader__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px 12px;
+}
+
+.gheader__brandmark {
+  font: 400 15px var(--font-heading);
+  color: var(--strawberry-ink);
+}
+
+.gheader__card {
+  margin: 0 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  h1 {
+    margin: 0;
+    font: 400 32px/1.05 var(--font-heading);
+  }
+}
+
+.gheader__back {
+  font: 600 13px var(--font-body);
+  color: var(--color-neutral-700);
+  text-decoration: none;
+
+  &:hover { color: var(--strawberry-deep); }
+}
+
+.gheader__chapter {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--strawberry-deep);
+}
+
+.gheader__sub {
+  font: 500 14px var(--font-body);
+  color: var(--color-neutral-700);
+}

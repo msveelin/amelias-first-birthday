@@ -1,9 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import { EventConfig, EventDetail } from '../../../core/event/event-config';
 import { I18n } from '../../../core/i18n/i18n';
+import { AdminScheduleEditor } from '../schedule/schedule-editor';
 
 /** East Africa Time has no daylight saving, so one fixed offset is correct. */
 const EAT_OFFSET_MINUTES = 180;
@@ -16,6 +18,7 @@ const EMPTY: Draft = {
   venue_name: '',
   city: '',
   map_url: '',
+  site_base_url: '',
   date_line_en: '',
   date_line_sw: '',
 };
@@ -28,11 +31,12 @@ const EMPTY: Draft = {
  * device thinks local time is. Someone checking the site from another country
  * must not move the party.
  *
- * The schedule items themselves are SRS delivery step 3.
+ * The schedule lines sit on the same screen, as the design's sidebar has
+ * one "Event & schedule" section rather than two.
  */
 @Component({
   selector: 'olb-admin-event',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink, AdminScheduleEditor],
   templateUrl: './event-settings.html',
   styleUrl: './event-settings.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

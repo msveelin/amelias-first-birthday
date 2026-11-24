@@ -1,0 +1,63 @@
+.sched {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sched__title {
+  margin: 0;
+  font: 400 28px var(--font-heading);
+}
+
+.sched__editor {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  gap: 14px;
+  align-items: end;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sched__editor-actions {
+  display: flex;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.sched__table {
+  .table__head,
+  .table__row {
+    grid-template-columns: 80px 1fr 1fr 130px;
+    min-width: 680px;
+  }
+}
+
+.sched__time {
+  font: 400 18px var(--font-heading);
+  color: var(--strawberry-deep);
+}
+
+.sched__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.sched__desc {
+  font: 500 12px/1.4 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// A line with no Swahili yet: the guest page falls back to English.
+.sched__missing {
+  color: var(--color-accent-700);
+  font-weight: 700;
+}
+
+.sched__rowactions {
+  display: flex;
+  gap: 14px;
+}

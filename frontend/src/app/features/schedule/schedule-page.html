@@ -1,0 +1,31 @@
+<article class="schedule">
+  <olb-guest-header
+    [chapter]="t().pages.schedule.chapter"
+    [heading]="t().pages.schedule.title"
+    [subtitle]="dateLine()" />
+
+  <section class="schedule__list">
+    @if (loaded() && lines().length === 0) {
+      <p class="schedule__empty">{{ t().pages.schedule.empty }}</p>
+    }
+
+    @for (line of lines(); track line.id) {
+      <div class="sline" [class.sline--last]="$last">
+        <span class="sline__time">{{ line.at }}</span>
+
+        <div class="sline__rail" aria-hidden="true">
+          <span class="sline__stem"></span>
+          <span class="sline__dot"></span>
+          <span class="sline__tail"></span>
+        </div>
+
+        <div class="sline__body">
+          <span class="sline__title">{{ line.title }}</span>
+          @if (line.description) {
+            <span class="sline__desc">{{ line.description }}</span>
+          }
+        </div>
+      </div>
+    }
+  </section>
+</article>

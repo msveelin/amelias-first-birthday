@@ -18,6 +18,11 @@ export interface Chapter {
   links: { label: string; path: string }[];
 }
 
+export interface PageStrings {
+  back: string;
+  schedule: { chapter: string; title: string; empty: string };
+}
+
 export interface AdminStrings {
   signInTitle: string;
   email: string;
@@ -68,6 +73,31 @@ export interface AdminStrings {
   dateLineSw: string;
   dateLineHelp: string;
   saved: string;
+  siteBaseUrl: string;
+  siteBaseUrlHelp: string;
+  scheduleTitle: string;
+  scheduleKicker: string;
+  addScheduleLine: string;
+  colTime: string;
+  colTitleEn: string;
+  colTitleSw: string;
+  colDescriptionEn: string;
+  colDescriptionSw: string;
+  noScheduleLines: string;
+  qrTitle: string;
+  qrKicker: string;
+  qrOpen: string;
+  qrPrint: string;
+  qrScan: string;
+  qrNeedsAddress: string;
+  qrTargets: {
+    home: string;
+    schedule: string;
+    gallery: string;
+    guestbook: string;
+    wishes: string;
+    arcade: string;
+  };
 }
 
 export interface Strings {
@@ -85,6 +115,7 @@ export interface Strings {
   play: string;
   footer: string;
   brand: string;
+  pages: PageStrings;
   admin: AdminStrings;
 }
 
@@ -132,6 +163,14 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
     play: 'Play',
     footer: 'Made with love for Amelia',
     brand: 'Our Little Berry',
+    pages: {
+      back: 'Home',
+      schedule: {
+        chapter: 'Chapter one',
+        title: 'Schedule',
+        empty: 'The schedule goes up soon.',
+      },
+    },
     admin: {
       signInTitle: 'Admin sign-in',
       email: 'Email',
@@ -189,6 +228,33 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       dateLineHelp:
         'Shown under the title on the homepage. Written by hand, so change it yourself whenever you move the start time — nothing rewrites it. Swahili counts the hours from dawn, where 10:00 am is "saa nne asubuhi", which no date formatter will produce.',
       saved: 'Saved',
+      siteBaseUrl: 'Site address',
+      siteBaseUrlHelp:
+        'Where the site answers on the day, e.g. https://ourlittleberry.site. The printed QR codes are built from this.',
+      scheduleTitle: 'Schedule',
+      scheduleKicker: 'What happens when',
+      addScheduleLine: '+ Add a line',
+      colTime: 'Time',
+      colTitleEn: 'Title (English)',
+      colTitleSw: 'Title (Kiswahili)',
+      colDescriptionEn: 'Description (English)',
+      colDescriptionSw: 'Description (Kiswahili)',
+      noScheduleLines: 'Nothing on the schedule yet.',
+      qrTitle: 'QR cards',
+      qrKicker: 'Print, cut out and place around the party',
+      qrOpen: 'Print QR cards',
+      qrPrint: 'Print',
+      qrScan: 'Scan to open',
+      qrNeedsAddress:
+        'Set the site address first — the codes are built from it, and a card printed without it points nowhere.',
+      qrTargets: {
+        home: 'The birthday page',
+        schedule: 'Schedule',
+        gallery: 'Photo gallery',
+        guestbook: 'Guestbook',
+        wishes: 'Wishes for Amelia',
+        arcade: 'Strawberry Arcade',
+      },
     },
   },
   sw: {
@@ -234,6 +300,14 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
     play: 'Cheza',
     footer: 'Imetengenezwa kwa upendo kwa Amelia',
     brand: 'Our Little Berry',
+    pages: {
+      back: 'Nyumbani',
+      schedule: {
+        chapter: 'Sura ya kwanza',
+        title: 'Ratiba',
+        empty: 'Ratiba itawekwa hivi karibuni.',
+      },
+    },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',
       email: 'Barua pepe',
@@ -291,6 +365,33 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       dateLineHelp:
         'Unaonekana chini ya kichwa kwenye ukurasa wa kwanza. Umeandikwa kwa mkono, kwa hiyo ubadilishe mwenyewe kila unapobadilisha saa ya kuanza — hakuna kinachoubadilisha kiotomatiki. Kiswahili huhesabu saa kuanzia asubuhi, ambapo 10:00 am ni "saa nne asubuhi".',
       saved: 'Imehifadhiwa',
+      siteBaseUrl: 'Anwani ya tovuti',
+      siteBaseUrlHelp:
+        'Tovuti itapatikana wapi siku hiyo, mfano https://ourlittleberry.site. Kodi za QR zinazochapishwa zinatokana na hii.',
+      scheduleTitle: 'Ratiba',
+      scheduleKicker: 'Nini kinatokea lini',
+      addScheduleLine: '+ Ongeza mstari',
+      colTime: 'Saa',
+      colTitleEn: 'Kichwa (Kiingereza)',
+      colTitleSw: 'Kichwa (Kiswahili)',
+      colDescriptionEn: 'Maelezo (Kiingereza)',
+      colDescriptionSw: 'Maelezo (Kiswahili)',
+      noScheduleLines: 'Hakuna kitu kwenye ratiba bado.',
+      qrTitle: 'Kadi za QR',
+      qrKicker: 'Chapisha, kata na uweke sehemu za sherehe',
+      qrOpen: 'Chapisha kadi za QR',
+      qrPrint: 'Chapisha',
+      qrScan: 'Skani ili kufungua',
+      qrNeedsAddress:
+        'Weka anwani ya tovuti kwanza — kodi zinatokana na hiyo, na kadi iliyochapishwa bila hiyo haiongozi mahali popote.',
+      qrTargets: {
+        home: 'Ukurasa wa sherehe',
+        schedule: 'Ratiba',
+        gallery: 'Ukumbi wa picha',
+        guestbook: 'Kitabu cha wageni',
+        wishes: 'Salamu za heri kwa Amelia',
+        arcade: 'Strawberry Arcade',
+      },
     },
   },
 };

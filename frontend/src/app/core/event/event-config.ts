@@ -11,6 +11,7 @@ export interface EventDetail {
   venue_name: string;
   city: string;
   map_url: string;
+  site_base_url: string;
   date_line_en: string;
   date_line_sw: string;
   updated_at?: string;

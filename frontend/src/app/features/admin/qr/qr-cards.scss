@@ -1,0 +1,90 @@
+@use '../../../../styles/motifs' as m;
+
+.qr {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qr__blocked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.qr__sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+}
+
+// -- one card, to cut out --------------------------------------------------
+.qrcard {
+  @include m.gingham(24px);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  // A dashed outline is the cutting line, and it prints.
+  outline: 2px dashed rgba(125, 34, 43, 0.35);
+  outline-offset: 6px;
+}
+
+.qrcard__scan {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--strawberry-ink);
+}
+
+.qrcard__label {
+  font: 400 21px/1.15 var(--font-heading);
+  color: var(--color-text);
+}
+
+.qrcard__code {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  margin: 6px 0;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.qrcard__url {
+  font: 500 11px var(--font-body);
+  color: var(--strawberry-ink);
+  word-break: break-all;
+}
+
+.qrcard__brand {
+  font: 400 12px var(--font-heading);
+  color: var(--strawberry-deep);
+}
+
+// -- on paper --------------------------------------------------------------
+// The sidebar, the heading and the print button are screen furniture. What
+// goes on paper is the cards, two to a row, kept whole across page breaks.
+@media print {
+  .qr__head { display: none; }
+
+  .qr__sheet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+    max-width: none;
+  }
+
+  .qrcard {
+    break-inside: avoid;
+    outline-color: #999;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

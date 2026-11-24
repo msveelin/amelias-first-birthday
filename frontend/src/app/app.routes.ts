@@ -17,6 +17,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
 
+  {
+    path: 'schedule',
+    loadComponent: () =>
+      import('./features/schedule/schedule-page').then((m) => m.SchedulePage),
+  },
+
   // -- the admin dashboard (FR-A1, FR-A2) ------------------------------------
   {
     path: 'admin/login',
@@ -37,6 +43,10 @@ export const routes: Routes = [
         path: 'event',
         loadComponent: () =>
           import('./features/admin/event/event-settings').then((m) => m.AdminEventSettings),
+      },
+      {
+        path: 'qr',
+        loadComponent: () => import('./features/admin/qr/qr-cards').then((m) => m.AdminQrCards),
       },
     ],
   },

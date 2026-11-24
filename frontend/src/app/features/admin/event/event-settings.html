@@ -54,7 +54,7 @@
             (ngModelChange)="patch({ city: $event })" />
         </label>
 
-        <label class="field eventcfg__wide">
+        <label class="field">
           <span class="field__label">{{ t().admin.mapUrl }}</span>
           <input
             class="field__input field__input--sm"
@@ -62,6 +62,18 @@
             name="map_url"
             [ngModel]="draft().map_url"
             (ngModelChange)="patch({ map_url: $event })" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().admin.siteBaseUrl }}</span>
+          <input
+            class="field__input field__input--sm"
+            type="url"
+            name="site_base_url"
+            placeholder="https://ourlittleberry.site"
+            [ngModel]="draft().site_base_url"
+            (ngModelChange)="patch({ site_base_url: $event })" />
+          <span class="field__help">{{ t().admin.siteBaseUrlHelp }}</span>
         </label>
 
         <label class="field">
@@ -90,7 +102,13 @@
         @if (saved()) {
           <span class="pill pill--approved">{{ t().admin.saved }}</span>
         }
+        <a class="btn btn--pink eventcfg__qr" routerLink="/admin/qr">
+          {{ t().admin.qrOpen }} &#8594;
+        </a>
       </div>
     </form>
+
+    <!-- the same section in the design's sidebar: "Event & schedule" -->
+    <olb-admin-schedule-editor />
   }
 </section>

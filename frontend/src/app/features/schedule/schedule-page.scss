@@ -1,0 +1,79 @@
+.schedule {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding-bottom: 40px;
+}
+
+.schedule__list {
+  padding: 10px 22px 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.schedule__empty {
+  padding: 28px 0;
+  font: 500 15px var(--font-body);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+
+// -- one line of the timeline ---------------------------------------------
+.sline {
+  display: grid;
+  grid-template-columns: 62px 18px 1fr;
+  gap: 0 10px;
+}
+
+.sline__time {
+  font: 400 18px/1.3 var(--font-heading);
+  color: var(--strawberry-deep);
+  padding-top: 14px;
+}
+
+.sline__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sline__stem {
+  width: 2px;
+  height: 18px;
+  background: #ecd2c8;
+}
+
+.sline__dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--strawberry);
+  box-shadow: 0 0 0 4px var(--strawberry-pink);
+}
+
+.sline__tail {
+  width: 2px;
+  flex: 1;
+  background: #ecd2c8;
+}
+
+// The connector should not run past the last dot into empty space.
+.sline--last .sline__tail { background: none; }
+
+.sline__body {
+  padding: 12px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sline__title {
+  font: 700 16px var(--font-body);
+}
+
+.sline__desc {
+  font: 500 14px/1.4 var(--font-body);
+  color: var(--color-neutral-700);
+}

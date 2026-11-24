@@ -1,0 +1,34 @@
+<header class="gheader gingham-header">
+  <div class="gheader__bar">
+    <span class="gheader__brandmark">{{ t().brand }}</span>
+
+    <div class="langswitch" role="group" [attr.aria-label]="'Language'">
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'en'"
+        [attr.aria-pressed]="lang() === 'en'"
+        (click)="toggleLang()">EN</button>
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'sw'"
+        [attr.aria-pressed]="lang() === 'sw'"
+        (click)="toggleLang()">SW</button>
+    </div>
+  </div>
+
+  <div class="gheader__card">
+    <a class="gheader__back" routerLink="/">&#8249; {{ t().pages.back }}</a>
+
+    @if (chapter()) {
+      <span class="hand gheader__chapter">{{ chapter() }}</span>
+    }
+
+    <h1>{{ heading() }}</h1>
+
+    @if (subtitle()) {
+      <span class="gheader__sub">{{ subtitle() }}</span>
+    }
+  </div>
+</header>
