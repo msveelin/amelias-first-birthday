@@ -34,30 +34,6 @@
   @include m.art-placeholder();
 }
 
-// -- the language switch ---------------------------------------------------
-.langswitch {
-  display: flex;
-  gap: 2px;
-  background: #fff;
-  border-radius: var(--radius-pill);
-  padding: 3px;
-}
-
-.langswitch__opt {
-  border: 0;
-  cursor: pointer;
-  padding: 4px 9px;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: #6b5d55;
-  font: 700 11px var(--font-body);
-
-  &--on {
-    background: var(--strawberry);
-    color: #fff;
-  }
-}
-
 // -- opening ---------------------------------------------------------------
 .home__opening {
   padding: 18px 28px 0;

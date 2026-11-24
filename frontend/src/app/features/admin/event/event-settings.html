@@ -1,0 +1,96 @@
+<section class="eventcfg">
+
+  <div class="page-head">
+    <div class="page-head__heading">
+      <span class="hand page-head__kicker">{{ t().admin.eventKicker }}</span>
+      <h1>{{ t().admin.eventTitle }}</h1>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="field__error" role="alert">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="table__empty">{{ t().admin.loading }}</p>
+  } @else {
+    <form class="card eventcfg__form" (ngSubmit)="save()">
+      <div class="eventcfg__grid">
+        <label class="field">
+          <span class="field__label">{{ t().admin.childName }}</span>
+          <input
+            class="field__input field__input--sm"
+            name="child_name"
+            [ngModel]="draft().child_name"
+            (ngModelChange)="patch({ child_name: $event })" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().admin.startsAt }}</span>
+          <input
+            class="field__input field__input--sm"
+            type="datetime-local"
+            name="starts_at"
+            [ngModel]="startsAtLocal()"
+            (ngModelChange)="setStartsAt($event)" />
+          <span class="field__help">East Africa Time (UTC+03:00)</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().admin.venueName }}</span>
+          <input
+            class="field__input field__input--sm"
+            name="venue_name"
+            [ngModel]="draft().venue_name"
+            (ngModelChange)="patch({ venue_name: $event })" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().admin.city }}</span>
+          <input
+            class="field__input field__input--sm"
+            name="city"
+            [ngModel]="draft().city"
+            (ngModelChange)="patch({ city: $event })" />
+        </label>
+
+        <label class="field eventcfg__wide">
+          <span class="field__label">{{ t().admin.mapUrl }}</span>
+          <input
+            class="field__input field__input--sm"
+            type="url"
+            name="map_url"
+            [ngModel]="draft().map_url"
+            (ngModelChange)="patch({ map_url: $event })" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().admin.dateLineEn }}</span>
+          <input
+            class="field__input field__input--sm"
+            name="date_line_en"
+            [ngModel]="draft().date_line_en"
+            (ngModelChange)="patch({ date_line_en: $event })" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().admin.dateLineSw }}</span>
+          <input
+            class="field__input field__input--sm"
+            name="date_line_sw"
+            [ngModel]="draft().date_line_sw"
+            (ngModelChange)="patch({ date_line_sw: $event })" />
+        </label>
+
+        <p class="field__help eventcfg__wide">{{ t().admin.dateLineHelp }}</p>
+      </div>
+
+      <div class="eventcfg__actions">
+        <button class="btn btn--primary" type="submit">{{ t().admin.save }}</button>
+        @if (saved()) {
+          <span class="pill pill--approved">{{ t().admin.saved }}</span>
+        }
+      </div>
+    </form>
+  }
+</section>

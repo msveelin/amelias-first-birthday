@@ -80,3 +80,157 @@
     @include m.scalloped-edge();
   }
 }
+
+// -- the language switch, on guest screens and in the dashboard (NFR-15) --
+.langswitch {
+  display: flex;
+  gap: 2px;
+  background: #fff;
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.langswitch--dark {
+  background: rgba(255, 255, 255, 0.1);
+  align-self: flex-start;
+}
+
+.langswitch__opt {
+  border: 0;
+  cursor: pointer;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: #6b5d55;
+  font: 700 11px var(--font-body);
+
+  &--on {
+    background: var(--strawberry);
+    color: #fff;
+  }
+
+  .langswitch--dark & { color: var(--color-bg); }
+}
+
+// -- form fields: pill inputs on a cream ground ---------------------------
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  font: 700 13px var(--font-body);
+}
+
+.field__help {
+  font: 500 12px/1.45 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.field__input,
+.field__select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 20px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #e5d6c4;
+  background: #fff;
+  font: 500 16px var(--font-body);
+  color: var(--color-text);
+
+  &:focus-visible {
+    outline: 2px solid var(--strawberry);
+    outline-offset: 2px;
+  }
+}
+
+.field__input--sm,
+.field__select--sm {
+  padding: 11px 16px;
+  font-size: 14px;
+}
+
+.field__error {
+  font: 600 13px/1.45 var(--font-body);
+  color: var(--strawberry-ink);
+}
+
+// -- a dashboard page: kicker, title, and the tools on the right ----------
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  h1 {
+    margin: 0;
+    font: 400 34px var(--font-heading);
+  }
+}
+
+.page-head__kicker {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--strawberry-deep);
+}
+
+.page-head__tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+// -- the dashboard table: dashed dividers, no gridlines -------------------
+.table {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 8px 24px;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.table__head,
+.table__row {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+}
+
+.table__head {
+  padding: 14px 0;
+  font: 700 12px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-neutral-700);
+  border-bottom: 2px solid #ecd9c6;
+}
+
+.table__row {
+  padding: 15px 0;
+  font: 500 15px var(--font-body);
+  border-bottom: 1.5px dashed #ecd9c6;
+
+  &:last-child { border-bottom: 0; }
+}
+
+.table__empty {
+  padding: 28px 0;
+  font: 500 15px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: 600 13px var(--font-body);
+  color: var(--strawberry-deep);
+  text-align: left;
+
+  &:hover { text-decoration: underline; }
+}

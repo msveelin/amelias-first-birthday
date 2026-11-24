@@ -1,0 +1,109 @@
+<section class="guests">
+
+  <div class="page-head">
+    <div class="page-head__heading">
+      <span class="hand page-head__kicker">
+        {{ total() }} {{ t().admin.guestsKicker }}
+      </span>
+      <h1>{{ t().admin.guestsTitle }}</h1>
+    </div>
+
+    <div class="page-head__tools">
+      <input
+        class="field__input field__input--sm guests__search"
+        type="search"
+        [attr.placeholder]="t().admin.searchNames"
+        [attr.aria-label]="t().admin.searchNames"
+        [ngModel]="search()"
+        (ngModelChange)="onSearch($event)" />
+      <button class="btn btn--primary" type="button" (click)="startAdd()">
+        {{ t().admin.addGuest }}
+      </button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="field__error" role="alert">{{ error() }}</p>
+  }
+
+  @if (editing() !== null) {
+    <form class="card guests__editor" (ngSubmit)="save()">
+      <label class="field">
+        <span class="field__label">{{ t().admin.colName }}</span>
+        <input
+          class="field__input field__input--sm"
+          name="name"
+          required
+          [ngModel]="draft().name"
+          (ngModelChange)="patchDraft({ name: $event })" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ t().admin.colGroup }}</span>
+        <select
+          class="field__select field__select--sm"
+          name="group"
+          [ngModel]="draft().group"
+          (ngModelChange)="patchDraft({ group: $event })">
+          @for (group of groups; track group) {
+            <option [value]="group">{{ groupLabel(group) }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ t().admin.note }}</span>
+        <input
+          class="field__input field__input--sm"
+          name="note"
+          [ngModel]="draft().note"
+          (ngModelChange)="patchDraft({ note: $event })" />
+      </label>
+
+      <div class="guests__editor-actions">
+        <button class="btn btn--primary" type="submit">{{ t().admin.save }}</button>
+        <button class="btn btn--pink" type="button" (click)="cancel()">
+          {{ t().admin.cancel }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <div class="table guests__table">
+    <div class="table__head">
+      <span>{{ t().admin.colName }}</span>
+      <span>{{ t().admin.colGroup }}</span>
+      <span>{{ t().admin.colGalleryOpened }}</span>
+      <span>{{ t().admin.colUploads }}</span>
+      <span></span>
+    </div>
+
+    @if (loading()) {
+      <p class="table__empty">{{ t().admin.loading }}</p>
+    } @else if (rows().length === 0) {
+      <p class="table__empty">{{ t().admin.noGuests }}</p>
+    } @else {
+      @for (guest of rows(); track guest.id) {
+        <div class="table__row">
+          <span class="guests__name">
+            {{ guest.name }}
+            @if (guest.note) {
+              <small class="guests__note">{{ guest.note }}</small>
+            }
+          </span>
+          <span>{{ groupLabel(guest.group) }}</span>
+          <span>{{ guest.gallery_opened ? t().admin.yes : t().admin.no }}</span>
+          <span>{{ guest.upload_count }}</span>
+          <span class="guests__rowactions">
+            <button class="linkbtn" type="button" (click)="startEdit(guest)">
+              {{ t().admin.edit }}
+            </button>
+            <button class="linkbtn" type="button" (click)="remove(guest)">
+              {{ t().admin.remove }}
+            </button>
+          </span>
+        </div>
+      }
+    }
+  </div>
+</section>

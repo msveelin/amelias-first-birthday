@@ -1,0 +1,57 @@
+.guests {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.page-head__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guests__search {
+  width: 240px;
+}
+
+// The editor mirrors the table's shape, so adding and reading line up.
+.guests__editor {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr auto;
+  gap: 14px;
+  align-items: end;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guests__editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.guests__table {
+  .table__head,
+  .table__row {
+    grid-template-columns: 2fr 1fr 1fr 1fr 130px;
+    min-width: 720px;
+  }
+}
+
+.guests__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 700;
+}
+
+.guests__note {
+  font: 500 12px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.guests__rowactions {
+  display: flex;
+  gap: 14px;
+}

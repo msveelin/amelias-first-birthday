@@ -1,6 +1,12 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 
-/** The party: 10:00 am East Africa Time, Sunday 13 December 2026 (FR-W4). */
+import { EventConfig } from './event-config';
+
+/**
+ * The party as the SRS states it: 10:00 am East Africa Time, Sunday 13
+ * December 2026 (FR-W4). An admin can move it (FR-A5); this is the fallback
+ * for a phone that cannot reach the API.
+ */
 export const PARTY_STARTS_AT = Date.parse('2026-12-13T10:00:00+03:00');
 
 export interface CountdownPart {
@@ -17,11 +23,12 @@ export interface CountdownPart {
  */
 @Injectable({ providedIn: 'root' })
 export class Countdown {
+  private readonly event = inject(EventConfig);
   private readonly now = signal(Date.now());
 
   /** Seconds remaining, never negative: the party does not count backwards. */
   private readonly remaining = computed(() =>
-    Math.max(0, Math.floor((PARTY_STARTS_AT - this.now()) / 1000)),
+    Math.max(0, Math.floor((this.event.startsAt() - this.now()) / 1000)),
   );
 
   readonly hasStarted = computed(() => this.remaining() === 0);

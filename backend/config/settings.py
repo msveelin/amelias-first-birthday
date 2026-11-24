@@ -5,6 +5,7 @@ One Django project, one app per domain (SRS 3.2). MySQL is reached through
 PyMySQL, which is pure Python and so needs no MySQL build headers on Windows
 (see docs/architecture/0002-mysql-driver.md).
 """
+from datetime import timedelta
 from pathlib import Path
 import os
 
@@ -88,6 +89,9 @@ DATABASES = {
     }
 }
 
+# Every account is an admin, and the login field is the email address (FR-A1).
+AUTH_USER_MODEL = "users.User"
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -119,6 +123,17 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 50,
+}
+
+# A host runs games for hours on one device; being signed out between two
+# rounds would be worse than a long-lived token on the family laptop. The
+# refresh token lasts a month so the owner is not signing in at every visit.
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(hours=8),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": False,
+    "AUTH_HEADER_TYPES": ("Bearer",),
 }
 
 # -- real time: only where a TV and a control device must stay in sync (NFR-9) --

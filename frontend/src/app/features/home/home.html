@@ -31,8 +31,8 @@
   <!-- ------------------------------------------------------ the opening -->
   <section class="home__opening">
     <span class="hand home__once">{{ t().once }}</span>
-    <h1>{{ t().title }}</h1>
-    <span class="home__when">{{ t().when }}</span>
+    <h1>{{ title() }}</h1>
+    <span class="home__when">{{ dateLine() }}</span>
 
     <div class="countdown">
       @for (part of countdown.parts(); track part.unitIndex) {

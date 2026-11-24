@@ -1,0 +1,68 @@
+@use '../../../../styles/motifs' as m;
+
+.signin {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--color-bg);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.signin__scene {
+  @include m.gingham(40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+
+  @media (max-width: 900px) {
+    min-height: 220px;
+    padding: 28px;
+  }
+}
+
+.signin__art {
+  width: 300px;
+  height: 330px;
+  max-width: 100%;
+  box-sizing: border-box;
+  @include m.arched-window(10px);
+  @include m.art-placeholder();
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 900px) {
+    width: 160px;
+    height: 170px;
+  }
+}
+
+.signin__form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 48px clamp(24px, 9vw, 120px);
+
+  h1 {
+    margin: 0;
+    font: 400 42px/1.05 var(--font-heading);
+  }
+}
+
+.signin__brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--strawberry-deep);
+}
+
+.signin__error {
+  margin: -8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--strawberry-ink);
+}

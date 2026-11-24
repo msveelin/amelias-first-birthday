@@ -18,9 +18,15 @@ export class I18n {
   readonly lang = this._lang.asReadonly();
   readonly t = computed<Strings>(() => TRANSLATIONS[this._lang()]);
 
+  constructor() {
+    // A restored choice has to reach the document too, or a page loaded in
+    // Swahili tells a screen reader it is English.
+    this.applyToDocument(this._lang());
+  }
+
   setLang(lang: Lang): void {
     this._lang.set(lang);
-    document.documentElement.lang = lang;
+    this.applyToDocument(lang);
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -30,6 +36,10 @@ export class I18n {
 
   toggle(): void {
     this.setLang(this._lang() === 'en' ? 'sw' : 'en');
+  }
+
+  private applyToDocument(lang: Lang): void {
+    document.documentElement.lang = lang;
   }
 
   private restore(): Lang {

@@ -1,0 +1,58 @@
+<div class="admin">
+  <nav class="adminnav">
+    <span class="adminnav__brand">{{ t().brand }}</span>
+
+    @for (item of nav(); track item.path ?? item.label()) {
+      @if (item.path) {
+        <a
+          class="adminnav__item"
+          [routerLink]="item.path"
+          routerLinkActive="adminnav__item--on">
+          {{ item.label() }}
+          <span class="adminnav__count">{{ item.count() }}</span>
+        </a>
+      } @else {
+        <span
+          class="adminnav__item adminnav__item--off"
+          [attr.title]="t().admin.notBuiltYet"
+          aria-disabled="true">
+          {{ item.label() }}
+        </span>
+      }
+    }
+
+    <div class="adminnav__foot">
+      <div class="langswitch langswitch--dark" role="group" aria-label="Language">
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'en'"
+          [attr.aria-pressed]="lang() === 'en'"
+          (click)="toggleLang()">EN</button>
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'sw'"
+          [attr.aria-pressed]="lang() === 'sw'"
+          (click)="toggleLang()">SW</button>
+      </div>
+
+      @if (admin()) {
+        <span class="adminnav__who">{{ t().admin.signedInAs }} {{ admin()!.name }}</span>
+      }
+
+      <!-- any admin may host (FR-H1); the controls land in a later step -->
+      <span class="adminnav__host" [attr.title]="t().admin.notBuiltYet" aria-disabled="true">
+        {{ t().admin.openHost }}
+      </span>
+
+      <button type="button" class="adminnav__signout" (click)="signOut()">
+        {{ t().admin.signOut }}
+      </button>
+    </div>
+  </nav>
+
+  <main class="admin__work">
+    <router-outlet />
+  </main>
+</div>
