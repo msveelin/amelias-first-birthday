@@ -41,15 +41,17 @@ Serves on http://localhost:4200.
 backend/.venv/Scripts/python.exe backend/manage.py runserver
 ```
 
-Needs MySQL running. XAMPP's MySQL starts with:
+**Database** — MariaDB 11.4.14 LTS, loopback only on **port 3307**
+(XAMPP keeps 3306). Start it with:
 
 ```bash
-"C:/xampp/mysql/bin/mysqld.exe" --defaults-file="C:/xampp/mysql/bin/my.ini" --standalone
+"C:/Users/ega/mariadb/mariadb-11.4.14-winx64/bin/mariadbd.exe" --defaults-file="C:/Users/ega/mariadb/data/my.ini" --standalone
 ```
 
-> **The database version is not settled.** XAMPP ships MariaDB 10.4.32;
-> Django 6.1 needs 10.11+. Migrations will not run until this is fixed.
-> See [docs/architecture/0003-database-version.md](docs/architecture/0003-database-version.md).
+Then `backend/.venv/Scripts/python.exe backend/manage.py migrate`.
+Credentials live in `backend/.env`, which is gitignored; copy
+`backend/.env.example` to start. Why 11.4 and why a ZIP build:
+[docs/architecture/0003-database-version.md](docs/architecture/0003-database-version.md).
 
 ## Where things stand
 
@@ -59,7 +61,8 @@ Delivery order is SRS section 10. Done so far:
 - [x] **2a. SCSS design system** — tokens, motifs, base, shared components
 - [x] **2b. English and Swahili** — `core/i18n`, no hard-coded user-facing strings (NFR-15)
 - [x] **Homepage** (FR-W1, FR-W4) — storybook chapters and the live countdown
-- [ ] 2c. Event configuration, admin login, guest list — *blocked on the database*
+- [x] **2c. Database** — MariaDB 11.4.14 on 3307, Django migrations applied
+- [ ] 2d. Event configuration, admin login, guest list
 - [ ] 3. Schedule and QR codes
 - [ ] 4–11. The seven games, in SRS order
 

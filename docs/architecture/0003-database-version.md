@@ -1,31 +1,46 @@
-# 0003 — The database version is not settled
+# 0003 — MariaDB 11.4 LTS on port 3307
 
-**Status:** OPEN — blocks all backend work · **Date:** 2026-11-23
+**Status:** accepted (supersedes the open blocker of 2026-11-23) · **Date:** 2026-11-24
 
 ## The problem
 
-XAMPP on this machine ships **MariaDB 10.4.32**. **Django 6.1 requires
-MariaDB 10.11 or later** (or MySQL 8.0.11+). `manage.py migrate` stops with:
+XAMPP ships **MariaDB 10.4.32**. Django 6.1 requires **MariaDB 10.11+**, so
+`manage.py migrate` stopped with `NotSupportedError`. The connection and the
+PyMySQL driver were already proven; only the server version was wrong.
 
-    django.db.utils.NotSupportedError: MariaDB 10.11 or later is required (found 10.4.32).
+## The decision
 
-The database `our_little_berry` was created successfully, so the connection,
-the credentials and the PyMySQL driver are all proven. Only the server
-version is wrong.
+Install **MariaDB 11.4.14 LTS** alongside XAMPP rather than pin Django back
+to 4.2, whose extended support ended in April 2026 and which would run
+unpatched on a server reachable from the internet (SRS 2.2).
 
-## The options
+## How it was installed
 
-| Option | Effect | Cost |
-|---|---|---|
-| **Install MariaDB 11.4 LTS or MySQL 8.4 LTS** and point `DB_PORT` at it | Keeps Django 6.1 | A system install; XAMPP's MariaDB can stay for anything else that uses it |
-| **Pin Django to 4.2 LTS** | Works with MariaDB 10.4 as it stands | Django 4.2's extended support **ended in April 2026**. Unpatched, on a server exposed to the internet |
-| **Upgrade XAMPP** | Newer bundled MariaDB | Replaces the whole XAMPP install; affects anything else relying on it |
+The official **ZIP build**, not the MSI. This account is not an
+administrator, so an MSI service install would need a UAC prompt. The ZIP
+needs no elevation, and the project already starts its database by command
+rather than as a service.
 
-## Recommendation
+- Downloaded from `downloads.mariadb.org`, SHA256 verified against the
+  published checksum `9d9b410e…50df` before extracting
+- Server: `C:\Users\ega\mariadb\mariadb-11.4.14-winx64`
+- Data: `C:\Users\ega\mariadb\data`
+- **Port 3307**, so XAMPP keeps 3306 for anything else that still uses it
+- `bind-address=127.0.0.1`. The generated config left this unset, which
+  means every interface; on a laptop with a passwordless root that is an
+  open database on any network it joins
+- Django connects as **`berry`**, not root, with a generated password in
+  `backend/.env` (gitignored). It is granted rights on `our_little_berry`
+  and nothing else
 
-Install a current MariaDB or MySQL alongside XAMPP. Downgrading Django by
-four major versions to an unsupported release is the wrong trade for
-something that will be reachable from the internet (SRS 2.2, "the site shall
-run on the owner's personal server").
+## Verified
 
-**This must be settled before any model, migration or endpoint is written.**
+`migrate` applied 18 migrations, 10 tables exist, `manage.py check` reports
+no issues, Django reports `berry@localhost on port 3307, 11.4.14-MariaDB`,
+and the Channels `ProtocolTypeRouter` loads with its one WebSocket route.
+
+## Left for the production server
+
+Root on this instance has no password. That is tolerable for a loopback-only
+development instance and **is not** for the personal server the site will be
+deployed to: set a root password and run it as a service there.
