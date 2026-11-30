@@ -1,0 +1,152 @@
+<div class="bm">
+  <!-- the dark HUD: exit, level, sound, then the three numbers and the bar -->
+  <header class="bmhud">
+    <div class="bmhud__bar">
+      <a class="bmhud__exit" routerLink="/arcade">&#10005; {{ t().arcade.exit }}</a>
+      <span class="bmhud__level">{{ levelLabel() }}</span>
+      <button
+        type="button"
+        class="bmhud__sound"
+        [attr.aria-pressed]="soundOn()"
+        (click)="toggleSound()">
+        &#9834; {{ soundOn() ? t().arcade.soundOn : t().arcade.soundOff }}
+      </button>
+    </div>
+
+    <div class="bmhud__numbers">
+      <div class="bmnum">
+        <span class="bmnum__n bmnum__n--score">{{ score() }}</span>
+        <span class="bmnum__label">{{ t().arcade.score }}</span>
+      </div>
+      <div class="bmnum">
+        <span class="bmnum__n">{{ goal() }}</span>
+        <span class="bmnum__label">{{ t().arcade.goal }}</span>
+      </div>
+      <div class="bmnum">
+        <span class="bmnum__n">{{ movesLeft() }}</span>
+        <span class="bmnum__label">{{ t().arcade.moves }}</span>
+      </div>
+    </div>
+
+    <div
+      class="bmhud__track"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="(progress() * 100).toFixed(0)">
+      <div class="bmhud__fill" [style.width]="barWidth()"></div>
+    </div>
+
+    <div class="bmhud__langwrap">
+      <div class="langswitch langswitch--dark" role="group" aria-label="Language">
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'en'"
+          (click)="toggleLang()">EN</button>
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'sw'"
+          (click)="toggleLang()">SW</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- the tray. This element is the Phaser canvas's parent and nothing else. -->
+  <div class="bm__tray" #tray></div>
+
+  @if (loadFailed()) {
+    <p class="bm__trouble">{{ t().arcade.noLevels }}</p>
+  } @else if (!level()) {
+    <p class="bm__trouble">{{ t().arcade.loadingLevels }}</p>
+  }
+
+  <div class="bm__legend">
+    <span class="bm__chip">{{ t().arcade.jamSplash }}</span>
+    <span class="bm__chip">{{ t().arcade.daisyBurst }}</span>
+    <span class="bm__chip">{{ t().arcade.goldenBerry }}</span>
+  </div>
+
+  <p class="bm__how">{{ t().arcade.howToPlay }}</p>
+
+  <div class="bm__foot" aria-live="polite">
+    @if (shuffled()) {
+      <span class="bm__note">{{ t().arcade.shuffled }}</span>
+    }
+    @if (toast()) {
+      <span class="bm__toast">{{ toast() }}</span>
+    }
+  </div>
+
+  <!-- the results sheet: the shared game chrome's cream sheet -->
+  @if (over()) {
+    <div class="bmsheet" role="dialog" aria-modal="true">
+      <div class="bmsheet__card">
+        <h2 class="bmsheet__title">{{ resultTitle() }}</h2>
+
+        <div class="bmsheet__score">
+          <span class="bmsheet__scoren">{{ score() }}</span>
+          <span class="bmsheet__scorelabel">{{ t().arcade.yourScore }}</span>
+        </div>
+
+        @if (!saved()) {
+          <div class="field">
+            <label class="field__label" for="bm-name">{{ t().arcade.yourName }}</label>
+            <input
+              id="bm-name"
+              class="field__input"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              [ngModel]="playerName()"
+              (ngModelChange)="playerName.set($event)" />
+            @if (saveError()) {
+              <span class="field__error">{{ saveError() }}</span>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="btn btn--primary btn--block"
+            [disabled]="!canSave()"
+            (click)="save()">
+            {{ t().arcade.save }}
+          </button>
+        } @else {
+          <p class="bmsheet__saved">{{ t().arcade.saved }}</p>
+        }
+
+        <h3 class="bmsheet__boardhead">{{ t().arcade.bestRuns }}</h3>
+        @if (bestRuns().length === 0) {
+          <p class="bmsheet__empty">{{ t().arcade.noRuns }}</p>
+        } @else {
+          <ol class="bmboard">
+            @for (row of bestRuns(); track row.score_id) {
+              <li class="bmboard__row">
+                <span class="bmboard__rank">{{ row.rank }}</span>
+                <span class="bmboard__name">{{ row.player_name }}</span>
+                @if (row.reached_goal) {
+                  <span class="pill pill--approved bmboard__flag">{{ t().arcade.reachedGoal }}</span>
+                }
+                <span class="bmboard__score">{{ row.score }}</span>
+              </li>
+            }
+          </ol>
+        }
+
+        <div class="bmsheet__buttons">
+          @if (won() && nextLevel()) {
+            <button type="button" class="btn btn--primary" (click)="onwards()">
+              {{ t().arcade.nextLevel }}
+            </button>
+          }
+          <button type="button" class="btn btn--pink" (click)="again()">
+            {{ t().arcade.playAgain }}
+          </button>
+          <a class="btn btn--outline" routerLink="/arcade">{{ t().arcade.backToArcade }}</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>

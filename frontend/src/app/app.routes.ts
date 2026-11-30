@@ -23,6 +23,20 @@ export const routes: Routes = [
       import('./features/schedule/schedule-page').then((m) => m.SchedulePage),
   },
 
+  // -- the Strawberry Arcade (SRS 1.2, screens A1 to A8) ---------------------
+  // Guest screens, played on a guest's own phone, so no sign-in. A game's
+  // code is its own chunk: Berry Match carries Phaser with it, and a guest
+  // reading the schedule should not download a game engine (NFR-4).
+  {
+    path: 'arcade',
+    loadComponent: () => import('./features/arcade/home/arcade-home').then((m) => m.ArcadeHome),
+  },
+  {
+    path: 'arcade/berry-match',
+    loadComponent: () =>
+      import('./features/arcade/berry-match/berry-match-page').then((m) => m.BerryMatchPage),
+  },
+
   // -- host controls and the TV display (FR-H1, FR-H2) -----------------------
   // The host screens are an admin's; the TV display is not. A television
   // should not have to sign in to show names and times, and it can only

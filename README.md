@@ -16,7 +16,7 @@ frontend/          Angular: website, arcade, host controls, TV display, admin
   src/app/core/    i18n, countdown + event config, schedule, API client, auth,
                    the party socket and the stopwatch
   src/app/shared/  pieces several features share (the guest page header)
-  src/app/features/ one folder per feature; games under features/arcade/,
+  src/app/features/ one folder per feature; arcade games under features/arcade/,
                    host controls under features/host/, TV displays under
                    features/tv/, players' phones under features/play/
   proxy.conf.json  /api, /media and /ws go to Django during development
@@ -78,6 +78,17 @@ Then sign in at http://localhost:4200/admin.
 backend/.venv/Scripts/python.exe backend/manage.py test apps
 ```
 
+The frontend has tests too — the Berry Match rules — but **`ng test` cannot
+run from this folder**. Angular's test builder writes the project's absolute
+path into a generated module without quoting it, and this path has an
+apostrophe in it (`amelia's first birthday`), so the bundle fails to parse
+before a single spec runs. Renaming the folder to something without one fixes
+it; until then the specs can only be run against a copy at a clean path.
+
+```bash
+npm --prefix frontend test -- --watch=false --browsers=ChromeHeadless
+```
+
 ## Where things stand
 
 Delivery order is SRS section 10. Done so far:
@@ -92,7 +103,8 @@ Delivery order is SRS section 10. Done so far:
 - [x] **4. Nappy Dash** (FR-H1, FR-H2) — host controls, TV display, the sync contract
 - [x] **5. Strawberry Charades** (FR-H3) — host, TV and the performer's phone
 - [x] **6. Guess That Song** (FR-H4) — host with the YouTube clip, TV and team phones
-- [ ] 7–11. The remaining four games, in SRS order
+- [x] **7. Berry Match** (screens A1, A2) — the arcade's front door and the first Phaser game
+- [ ] 8–11. The remaining three games, in SRS order
 
 ### What 2d covers
 
@@ -251,6 +263,44 @@ Scores are one number per team across every game: a point won at charades and a
 point won on a song go to the same place, and there is one endpoint that answers
 for it.
 
+### What 7 covers
+
+| | |
+|---|---|
+| `GET /api/games/berry-match/levels/` | public — a guest's phone holds no token |
+| `POST`/`PATCH`/`DELETE` on levels | admin |
+| `GET /api/games/berry-match/scores/` | public, `?level=n` to narrow it |
+| `POST /api/games/berry-match/scores/` | public — saving answers with the new board |
+| `DELETE /api/games/berry-match/scores/<id>/` | admin |
+| `/arcade` | screen A1, the arcade's front door |
+| `/arcade/berry-match` | screen A2 |
+
+The arcade home lists all seven games with equal weight, as the design does.
+Three of them are run by the host on the TV and say so rather than opening a
+screen that is not the guest's; the three not built yet say that instead.
+
+**The rules are not in the Phaser scene.** The board, the matching, the
+specials and the cascades are plain TypeScript in
+`core/games/berry-match/engine.ts`, which is why they have tests: boards are
+written out by hand and checked, and one spec plays two hundred real moves and
+verifies after every one that the board is full, that nothing is left matched
+and that the points are exactly `pieces × 10 × chain`.
+
+**Nothing about a swap goes to the server**, so a saved score is what somebody
+said they scored. Impossibilities are refused; the rest is trusted, and an
+admin can delete a row. Why that, what the three specials do, where the level
+ladder came from and how Phaser is kept out of Angular's change detection:
+[docs/architecture/0007-berry-match.md](docs/architecture/0007-berry-match.md).
+
+**Five levels ship seeded and the numbers are a first guess.** They raise the
+goal and leave the moves at eighteen. Tune them at
+http://localhost:8000/admin/games/berrymatchlevel/ after actually playing
+level five.
+
+The "♪ On" switch in the HUD makes its own sounds with WebAudio rather than
+playing a file, because no sound has been licensed yet (NFR-7) and a switch
+that turns nothing on or off is worse than no switch.
+
 ## Notes carried over from the design
 
 The design handoff overrides three things in the SRS:
@@ -264,7 +314,7 @@ icon and sound must be replaced with something licensed for free personal use, w
 its source and licence recorded before the party.
 
 The Swahili copy **needs a native speaker's review**. The guest-facing copy came
-from the design handoff; the dashboard, schedule and host copy in
+from the design handoff; the dashboard, schedule, host and arcade copy in
 `core/i18n/translations.ts` was written for this build and has had no review at
 all. The host and game strings matter more than most: the TV takes its language
 from the host and guests read it across the garden, and **the 63 charades

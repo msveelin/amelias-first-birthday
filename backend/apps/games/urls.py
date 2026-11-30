@@ -12,4 +12,5 @@ urlpatterns = [
     path("nappy-dash/", include("apps.games.nappy_dash.urls")),
     path("charades/", include("apps.games.charades.urls")),
     path("songs/", include("apps.games.guess_that_song.urls")),
+    path("berry-match/", include("apps.games.berry_match.urls")),
 ]

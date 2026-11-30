@@ -1,6 +1,15 @@
 from django.contrib import admin
 
-from .models import CharadesPrompt, CharadesRound, NappyAttempt, Song, SongGuess, Team
+from .models import (
+    BerryMatchLevel,
+    BerryMatchScore,
+    CharadesPrompt,
+    CharadesRound,
+    NappyAttempt,
+    Song,
+    SongGuess,
+    Team,
+)
 
 
 @admin.register(NappyAttempt)
@@ -68,3 +77,33 @@ class SongAdmin(admin.ModelAdmin):
 class SongGuessAdmin(admin.ModelAdmin):
     list_display = ("song", "team", "guessed_title", "guessed_artist", "outcome", "points")
     list_filter = ("outcome", "team")
+
+
+@admin.register(BerryMatchLevel)
+class BerryMatchLevelAdmin(admin.ModelAdmin):
+    """
+    Where the levels get tuned until the games config screen (AD4) exists.
+
+    Five ship seeded and are meant to be edited, not added to: the five rows
+    are a ladder, and a sixth with a goal picked at random would break it.
+    """
+
+    list_display = ("number", "goal", "moves", "kinds")
+    list_editable = ("goal", "moves", "kinds")
+    ordering = ("number",)
+
+
+@admin.register(BerryMatchScore)
+class BerryMatchScoreAdmin(admin.ModelAdmin):
+    """
+    The arcade's score list, and the place to delete a name that is not one.
+
+    Nothing here is proof: scores are posted from a guest's phone with no
+    sign-in. Obvious impossibilities are refused on the way in; the rest is
+    what people said they scored.
+    """
+
+    list_display = ("player_name", "level", "score", "moves_used", "reached_goal", "recorded_at")
+    list_filter = ("level", "reached_goal")
+    search_fields = ("player_name",)
+    readonly_fields = ("player_key", "recorded_at")

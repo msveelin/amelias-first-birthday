@@ -1,0 +1,290 @@
+@use '../../../../styles/motifs' as motifs;
+
+// A2 — the design's phone screen: dark HUD, cream tray on gingham, legend
+// pills, chain toast. The tray itself is the canvas; nothing here draws it.
+.bm {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  // The design's ground for this screen: pink gingham at 30px.
+  @include motifs.gingham(30px, #f7e3df, rgba(200, 67, 79, 0.12));
+}
+
+// -- the HUD -------------------------------------------------------------
+.bmhud {
+  flex: none;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 16px 22px 18px;
+  border-radius: 0 0 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bmhud__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 600 14px var(--font-body);
+}
+
+.bmhud__exit {
+  color: var(--color-bg);
+  text-decoration: none;
+  opacity: 0.85;
+
+  &:hover { opacity: 1; }
+}
+
+.bmhud__sound {
+  border: 0;
+  background: transparent;
+  color: var(--color-bg);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.85;
+
+  &:hover { opacity: 1; }
+}
+
+.bmhud__numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  text-align: center;
+}
+
+.bmnum {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// Every numeral on this screen changes while you watch it, so none of them
+// may change width as it does.
+.bmnum__n,
+.bmsheet__scoren,
+.bmboard__score { font-variant-numeric: tabular-nums; }
+
+.bmnum__n { font: 400 28px/1 var(--font-heading); }
+
+.bmnum__n--score {
+  color: var(--strawberry-accent);
+}
+
+.bmnum__label,
+.bmsheet__scorelabel {
+  font: 600 11px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bmnum__label { opacity: 0.7; }
+
+.bmhud__track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-raised);
+  overflow: hidden;
+}
+
+.bmhud__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--strawberry);
+  transition: width 220ms ease-out;
+}
+
+.bmhud__langwrap {
+  display: flex;
+  justify-content: center;
+}
+
+// -- the tray ------------------------------------------------------------
+// The canvas scales to fit this box, so the box owns the aspect ratio: six
+// columns by seven rows plus the tray's own padding, which is the shape the
+// scene is drawn at.
+// The canvas's own two rules are set from the Phaser config, not here: it is
+// appended by Phaser and so never carries Angular's scoping attribute.
+.bm__tray {
+  width: min(100% - 28px, 434px);
+  margin: 22px auto 0;
+  aspect-ratio: 434 / 504;
+}
+
+.bm__trouble {
+  margin: 18px 22px 0;
+  font: 600 13.5px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// -- the legend, from the design -----------------------------------------
+.bm__legend {
+  margin: 16px 22px 0;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bm__chip {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  font: 600 12px var(--font-body);
+}
+
+.bm__how,
+.bm__trouble { text-align: center; }
+
+.bm__how {
+  margin: 10px 22px 0;
+  font: 500 12.5px/1.4 var(--font-body);
+  color: var(--strawberry-ink);
+}
+
+// -- the toast -----------------------------------------------------------
+// A fixed height, so a chain appearing and going does not shift the tray.
+.bm__foot {
+  flex: 1;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 22px 34px;
+}
+
+.bm__toast {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: #fff;
+  font: 700 22px var(--font-hand);
+}
+
+.bm__note {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-200);
+  color: var(--color-accent-800);
+  font: 600 12px var(--font-body);
+}
+
+// -- the results sheet ---------------------------------------------------
+.bmsheet {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in srgb, #201e1d 55%, transparent);
+  padding: 20px 14px;
+  overflow-y: auto;
+}
+
+.bmsheet__card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bmsheet__title {
+  margin: 0;
+  font: 400 28px/1.05 var(--font-heading);
+}
+
+.bmsheet__score {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.bmsheet__scoren {
+  font: 400 44px/1 var(--font-heading);
+  color: var(--strawberry);
+}
+
+.bmsheet__scorelabel { color: var(--color-neutral-700); }
+
+.bmsheet__saved {
+  margin: 0;
+  font: 600 13.5px var(--font-body);
+  color: var(--color-accent-2-700);
+}
+
+.bmsheet__boardhead {
+  margin: 6px 0 0;
+  font: 700 13px var(--font-body);
+}
+
+.bmsheet__empty {
+  margin: 0;
+  font: 500 13px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.bmboard {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bmboard__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.bmboard__rank {
+  flex: none;
+  width: 18px;
+  font: 400 15px var(--font-heading);
+  color: var(--strawberry);
+}
+
+.bmboard__name {
+  flex: 1;
+  min-width: 0;
+  font: 600 14px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.bmboard__flag {
+  flex: none;
+  font-size: 10px;
+}
+
+.bmboard__score {
+  flex: none;
+  font: 400 18px var(--font-heading);
+}
+
+.bmsheet__buttons {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .btn {
+    flex: 1;
+    min-width: 130px;
+  }
+}

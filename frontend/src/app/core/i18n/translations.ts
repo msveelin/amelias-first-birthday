@@ -164,6 +164,49 @@ export interface SongsStrings {
   answered: string;
 }
 
+/**
+ * The arcade (screens A1 to A8) and Berry Match (A2).
+ *
+ * The seven game names are not here: a game's name is its name, like a song's
+ * (see 0006-youtube-clips.md). Everything said *about* a game is.
+ */
+export interface ArcadeStrings {
+  intro: string;
+  types: { party: string; solo: string; hunt: string; group: string };
+  /** One line per game, in the order of the design's A1 list. */
+  blurbs: string[];
+  hostRuns: string;
+  comingSoon: string;
+  exit: string;
+  soundOn: string;
+  soundOff: string;
+  level: string;
+  score: string;
+  goal: string;
+  moves: string;
+  howToPlay: string;
+  jamSplash: string;
+  daisyBurst: string;
+  goldenBerry: string;
+  chainToast: string;
+  shuffled: string;
+  levelDone: string;
+  outOfMoves: string;
+  yourScore: string;
+  playAgain: string;
+  nextLevel: string;
+  backToArcade: string;
+  saveScore: string;
+  yourName: string;
+  save: string;
+  saved: string;
+  bestRuns: string;
+  noRuns: string;
+  reachedGoal: string;
+  loadingLevels: string;
+  noLevels: string;
+}
+
 export interface AdminStrings {
   signInTitle: string;
   email: string;
@@ -260,6 +303,7 @@ export interface Strings {
   host: HostStrings;
   charades: CharadesStrings;
   songs: SongsStrings;
+  arcade: ArcadeStrings;
   admin: AdminStrings;
 }
 
@@ -451,6 +495,50 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       changeTeam: 'Change team',
       waitingForRound: 'Waiting for the next song…',
       answered: 'answered',
+    },
+    arcade: {
+      intro:
+        'Seven games. Three are run by the host on the big screen; the rest you play here, on your own phone.',
+      types: { party: 'Party', solo: 'Solo', hunt: 'Hunt', group: 'Group' },
+      blurbs: [
+        "Race to change the doll's nappy against the clock",
+        'Act it out, no talking, your team guesses',
+        'Name the title or artist from a short clip',
+        'Swap berries, make lines, set off cascades',
+        'Jump the garden obstacles, collect berries',
+        'Five photo missions around the party',
+        'Phone on your forehead, guess from clues',
+      ],
+      hostRuns: 'The host runs this one',
+      comingSoon: 'Not ready yet',
+      exit: 'Exit',
+      soundOn: 'Sound on',
+      soundOff: 'Sound off',
+      level: 'Level {n}',
+      score: 'Score',
+      goal: 'Goal',
+      moves: 'Moves',
+      howToPlay: 'Swap two berries that touch. Three in a line clears them.',
+      jamSplash: 'Jam Splash · 4 in a line',
+      daisyBurst: 'Daisy Burst · L or T',
+      goldenBerry: 'Golden Berry · 5 in a line',
+      chainToast: 'Chain ×{n}! +{points}',
+      shuffled: 'No moves left — the tray was shuffled',
+      levelDone: 'Level {n} done!',
+      outOfMoves: 'Out of moves',
+      yourScore: 'Your score',
+      playAgain: 'Play again',
+      nextLevel: 'Next level',
+      backToArcade: 'Back to the arcade',
+      saveScore: 'Put it on the board',
+      yourName: 'Your name',
+      save: 'Save my score',
+      saved: 'Saved',
+      bestRuns: 'Best runs',
+      noRuns: 'Nobody has played this level yet.',
+      reachedGoal: 'made the goal',
+      loadingLevels: 'Setting out the tray…',
+      noLevels: 'No levels have been set up yet.',
     },
     admin: {
       signInTitle: 'Admin sign-in',
@@ -725,6 +813,50 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       changeTeam: 'Badilisha timu',
       waitingForRound: 'Inasubiri wimbo unaofuata…',
       answered: 'wamejibu',
+    },
+    arcade: {
+      intro:
+        'Michezo saba. Mitatu inaongozwa na mwenyeji kwenye skrini kubwa; mingine unaicheza hapa, kwenye simu yako.',
+      types: { party: 'Sherehe', solo: 'Peke yako', hunt: 'Utafutaji', group: 'Kikundi' },
+      blurbs: [
+        'Shindana kubadilisha nepi ya mwanasesere kwa muda',
+        'Igiza bila kusema, timu yako ikisie',
+        'Taja jina la wimbo au mwimbaji kutoka kipande kifupi',
+        'Badilisha matunda, tengeneza mistari, anzisha mfululizo',
+        'Rukia vizuizi vya bustani, kusanya matunda',
+        'Misheni tano za picha kwenye sherehe',
+        'Simu kwenye paji la uso, kisia kutoka vidokezo',
+      ],
+      hostRuns: 'Mchezo huu unaongozwa na mwenyeji',
+      comingSoon: 'Haujakamilika',
+      exit: 'Toka',
+      soundOn: 'Sauti iko',
+      soundOff: 'Sauti imezimwa',
+      level: 'Ngazi {n}',
+      score: 'Alama',
+      goal: 'Lengo',
+      moves: 'Hatua',
+      howToPlay: 'Badilisha matunda mawili yanayogusana. Matatu mstarini yanaondoka.',
+      jamSplash: 'Jam Splash · manne mstarini',
+      daisyBurst: 'Daisy Burst · umbo la L au T',
+      goldenBerry: 'Golden Berry · matano mstarini',
+      chainToast: 'Mfululizo ×{n}! +{points}',
+      shuffled: 'Hakuna hatua iliyobaki — matunda yamechanganywa',
+      levelDone: 'Ngazi {n} imekamilika!',
+      outOfMoves: 'Hatua zimeisha',
+      yourScore: 'Alama zako',
+      playAgain: 'Cheza tena',
+      nextLevel: 'Ngazi inayofuata',
+      backToArcade: 'Rudi kwenye arcade',
+      saveScore: 'Iweke kwenye ubao',
+      yourName: 'Jina lako',
+      save: 'Hifadhi alama zangu',
+      saved: 'Imehifadhiwa',
+      bestRuns: 'Alama bora',
+      noRuns: 'Hakuna aliyecheza ngazi hii bado.',
+      reachedGoal: 'alifikia lengo',
+      loadingLevels: 'Inatandaza trei…',
+      noLevels: 'Hakuna ngazi zilizowekwa bado.',
     },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',

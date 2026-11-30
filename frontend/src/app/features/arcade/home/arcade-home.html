@@ -1,0 +1,51 @@
+<header class="ahead">
+  <div class="ahead__bar">
+    <a class="ahead__back" routerLink="/">&#8249; {{ t().pages.back }}</a>
+
+    <div class="langswitch langswitch--dark" role="group" aria-label="Language">
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'en'"
+        [attr.aria-pressed]="lang() === 'en'"
+        (click)="toggleLang()">EN</button>
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'sw'"
+        [attr.aria-pressed]="lang() === 'sw'"
+        (click)="toggleLang()">SW</button>
+    </div>
+  </div>
+
+  <div class="ahead__words">
+    <span class="hand ahead__chapter">{{ t().arcadeKicker }}</span>
+    <h1>{{ t().arcadeTitle }}</h1>
+    <p class="ahead__intro">{{ t().arcade.intro }}</p>
+  </div>
+</header>
+
+<main class="agames">
+  @for (row of rows(); track row.name) {
+    @if (row.open) {
+      <a class="agame" [routerLink]="row.path">
+        <span class="agame__art" aria-hidden="true"></span>
+        <span class="agame__words">
+          <span class="agame__name">{{ row.name }}</span>
+          <span class="agame__desc">{{ row.blurb }}</span>
+        </span>
+        <span class="pill agame__type" [class]="'agame__type--' + row.type">{{ row.typeLabel }}</span>
+      </a>
+    } @else {
+      <div class="agame agame__closed">
+        <span class="agame__art" aria-hidden="true"></span>
+        <span class="agame__words">
+          <span class="agame__name">{{ row.name }}</span>
+          <span class="agame__desc">{{ row.blurb }}</span>
+          <span class="agame__note">{{ row.note }}</span>
+        </span>
+        <span class="pill agame__type" [class]="'agame__type--' + row.type">{{ row.typeLabel }}</span>
+      </div>
+    }
+  }
+</main>

@@ -72,12 +72,15 @@ class Team(models.Model):
         ]
 
 
+from .berry_match.models import BerryMatchLevel, BerryMatchScore  # noqa: E402,F401
 from .charades.models import CharadesPrompt, CharadesRound  # noqa: E402,F401
 from .guess_that_song.models import Song, SongGuess  # noqa: E402,F401
 from .nappy_dash.models import NappyAttempt  # noqa: E402,F401
 
 __all__ = [
     "Team",
+    "BerryMatchLevel",
+    "BerryMatchScore",
     "CharadesPrompt",
     "CharadesRound",
     "Song",

@@ -14,6 +14,7 @@ What follows is what was actually installed and why.
 | Real time | Channels 4.3 with Daphne | SRS 3.1. In-memory channel layer for now; a single host laptop needs no Redis |
 | Images | Pillow 13 | SRS 2.2, NFR-6 |
 | Auth | SimpleJWT | FR-A1 |
+| Games | Phaser 4.2 | SRS 2.2, for Berry Match and Dino Run. Added at delivery step 7; it is 304 kB over the wire and arrives only on a game's own route. How it sits inside Angular: [0007](0007-berry-match.md) |
 
 ## Routing and code splitting
 
