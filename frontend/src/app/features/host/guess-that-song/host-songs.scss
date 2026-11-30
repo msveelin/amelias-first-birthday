@@ -1,0 +1,331 @@
+// H3 — the design's three columns: playlist, the clip, the scores.
+.gts {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr) 320px;
+  gap: 22px;
+  align-items: stretch;
+  min-height: calc(100dvh - 56px - 56px);
+}
+
+.gts__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 600 14px var(--font-body);
+  color: var(--strawberry-ink);
+  background: var(--strawberry-pink);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+}
+
+.gts__panelhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 6px;
+}
+
+.gts__paneltitle {
+  font: 400 22px var(--font-heading);
+}
+
+.gts__count {
+  font: 600 13px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// -- the playlist ---------------------------------------------------------
+.gts__playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  min-width: 0;
+  align-content: flex-start;
+}
+
+.gtsrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+
+  &:hover:enabled { background: #fff; }
+
+  &:disabled { cursor: not-allowed; }
+}
+
+.gtsrow--on {
+  background: var(--strawberry-pink);
+
+  // Still clearly the current song while a clip plays and the row is disabled.
+  &:disabled { opacity: 1; }
+}
+
+.gtsrow__n {
+  flex: none;
+  width: 24px;
+  font: 400 15px var(--font-heading);
+  color: var(--strawberry);
+}
+
+.gtsrow__words {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gtsrow__title {
+  font: 600 14px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.gtsrow__artist {
+  font: 500 12px var(--font-body);
+  color: var(--color-neutral-700);
+  overflow-wrap: anywhere;
+}
+
+.gtsrow__side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.gtsrow__state {
+  font: 700 11px var(--font-body);
+  color: var(--color-neutral-700);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+// A clip that will not play is the one thing in this list worth shouting
+// about, because it looks perfectly fine until somebody presses play.
+.gtsrow__embed {
+  font: 700 10.5px var(--font-body);
+  color: var(--color-neutral-600);
+}
+
+.gtsrow__embed--ok { color: var(--color-accent-2-700); }
+.gtsrow__embed--blocked { color: var(--strawberry-ink); }
+
+// -- the clip ------------------------------------------------------------
+.gts__middle {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.gts__stage {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gts__stagehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.gts__round {
+  font: 400 30px var(--font-heading);
+}
+
+.gts__clock {
+  font: 400 48px/1 var(--font-heading);
+  color: var(--strawberry-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+// 400x225, visible, nothing over it. YouTube requires an embedded player to
+// be at least 200x200 and unobscured, so this box is never collapsed, hidden
+// or covered, even when there is no song to play.
+.gts__playerframe {
+  width: 400px;
+  height: 225px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: repeating-linear-gradient(45deg, var(--ink-raised) 0 10px, #332d29 10px 20px);
+  flex: none;
+}
+
+.gts__player,
+.gts__player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.gts__clipnote {
+  margin: 0;
+  font: 500 12.5px var(--font-body);
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.gts__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.gts__buttons .btn {
+  flex: 1;
+  min-width: 130px;
+  padding: 16px 0;
+  font-size: 16px;
+}
+
+// -- the guesses ---------------------------------------------------------
+.gts__guesses {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  min-width: 0;
+  align-content: flex-start;
+}
+
+.gtsguess {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.gtsguess--marked {
+  background: var(--color-neutral-100);
+}
+
+.gtsguess__team {
+  flex: none;
+  font: 700 15px var(--font-body);
+}
+
+.gtsguess__said {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font: 500 13.5px var(--font-body);
+  color: var(--color-neutral-800);
+}
+
+.gtsguess__part {
+  overflow-wrap: anywhere;
+}
+
+.gtsguess__part--artist {
+  color: var(--color-neutral-600);
+  font-style: italic;
+}
+
+.gtsguess__mark {
+  flex: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 12px;
+
+  &:hover { filter: brightness(0.95); }
+}
+
+.gtsguess__verdict {
+  flex: none;
+}
+
+.gtsguess__undo {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--color-neutral-700);
+}
+
+// -- scores --------------------------------------------------------------
+.gts__scores {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  min-width: 0;
+  align-content: flex-start;
+}
+
+.gtsteam {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.gtsteam__name {
+  font: 700 15px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.gtsteam__score {
+  flex: none;
+  font: 400 20px var(--font-heading);
+  color: var(--strawberry);
+}
+
+.gts__historyhead {
+  margin-top: 10px;
+  font: 700 13px var(--font-body);
+}
+
+.gts__history {
+  display: flex;
+  flex-direction: column;
+  font: 500 13.5px/1.6 var(--font-body);
+  color: var(--color-neutral-800);
+}
+
+.gts__historyline {
+  overflow-wrap: anywhere;
+}
+
+// A smaller laptop: the columns stack rather than squeezing a 400px player.
+@media (max-width: 1240px) {
+  .gts {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .gts__playlist {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .gts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gts__playlist {
+    grid-column: auto;
+  }
+}

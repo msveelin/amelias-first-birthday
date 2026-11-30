@@ -1,0 +1,95 @@
+<div class="psg">
+
+  <header class="psg__top">
+    @if (team()) {
+      <span class="hand psg__team">{{ team()!.name }}</span>
+      <span class="psg__points">{{ pointsLabel() }}</span>
+    } @else {
+      <span class="psg__team psg__team--none">Guess That Song</span>
+    }
+    <div class="langswitch" role="group" aria-label="Language">
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'en'"
+        [attr.aria-pressed]="lang() === 'en'"
+        (click)="toggleLang()">EN</button>
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'sw'"
+        [attr.aria-pressed]="lang() === 'sw'"
+        (click)="toggleLang()">SW</button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="field__error psg__error" role="alert">{{ error() }}</p>
+  }
+
+  @if (!team()) {
+    <!-- which team this phone is answering for -->
+    <div class="psg__pick">
+      <h1 class="psg__h1">{{ t().songs.pickYourTeam }}</h1>
+      @for (option of teams(); track option.id) {
+        <button type="button" class="btn btn--outline btn--block" (click)="pickTeam(option.id)">
+          {{ option.name }}
+        </button>
+      }
+    </div>
+  } @else {
+    <main class="psg__body">
+      <h1 class="psg__h1">{{ roundLabel() }}</h1>
+
+      <div class="psg__listening">
+        <div class="psg__eq" aria-hidden="true">
+          @for (bar of bars; track $index) {
+            <span class="psg__bar" [class.psg__bar--still]="!playing()" [style.height]="bar"></span>
+          }
+        </div>
+        <span class="psg__listeninglab">{{ listeningLine() }}</span>
+        <span class="psg__clock">{{ clock() }}</span>
+      </div>
+
+      <label class="field">
+        <span class="field__label">{{ t().songs.songTitle }}</span>
+        <input
+          class="field__input"
+          name="title"
+          autocomplete="off"
+          [placeholder]="t().songs.whatsTheSong"
+          [ngModel]="title()"
+          (ngModelChange)="title.set($event)" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ t().songs.artistLabel }}</span>
+        <input
+          class="field__input"
+          name="artist"
+          autocomplete="off"
+          [placeholder]="t().songs.whoSingsIt"
+          [ngModel]="artist()"
+          (ngModelChange)="artist.set($event)" />
+      </label>
+
+      <button
+        type="button"
+        class="btn btn--primary btn--block"
+        [disabled]="!canSend()"
+        (click)="send()">
+        {{ t().songs.sendOurGuess }}
+      </button>
+
+      @if (sent()) {
+        <p class="psg__sent">{{ t().songs.guessSent }}</p>
+      }
+
+      <p class="psg__shout">{{ t().songs.shoutItOut }}</p>
+
+      <button type="button" class="linkbtn psg__switch" (click)="pickTeam(null)">
+        {{ t().songs.changeTeam }}
+      </button>
+    </main>
+  }
+</div>

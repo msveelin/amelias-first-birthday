@@ -1,0 +1,171 @@
+<section class="gts">
+
+  @if (error()) {
+    <p class="gts__error" role="alert">{{ error() }}</p>
+  }
+
+  <!-- the playlist, which is also the answers -->
+  <div class="card gts__playlist">
+    <div class="gts__panelhead">
+      <span class="gts__paneltitle">{{ t().songs.playlist }}</span>
+      <span class="gts__count">{{ songCountLabel() }}</span>
+    </div>
+
+    @if (playlist().length === 0) {
+      <p class="table__empty">
+        {{ t().songs.noSongs }}<br />
+        {{ t().songs.addSongsWhere }}
+      </p>
+    }
+
+    @for (song of playlist(); track song.id; let i = $index) {
+      <button
+        type="button"
+        class="gtsrow"
+        [class.gtsrow--on]="i === index()"
+        [disabled]="playing()"
+        (click)="pick(i)">
+        <span class="gtsrow__n">{{ i + 1 }}</span>
+        <span class="gtsrow__words">
+          <span class="gtsrow__title">{{ song.title }}</span>
+          <span class="gtsrow__artist">{{ song.artist }}</span>
+        </span>
+        <span class="gtsrow__side">
+          <span class="gtsrow__state">{{ rowState(song, i) }}</span>
+          <span
+            class="gtsrow__embed"
+            [class.gtsrow__embed--blocked]="song.embeddable === 'blocked'"
+            [class.gtsrow__embed--ok]="song.embeddable === 'ok'">
+            {{ embedLabel(song) }}
+          </span>
+        </span>
+      </button>
+    }
+  </div>
+
+  <!-- the clip and the guesses -->
+  <div class="gts__middle">
+    <div class="gts__stage">
+      <div class="gts__stagehead">
+        <span class="gts__round">{{ roundLabel() }}</span>
+        <span class="gts__clock">{{ clock() }}</span>
+      </div>
+
+      <!--
+        YouTube's embedded player. It stays here, visible and uncovered, at
+        400x225: that is their rule for an embed, and it is also what keeps the
+        answer off the TV until the host reveals it. Never wrap this in a
+        condition, never lay anything over it.
+      -->
+      <div class="gts__playerframe">
+        <div #player class="gts__player"></div>
+      </div>
+
+      @if (song()) {
+        <p class="gts__clipnote">
+          {{ song()!.start_seconds }}s &rarr; {{ song()!.start_seconds + song()!.clip_seconds }}s
+        </p>
+      }
+
+      <div class="gts__buttons">
+        <button
+          type="button"
+          class="btn btn--primary"
+          [disabled]="!song() || playing()"
+          (click)="play()">
+          {{ t().songs.playClip }}
+        </button>
+        <button type="button" class="btn btn--raised" [disabled]="!playing()" (click)="stop()">
+          {{ t().songs.stopClip }}
+        </button>
+        <button
+          type="button"
+          class="btn btn--raised"
+          [disabled]="!song() || revealedTitle() !== ''"
+          (click)="revealTitle()">
+          {{ t().songs.revealTitle }}
+        </button>
+        <button
+          type="button"
+          class="btn btn--raised"
+          [disabled]="!song() || revealedArtist() !== ''"
+          (click)="revealArtist()">
+          {{ t().songs.revealArtist }}
+        </button>
+      </div>
+    </div>
+
+    <div class="card gts__guesses">
+      <span class="gts__paneltitle">{{ t().songs.guessesFromPhones }}</span>
+
+      @if (guesses().length === 0) {
+        <p class="table__empty">{{ t().songs.noGuesses }}</p>
+      }
+
+      @for (guess of guesses(); track guess.id) {
+        <div class="gtsguess" [class.gtsguess--marked]="guess.outcome !== 'pending'">
+          <span class="gtsguess__team">{{ guess.team_name }}</span>
+          <span class="gtsguess__said">
+            @if (guess.guessed_title) {
+              <span class="gtsguess__part">{{ guess.guessed_title }}</span>
+            }
+            @if (guess.guessed_artist) {
+              <span class="gtsguess__part gtsguess__part--artist">{{ guess.guessed_artist }}</span>
+            }
+          </span>
+
+          @if (guess.outcome === 'pending') {
+            <button
+              type="button"
+              class="pill pill--approved gtsguess__mark"
+              (click)="mark(guess, 'correct')">
+              &#10003; {{ awardLabel(guess) }}
+            </button>
+            <button
+              type="button"
+              class="pill pill--retry gtsguess__mark"
+              [attr.aria-label]="t().songs.wrong"
+              (click)="mark(guess, 'wrong')">
+              &#10007;
+            </button>
+          } @else {
+            <span
+              class="pill gtsguess__verdict"
+              [class.pill--approved]="guess.outcome === 'correct'"
+              [class.pill--retry]="guess.outcome === 'wrong'">
+              @if (guess.outcome === 'correct') {
+                +{{ guess.points }}
+              } @else {
+                &#10007;
+              }
+            </span>
+            <button type="button" class="linkbtn gtsguess__undo" (click)="mark(guess, 'pending')">
+              {{ t().songs.unmark }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- scores and what happened before -->
+  <aside class="card gts__scores">
+    <span class="gts__paneltitle">{{ t().songs.scores }}</span>
+
+    @for (team of teams(); track team.id) {
+      <div class="gtsteam">
+        <span class="gtsteam__name">{{ team.name }}</span>
+        <span class="gtsteam__score">{{ team.score }}</span>
+      </div>
+    }
+
+    <span class="gts__historyhead">{{ t().songs.roundHistory }}</span>
+    <div class="gts__history">
+      @for (round of history(); track round.song) {
+        @if (round.played) {
+          <span class="gts__historyline">R{{ round.round }} &middot; {{ historyLine(round) }}</span>
+        }
+      }
+    </div>
+  </aside>
+</section>

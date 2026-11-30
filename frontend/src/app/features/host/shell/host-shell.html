@@ -28,7 +28,7 @@
     </span>
 
     @if (wantsPhone()) {
-      <span class="hostbar__tv" [class.hostbar__tv--on]="phoneName()">
+      <span class="hostbar__tv" [class.hostbar__tv--on]="phonesHere() > 0">
         {{ phoneLabel() }}
         <span class="hostbar__dot" aria-hidden="true">&#9679;</span>
       </span>

@@ -1,0 +1,143 @@
+// A8 — a team's phone.
+//
+// Light, unlike the charades performer's phone: that one hides a secret at
+// arm's length, this one is a form a group leans over together.
+.psg {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px 32px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  box-sizing: border-box;
+}
+
+.psg__top {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.psg__team {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--strawberry-deep);
+  overflow-wrap: anywhere;
+}
+
+.psg__team--none {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.psg__points {
+  font: 600 14px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.psg__top .langswitch {
+  margin-left: auto;
+}
+
+.psg__error {
+  margin: 0;
+}
+
+.psg__pick,
+.psg__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.psg__h1 {
+  margin: 0;
+  font: 400 32px/1.05 var(--font-heading);
+  text-wrap: balance;
+}
+
+// -- the listening bar ----------------------------------------------------
+.psg__listening {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-text);
+  color: #fff;
+}
+
+.psg__eq {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 30px;
+  flex: none;
+}
+
+.psg__bar {
+  width: 5px;
+  border-radius: 3px;
+  background: var(--strawberry-accent);
+  animation: psg-bounce 850ms ease-in-out infinite alternate;
+}
+
+.psg__bar:nth-child(2) { animation-delay: 110ms; }
+.psg__bar:nth-child(3) { animation-delay: 220ms; }
+.psg__bar:nth-child(4) { animation-delay: 60ms; }
+.psg__bar:nth-child(5) { animation-delay: 170ms; }
+
+// Still between clips, so the phone is not miming music that is not playing.
+.psg__bar--still {
+  animation: none;
+  opacity: 0.45;
+}
+
+@keyframes psg-bounce {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psg__bar { animation: none; }
+}
+
+.psg__listeninglab {
+  flex: 1;
+  min-width: 0;
+  font: 600 15px var(--font-body);
+}
+
+.psg__clock {
+  flex: none;
+  font: 400 24px var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+// -- after sending --------------------------------------------------------
+.psg__sent {
+  margin: 0;
+  font: 600 13.5px var(--font-body);
+  color: var(--color-accent-2-700);
+  text-wrap: pretty;
+}
+
+.psg__shout {
+  margin: 0;
+  text-align: center;
+  font: 500 13px var(--font-body);
+  color: var(--color-neutral-700);
+  text-wrap: pretty;
+}
+
+.psg__switch {
+  align-self: center;
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--color-neutral-700);
+}

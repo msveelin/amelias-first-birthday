@@ -1,0 +1,156 @@
+// T3 — dark, centred, read from across a garden.
+//
+// Sized in viewport fractions from the design's 1280x720 rather than pinned to
+// it: the party TV is whatever is in the house.
+.tvs {
+  min-height: 100dvh;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.2vw, 42px);
+  padding: clamp(80px, 9vw, 150px) clamp(24px, 4.4vw, 84px);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.tvs__game {
+  position: absolute;
+  top: clamp(20px, 3.4vw, 64px);
+  left: clamp(22px, 4.4vw, 84px);
+  font: 400 clamp(20px, 2.65vw, 50px) var(--font-heading);
+  color: var(--strawberry-accent);
+}
+
+.tvs__round {
+  position: absolute;
+  top: clamp(20px, 3.4vw, 64px);
+  right: clamp(22px, 4.4vw, 84px);
+  padding: 0.45em 1.1em;
+  border-radius: var(--radius-pill);
+  background: var(--ink-raised);
+  font-weight: 700;
+  font-size: clamp(14px, 1.72vw, 32px);
+}
+
+// -- the equaliser --------------------------------------------------------
+.tvs__eq {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(6px, 1.1vw, 20px);
+  height: clamp(74px, 13.3vw, 250px);
+}
+
+.tvs__bar {
+  width: clamp(15px, 2.65vw, 50px);
+  height: var(--h);
+  border-radius: var(--radius-pill);
+  background: var(--strawberry);
+  animation: tvs-bounce 900ms ease-in-out infinite alternate;
+}
+
+.tvs__bar--alt {
+  background: var(--strawberry-accent);
+  animation-duration: 1200ms;
+}
+
+// Still between clips: a dancing equaliser with no music playing is the TV
+// telling the room something that is not happening.
+.tvs__bar--still {
+  animation: none;
+  opacity: 0.5;
+}
+
+.tvs__bar:nth-child(2) { animation-delay: 120ms; }
+.tvs__bar:nth-child(3) { animation-delay: 240ms; }
+.tvs__bar:nth-child(4) { animation-delay: 60ms; }
+.tvs__bar:nth-child(5) { animation-delay: 300ms; }
+.tvs__bar:nth-child(6) { animation-delay: 180ms; }
+.tvs__bar:nth-child(7) { animation-delay: 360ms; }
+
+@keyframes tvs-bounce {
+  from { height: calc(var(--h) * 0.45); }
+  to   { height: var(--h); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tvs__bar { animation: none; }
+}
+
+// -- the words ------------------------------------------------------------
+.tvs__listen {
+  font: 400 clamp(28px, 5vw, 96px)/1 var(--font-heading);
+}
+
+.tvs__clock {
+  font: 400 clamp(44px, 8.6vw, 165px)/1 var(--font-heading);
+  color: var(--strawberry-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+// The answer, once the host has given it away.
+.tvs__answer {
+  font: 400 clamp(32px, 5.6vw, 108px)/1.05 var(--font-heading);
+  color: var(--strawberry-accent);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.tvs__artist {
+  font-weight: 600;
+  font-size: clamp(18px, 2.5vw, 48px);
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+// Who has answered. Never what they said.
+.tvs__answered {
+  font-size: clamp(18px, 2.3vw, 44px);
+  font-weight: 700;
+  color: var(--strawberry-accent);
+  overflow-wrap: anywhere;
+}
+
+// -- the scores -----------------------------------------------------------
+.tvs__teams {
+  position: absolute;
+  bottom: clamp(18px, 3vw, 56px);
+  left: clamp(22px, 4.4vw, 84px);
+  right: clamp(22px, 4.4vw, 84px);
+  display: flex;
+  gap: clamp(8px, 1.25vw, 24px);
+}
+
+.tvsteam {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(10px, 1.4vw, 26px) clamp(14px, 2.2vw, 42px);
+  border-radius: var(--radius-pill);
+  background: var(--ink-raised);
+}
+
+.tvsteam__name {
+  font-weight: 700;
+  font-size: clamp(14px, 2vw, 38px);
+  overflow-wrap: anywhere;
+}
+
+.tvsteam__score {
+  flex: none;
+  font: 400 clamp(18px, 2.65vw, 50px) var(--font-heading);
+  color: var(--strawberry-accent);
+}
+
+@media (max-width: 760px) {
+  .tvs__teams {
+    flex-direction: column;
+  }
+}

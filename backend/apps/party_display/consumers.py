@@ -48,9 +48,15 @@ HOST_MESSAGE_TYPES = {
 #: Host messages delivered to the performer's phone and to nothing else.
 PERFORMER_ONLY_TYPES = {"prompt.sent"}
 
-#: What a listener may send: "I have just connected, what is going on?", and
-#: "I am the one acting" from the performer's phone.
-LISTENER_MESSAGE_TYPES = {"state.request", "performer.claim"}
+#: What a listener may send: "I have just connected, what is going on?", "I am
+#: the one acting" from the performer's phone in Charades, and a team's answer
+#: in Guess That Song.
+#:
+#: A guess is broadcast to the group rather than addressed to the host, which
+#: is fine: it is the team's own answer, and the TV shows who has answered
+#: without showing what they said. What a guess is worth is decided by the host
+#: over HTTP, so nothing a phone sends here can score a point.
+LISTENER_MESSAGE_TYPES = {"state.request", "performer.claim", "guess.sent"}
 
 #: session id -> the channel currently holding the performer role.
 #:

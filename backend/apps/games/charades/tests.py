@@ -12,7 +12,7 @@ User = get_user_model()
 TEAMS = reverse("teams")
 DRAW = reverse("charades-draw")
 ROUNDS = reverse("charades-rounds")
-SCOREBOARD = reverse("charades-scoreboard")
+SCOREBOARD = reverse("scoreboard")
 CATEGORIES = reverse("charades-categories")
 
 

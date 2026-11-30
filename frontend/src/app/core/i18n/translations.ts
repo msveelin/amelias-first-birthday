@@ -116,6 +116,54 @@ export interface CharadesStrings {
   confirmUndoRound: string;
 }
 
+export interface SongsStrings {
+  playlist: string;
+  songCount: string;
+  noSongs: string;
+  addSongsWhere: string;
+  round: string;
+  roundOf: string;
+  playClip: string;
+  stopClip: string;
+  revealTitle: string;
+  revealArtist: string;
+  guessesFromPhones: string;
+  noGuesses: string;
+  songTitle: string;
+  artistLabel: string;
+  whatsTheSong: string;
+  whoSingsIt: string;
+  sendOurGuess: string;
+  guessSent: string;
+  shoutItOut: string;
+  listening: string;
+  listenClosely: string;
+  clipOver: string;
+  scores: string;
+  roundHistory: string;
+  nobody: string;
+  notPlayedYet: string;
+  teamPhones: string;
+  noPhones: string;
+  played: string;
+  nowPlaying: string;
+  titlePart: string;
+  artistPart: string;
+  points: string;
+  award: string;
+  wrong: string;
+  unmark: string;
+  embedOk: string;
+  embedBlocked: string;
+  embedUnknown: string;
+  clipBlocked: string;
+  youtubeUnreachable: string;
+  pickYourTeam: string;
+  changeTeam: string;
+  waitingForRound: string;
+  answered: string;
+}
+
 export interface AdminStrings {
   signInTitle: string;
   email: string;
@@ -211,6 +259,7 @@ export interface Strings {
   pages: PageStrings;
   host: HostStrings;
   charades: CharadesStrings;
+  songs: SongsStrings;
   admin: AdminStrings;
 }
 
@@ -355,6 +404,53 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       noPrompts: 'There are no prompts left in that category at that difficulty.',
       undoRound: 'Undo that round',
       confirmUndoRound: 'Take that round off the scoreboard?',
+    },
+    songs: {
+      playlist: 'Playlist',
+      songCount: '{n} songs',
+      noSongs: 'No songs yet. Which fifteen to use is still an open question.',
+      addSongsWhere: 'Add them in the Django admin, then run the clip check here.',
+      round: 'Round {n}',
+      roundOf: 'Round {n} of {total}',
+      playClip: 'Play clip',
+      stopClip: 'Stop clip',
+      revealTitle: 'Reveal title',
+      revealArtist: 'Reveal artist',
+      guessesFromPhones: 'Guesses from phones',
+      noGuesses: 'Nothing in yet.',
+      songTitle: 'Song title',
+      artistLabel: 'Artist',
+      whatsTheSong: "What's the song?",
+      whoSingsIt: 'Who sings it?',
+      sendOurGuess: 'Send our guess',
+      guessSent: 'Sent. Change it and send again if you think of something better.',
+      shoutItOut: 'Or shout it out. The host marks it either way.',
+      listening: 'Listening…',
+      listenClosely: 'Listen closely…',
+      clipOver: 'That was the clip',
+      scores: 'Scores',
+      roundHistory: 'Round history',
+      nobody: 'nobody',
+      notPlayedYet: 'not played yet',
+      teamPhones: 'Team phones: {n}',
+      noPhones: 'No team phones',
+      played: 'Played',
+      nowPlaying: 'Now',
+      titlePart: 'title',
+      artistPart: 'artist',
+      points: '{n} pts',
+      award: '+{n}',
+      wrong: 'Wrong',
+      unmark: 'Unmark',
+      embedOk: 'Plays here',
+      embedBlocked: 'Will not play here',
+      embedUnknown: 'Not checked',
+      clipBlocked: 'That one will not play in an embedded player. Pick another video of it.',
+      youtubeUnreachable: 'YouTube did not load. Check this laptop is online before the party.',
+      pickYourTeam: 'Which team are you on?',
+      changeTeam: 'Change team',
+      waitingForRound: 'Waiting for the next song…',
+      answered: 'answered',
     },
     admin: {
       signInTitle: 'Admin sign-in',
@@ -582,6 +678,53 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       noPrompts: 'Hakuna maelekezo yaliyobaki katika aina hiyo kwa ugumu huo.',
       undoRound: 'Tengua raundi hiyo',
       confirmUndoRound: 'Ondoa raundi hiyo kwenye jedwali?',
+    },
+    songs: {
+      playlist: 'Orodha ya nyimbo',
+      songCount: 'Nyimbo {n}',
+      noSongs: 'Hakuna nyimbo bado. Kuchagua nyimbo kumi na tano ni swali ambalo bado liko wazi.',
+      addSongsWhere: 'Ziongeze kwenye Django admin, kisha fanya ukaguzi hapa.',
+      round: 'Raundi {n}',
+      roundOf: 'Raundi {n} kati ya {total}',
+      playClip: 'Piga kipande',
+      stopClip: 'Simamisha kipande',
+      revealTitle: 'Onyesha jina la wimbo',
+      revealArtist: 'Onyesha mwimbaji',
+      guessesFromPhones: 'Majibu kutoka kwa simu',
+      noGuesses: 'Hakuna kitu bado.',
+      songTitle: 'Jina la wimbo',
+      artistLabel: 'Mwimbaji',
+      whatsTheSong: 'Wimbo ni upi?',
+      whoSingsIt: 'Nani anauimba?',
+      sendOurGuess: 'Tuma jibu letu',
+      guessSent: 'Imetumwa. Badilisha na tuma tena ikiwa unapata jibu bora.',
+      shoutItOut: 'Au piga kelele. Mwenyeji atasahihisha vyovyote.',
+      listening: 'Tunasikiliza…',
+      listenClosely: 'Sikiliza kwa makini…',
+      clipOver: 'Hicho ndicho kipande',
+      scores: 'Matokeo',
+      roundHistory: 'Historia ya raundi',
+      nobody: 'hakuna mtu',
+      notPlayedYet: 'haijapigwa bado',
+      teamPhones: 'Simu za timu: {n}',
+      noPhones: 'Hakuna simu za timu',
+      played: 'Imepigwa',
+      nowPlaying: 'Sasa',
+      titlePart: 'jina',
+      artistPart: 'mwimbaji',
+      points: 'pointi {n}',
+      award: '+{n}',
+      wrong: 'Si sahihi',
+      unmark: 'Ondoa alama',
+      embedOk: 'Inapigwa hapa',
+      embedBlocked: 'Haitapigwa hapa',
+      embedUnknown: 'Haijakaguliwa',
+      clipBlocked: 'Hiyo haitapigwa kwenye kipengele cha video. Chagua video nyingine ya wimbo huo.',
+      youtubeUnreachable: 'YouTube haikufunguka. Hakikisha laptop hii iko mtandaoni kabla ya sherehe.',
+      pickYourTeam: 'Uko timu gani?',
+      changeTeam: 'Badilisha timu',
+      waitingForRound: 'Inasubiri wimbo unaofuata…',
+      answered: 'wamejibu',
     },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',

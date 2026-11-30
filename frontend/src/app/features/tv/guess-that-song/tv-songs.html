@@ -1,0 +1,38 @@
+<div class="tvs">
+  <span class="tvs__game">Guess That Song</span>
+  <span class="tvs__round">{{ roundLabel() }}</span>
+
+  <!-- the equaliser. Decoration, so it is hidden from a screen reader. -->
+  <div class="tvs__eq" aria-hidden="true">
+    @for (height of bars; track $index) {
+      <span
+        class="tvs__bar"
+        [class.tvs__bar--alt]="$index % 2 === 1"
+        [class.tvs__bar--still]="!playing()"
+        [style.--h]="barHeight(height)"></span>
+    }
+  </div>
+
+  @if (revealed()) {
+    <span class="tvs__answer">{{ revealedTitle() }}</span>
+    @if (revealedArtist()) {
+      <span class="tvs__artist">{{ revealedArtist() }}</span>
+    }
+  } @else {
+    <span class="tvs__listen">{{ waitingLine() }}</span>
+    <span class="tvs__clock">{{ clock() }}</span>
+  }
+
+  @if (answeredLabel()) {
+    <span class="hand tvs__answered">{{ answeredLabel() }}</span>
+  }
+
+  <div class="tvs__teams">
+    @for (team of teams(); track team.id) {
+      <div class="tvsteam">
+        <span class="tvsteam__name">{{ team.name }}</span>
+        <span class="tvsteam__score">{{ team.score }}</span>
+      </div>
+    }
+  </div>
+</div>

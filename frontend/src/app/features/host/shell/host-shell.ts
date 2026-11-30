@@ -15,7 +15,7 @@ import { I18n } from '../../../core/i18n/i18n';
 const GAMES = [
   { name: 'Nappy Dash', slug: 'nappy-dash', built: true, phone: false },
   { name: 'Charades', slug: 'charades', built: true, phone: true },
-  { name: 'Guess That Song', slug: 'guess-that-song', built: false, phone: true },
+  { name: 'Guess That Song', slug: 'guess-that-song', built: true, phone: true },
   { name: 'Photo hunt', slug: 'photo-hunt', built: false, phone: false },
 ];
 
@@ -47,6 +47,7 @@ export class HostShell {
   // screen's own socket is open.
   protected readonly tvHere = this.socket.partnerPresent;
   protected readonly phoneName = this.socket.performerName;
+  protected readonly phoneLabels = this.socket.partnerLabels;
   protected readonly games = GAMES;
 
   private readonly url = toSignal(
@@ -72,10 +73,28 @@ export class HostShell {
   /** Only a game played on a guest's phone reports whether one is there. */
   protected readonly wantsPhone = computed(() => this.open()?.phone === true);
 
+  /**
+   * How the bar reports the phones.
+   *
+   * Charades has one phone, named, because the host needs to know who is
+   * holding it. Guess That Song has one per team, so a count is what matters
+   * and a list of three names would not fit anyway.
+   */
+  protected readonly phonesHere = computed(() =>
+    this.open()?.slug === 'charades' ? (this.phoneName() ? 1 : 0) : this.phoneLabels().length,
+  );
+
   protected readonly phoneLabel = computed(() => {
-    const name = this.phoneName();
-    const strings = this.t().charades;
-    return name ? strings.phoneHere.replace('{name}', name) : strings.phoneWaiting;
+    const slug = this.open()?.slug;
+    if (slug === 'charades') {
+      const name = this.phoneName();
+      return name
+        ? this.t().charades.phoneHere.replace('{name}', name)
+        : this.t().charades.phoneWaiting;
+    }
+    const count = this.phoneLabels().length;
+    const strings = this.t().songs;
+    return count ? strings.teamPhones.replace('{n}', String(count)) : strings.noPhones;
   });
 
   protected toggleLang(): void {

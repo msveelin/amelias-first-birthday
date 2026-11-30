@@ -205,6 +205,32 @@ class SessionSocketTests(TransactionTestCase):
         )
         await self.close_all()
 
+    # -- a team's guess ----------------------------------------------------
+    async def test_a_team_phone_may_send_a_guess_without_being_the_host(self):
+        host = await self.host()
+        phone = await self.join()
+
+        await phone.send_json_to(
+            {"type": "guess.sent", "team_name": "Cherries", "title": "Malaika"}
+        )
+
+        self.assertEqual(
+            await host.receive_json_from(),
+            {"type": "guess.sent", "team_name": "Cherries", "title": "Malaika"},
+        )
+        await self.close_all()
+
+    async def test_a_phone_still_cannot_drive_the_game(self):
+        """Sending a guess is not the same as being trusted with the controls."""
+        phone = await self.join()
+
+        await phone.send_json_to({"type": "score.changed", "teams": []})
+
+        self.assertEqual(
+            await phone.receive_json_from(), {"type": "error", "detail": "not_the_host"}
+        )
+        await self.close_all()
+
     async def test_two_games_running_at_once_do_not_hear_each_other(self):
         nappy = await self.join()
         charades = await self.join("/ws/session/charades/")

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import CharadesPrompt, CharadesRound, NappyAttempt, Team
+from .models import CharadesPrompt, CharadesRound, NappyAttempt, Song, SongGuess, Team
 
 
 @admin.register(NappyAttempt)
@@ -35,4 +35,36 @@ class CharadesPromptAdmin(admin.ModelAdmin):
 @admin.register(CharadesRound)
 class CharadesRoundAdmin(admin.ModelAdmin):
     list_display = ("team", "performer_name", "outcome", "points", "seconds", "started_at")
+    list_filter = ("outcome", "team")
+
+
+@admin.register(Song)
+class SongAdmin(admin.ModelAdmin):
+    """
+    Where the playlist gets built until the games config screen exists.
+
+    Which fifteen songs to use is still an open question in the SRS, so nothing
+    is seeded: a playlist invented here would be fifteen guesses at somebody
+    else's party. Paste a YouTube link into `youtube_id` and the id is pulled
+    out of it; then open the host screen and run the embed check, because a
+    video that refuses to be embedded looks perfectly fine in this table.
+    """
+
+    list_display = (
+        "title",
+        "artist",
+        "youtube_id",
+        "position",
+        "start_seconds",
+        "clip_seconds",
+        "embeddable",
+    )
+    list_editable = ("position", "start_seconds", "clip_seconds")
+    ordering = ("position", "pk")
+    readonly_fields = ("embeddable", "embed_checked_at")
+
+
+@admin.register(SongGuess)
+class SongGuessAdmin(admin.ModelAdmin):
+    list_display = ("song", "team", "guessed_title", "guessed_artist", "outcome", "points")
     list_filter = ("outcome", "team")

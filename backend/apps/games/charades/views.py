@@ -125,11 +125,3 @@ class RoundDetail(DestroyAPIView):
         self.perform_destroy(self.get_object())
         return Response(scoreboard_payload())
 
-
-class Scoreboard(APIView):
-    """`/api/games/charades/scoreboard/` — public, for the TV and the phones."""
-
-    permission_classes = (ReadPublicWriteAdmin,)
-
-    def get(self, request):
-        return Response(scoreboard_payload())

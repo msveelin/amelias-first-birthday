@@ -62,11 +62,15 @@ export class SessionSocket {
   private sessionId = '';
   private role: SessionRole = 'display';
   private claimedName = '';
+  /** A label a phone travels under, so the host can count the phones. */
+  private label = '';
   private attempt = 0;
   private retry: ReturnType<typeof setTimeout> | null = null;
   private timers: ReturnType<typeof setInterval>[] = [];
   private lastHeard = 0;
   private lastPerformer = 0;
+  /** Labels seen from other screens, and when, for a host. */
+  private seenLabels = new Map<string, number>();
   /**
    * Which host this screen has already said hello to.
    *
@@ -91,6 +95,7 @@ export class SessionSocket {
   private readonly _driving = signal(false);
   private readonly _partnerPresent = signal(false);
   private readonly _performerName = signal<string | null>(null);
+  private readonly _labels = signal<string[]>([]);
 
   /** This screen's own socket is open. */
   readonly live = this._live.asReadonly();
@@ -111,6 +116,15 @@ export class SessionSocket {
    * sees it. Null when no phone has claimed, or when the last one went quiet.
    */
   readonly performerName = this._performerName.asReadonly();
+  /**
+   * The labels of the screens currently checking in — in Guess That Song, the
+   * teams whose phones are there.
+   *
+   * It rides inside `state.request`, the message every screen already sends to
+   * say it is still here, so counting phones needed no new message type. A TV
+   * travels without a label and so is not counted as a phone.
+   */
+  readonly partnerLabels = this._labels.asReadonly();
 
   readonly incoming = new Subject<SessionMessage>();
 
@@ -144,6 +158,18 @@ export class SessionSocket {
   }
 
   /**
+   * Travel under a label, so the host can see this screen is there.
+   *
+   * Used by a team's phone in Guess That Song. Unlike the performer role it
+   * grants nothing and excludes nobody: two phones on one team are two people
+   * on one team, which is how teams work.
+   */
+  identifyAs(label: string): void {
+    this.label = label;
+    this.checkIn();
+  }
+
+  /**
    * Stop claiming the performer role.
    *
    * A phone that has had the role taken from it must go quiet, or its next
@@ -170,6 +196,8 @@ export class SessionSocket {
     this.lastHeard = 0;
     this.lastPerformer = 0;
     this.claimedName = '';
+    this.label = '';
+    this.seenLabels.clear();
     this.greetedHost = null;
 
     const socket = this.socket;
@@ -180,6 +208,7 @@ export class SessionSocket {
     this._driving.set(false);
     this._partnerPresent.set(false);
     this._performerName.set(null);
+    this._labels.set([]);
   }
 
   /** What this screen sends to say it is still here, and to be caught up. */
@@ -188,7 +217,9 @@ export class SessionSocket {
       this.send({ type: 'performer.claim', name: this.claimedName });
       return;
     }
-    if (this.role !== 'host') this.send({ type: 'state.request' });
+    if (this.role !== 'host') {
+      this.send(this.label ? { type: 'state.request', label: this.label } : { type: 'state.request' });
+    }
   }
 
   private open(): void {
@@ -224,6 +255,14 @@ export class SessionSocket {
       if (this.role === 'host' && message.type === 'performer.claimed') {
         this.lastPerformer = Date.now();
         this._performerName.set(String(message['name'] ?? '') || null);
+      }
+
+      if (this.role === 'host' && message.type === 'state.request') {
+        const label = String(message['label'] ?? '');
+        if (label) {
+          this.seenLabels.set(label, Date.now());
+          this.pruneLabels();
+        }
       }
 
       if (this.beatFrom(message)) {
@@ -272,5 +311,17 @@ export class SessionSocket {
     if (this.role === 'host' && now - this.lastPerformer >= STALE_MS) {
       this._performerName.set(null);
     }
+    if (this.role === 'host') this.pruneLabels();
+  }
+
+  private pruneLabels(): void {
+    const cutoff = Date.now() - STALE_MS;
+    for (const [label, seen] of this.seenLabels) {
+      if (seen < cutoff) this.seenLabels.delete(label);
+    }
+    const labels = [...this.seenLabels.keys()].sort();
+    // Only replace the signal when the set actually changed, or the watchdog
+    // would hand every screen bound to it a new array every five seconds.
+    if (labels.join(' ') !== this._labels().join(' ')) this._labels.set(labels);
   }
 }

@@ -71,8 +71,9 @@ export class Charades {
     return this.api.get<TeamScore[]>('/games/teams/');
   }
 
+  /** Every team's total, across every game. One number, one endpoint. */
   scoreboard(): Observable<{ teams: TeamScore[] }> {
-    return this.api.get<{ teams: TeamScore[] }>('/games/charades/scoreboard/');
+    return this.api.get<{ teams: TeamScore[] }>('/games/scoreboard/');
   }
 
   categories(): Observable<CategoryStock[]> {

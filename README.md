@@ -91,7 +91,8 @@ Delivery order is SRS section 10. Done so far:
 - [x] **3. Schedule and QR codes** (FR-W1)
 - [x] **4. Nappy Dash** (FR-H1, FR-H2) — host controls, TV display, the sync contract
 - [x] **5. Strawberry Charades** (FR-H3) — host, TV and the performer's phone
-- [ ] 6–11. The remaining five games, in SRS order
+- [x] **6. Guess That Song** (FR-H4) — host with the YouTube clip, TV and team phones
+- [ ] 7–11. The remaining four games, in SRS order
 
 ### What 2d covers
 
@@ -207,6 +208,49 @@ names are from the design's mockup and are meant to be replaced: until the games
 config screen (AD4) exists, rename them in the Django admin at
 http://localhost:8000/admin/games/team/, where the prompts can be edited too.
 
+### What 6 covers
+
+| | |
+|---|---|
+| `GET /api/games/scoreboard/` | public — every team's total across every game |
+| `GET`/`POST` `/api/games/songs/` | the playlist. **Admin only: it is the answers** |
+| `PATCH`/`DELETE` `/api/games/songs/<id>/` | admin |
+| `POST /api/games/songs/<id>/embed-check/` | record whether a clip will actually play |
+| `POST /api/games/songs/guesses/` | public — a team's phone has no sign-in |
+| `GET /api/games/songs/guesses/` | admin — the host's list |
+| `POST /api/games/songs/guesses/<id>/judge/` | the tick or the cross |
+| `GET /api/games/songs/rounds/` | admin — the round history |
+| `/host/guess-that-song` | screen H3, admin only |
+| `/tv/guess-that-song` | screen T3 |
+| `/play/guess-that-song` | screen A8, a team's phone |
+
+**The playlist is empty, on purpose.** Which fifteen songs to use is still an
+open question in the SRS, and a seeded playlist would be fifteen guesses at
+somebody else's party. Add them at
+http://localhost:8000/admin/games/song/ — paste a YouTube link into the id
+field and the id is taken out of it.
+
+**Then play every clip once before the party.** A rights holder can block
+embedding per video, and nothing says so in advance: the player only reports it
+when asked to play. The host screen records what it learns, so the playlist
+reads "Plays here" or "Will not play here" per song. Rehearsing is what fills
+that column in.
+
+The clip plays on the host's laptop and never on the TV: YouTube requires an
+embedded player to stay visible and unobscured, and a second embed on the TV
+would play the same clip a beat out of step. At the reveal the TV shows the
+title and artist as text. Until then **the answer is in no message any other
+screen receives** — not the TV's, not a phone's.
+
+A tick awards one point for each half of the answer the team filled in, so the
+round history can say "R1 · Cherries (artist)" and mean one point. Why that
+rather than the design's flat "+1", and the rest of the reasoning:
+[docs/architecture/0006-youtube-clips.md](docs/architecture/0006-youtube-clips.md).
+
+Scores are one number per team across every game: a point won at charades and a
+point won on a song go to the same place, and there is one endpoint that answers
+for it.
+
 ## Notes carried over from the design
 
 The design handoff overrides three things in the SRS:
@@ -225,6 +269,7 @@ from the design handoff; the dashboard, schedule and host copy in
 all. The host and game strings matter more than most: the TV takes its language
 from the host and guests read it across the garden, and **the 63 charades
 prompts are read off a phone by a guest, mid-party, with their team watching**.
+Song titles and artists are not translated at all — a song's name is its name.
 
 ## Before this leaves the laptop
 
