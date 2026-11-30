@@ -39,12 +39,29 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/host/nappy-dash/host-nappy-dash').then((m) => m.HostNappyDash),
       },
+      {
+        path: 'charades',
+        loadComponent: () =>
+          import('./features/host/charades/host-charades').then((m) => m.HostCharades),
+      },
     ],
   },
   {
     path: 'tv/nappy-dash',
     loadComponent: () =>
       import('./features/tv/nappy-dash/tv-nappy-dash').then((m) => m.TvNappyDash),
+  },
+  {
+    path: 'tv/charades',
+    loadComponent: () => import('./features/tv/charades/tv-charades').then((m) => m.TvCharades),
+  },
+
+  // A player's own phone. No sign-in: it says who is holding it, and the
+  // server then addresses the charades prompt to that connection alone.
+  {
+    path: 'play/charades',
+    loadComponent: () =>
+      import('./features/play/charades/play-charades').then((m) => m.PlayCharades),
   },
 
   // -- the admin dashboard (FR-A1, FR-A2) ------------------------------------

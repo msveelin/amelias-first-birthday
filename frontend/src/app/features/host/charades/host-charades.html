@@ -1,0 +1,144 @@
+<section class="ch">
+
+  @if (error()) {
+    <p class="ch__error" role="alert">{{ error() }}</p>
+  }
+
+  <!-- teams, length and difficulty -->
+  <div class="ch__side">
+    <div class="card ch__panel">
+      <div class="ch__panelhead">
+        <span class="ch__paneltitle">{{ t().charades.teams }}</span>
+        <!-- renaming teams belongs to the games config screen (AD4) -->
+        <span class="ch__editteams" [attr.title]="t().admin.notBuiltYet" aria-disabled="true">
+          {{ t().charades.editTeams }}
+        </span>
+      </div>
+
+      @for (option of teams(); track option.id; let i = $index) {
+        <button
+          type="button"
+          class="chteam"
+          [class.chteam--on]="team()?.id === option.id"
+          [disabled]="running()"
+          (click)="pickTeam(i)">
+          <span class="chteam__name">{{ option.name }}</span>
+          <span class="chteam__score">{{ option.score }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="card ch__panel">
+      <span class="ch__label">{{ t().charades.timer }}</span>
+      <div class="segments">
+        @for (ms of lengths; track ms) {
+          <button
+            type="button"
+            class="segments__opt"
+            [class.segments__opt--on]="lengthMs() === ms"
+            [disabled]="running()"
+            (click)="setLength(ms)">
+            {{ ms / 1000 }} s
+          </button>
+        }
+      </div>
+
+      <span class="ch__label ch__label--spaced">{{ t().charades.difficulty }}</span>
+      <div class="segments">
+        @for (level of difficulties; track level) {
+          <button
+            type="button"
+            class="segments__opt"
+            [class.segments__opt--on]="difficulty() === level"
+            [disabled]="running()"
+            (click)="setDifficulty(level)">
+            {{ t().charades.difficulties[level] }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- the category chips and the performance panel -->
+  <div class="ch__main">
+    <div class="card ch__cats">
+      <div class="ch__panelhead">
+        <span class="ch__label">{{ t().charades.category }}</span>
+        <span class="hand ch__hint">{{ t().charades.tapCategory }}</span>
+      </div>
+      <div class="ch__chips">
+        @for (code of categoryCodes; track code) {
+          <button
+            type="button"
+            class="chip"
+            [class.chip--on]="prompt()?.category === code"
+            [disabled]="running() || !team() || left(code) === 0"
+            [attr.title]="left(code) === 0 ? t().charades.emptyCategory : null"
+            (click)="start(code)">
+            {{ categoryLabel(code) }}
+            <span class="chip__left">{{ left(code) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="ch__stage">
+      <div class="ch__stagehead">
+        <div class="ch__whose">
+          <span class="hand ch__performing">
+            {{ team()?.name ?? t().charades.noTeam }} &middot; {{ t().charades.performing }}
+          </span>
+          <span class="ch__performer">
+            {{ performer() ?? t().charades.noPerformer }}
+          </span>
+        </div>
+        <span class="ch__clock" [class.ch__clock--out]="remainingMs() === 0">{{ clock() }}</span>
+      </div>
+
+      <!-- what the phone was sent, and the one way to look at it -->
+      <div class="ch__prompt">
+        @if (prompt()) {
+          <span class="ch__promptline">
+            {{ sentTo() }} &middot; {{ categoryLabel(prompt()!.category) }},
+            {{ t().charades.difficulties[prompt()!.difficulty] }}
+          </span>
+          <span class="ch__peeked">{{ peeking() ? promptText() : '' }}</span>
+          <button type="button" class="ch__peek" (click)="togglePeek()">
+            {{ peeking() ? t().charades.hidePeek : t().charades.peek }}
+          </button>
+        } @else {
+          <span class="ch__promptline ch__promptline--idle">{{ t().charades.promptNotSent }}</span>
+        }
+      </div>
+
+      @if (lastRoundId() !== null) {
+        <button type="button" class="ch__undo" (click)="undoLastRound()">
+          {{ t().charades.undoRound }}
+        </button>
+      }
+
+      <div class="ch__buttons">
+        <button
+          type="button"
+          class="btn btn--sage ch__correct"
+          [disabled]="!running()"
+          (click)="correct()">
+          {{ t().charades.correct }}
+        </button>
+        <button
+          type="button"
+          class="btn btn--primary"
+          [disabled]="!running()"
+          (click)="incorrect()">
+          {{ t().charades.incorrect }}
+        </button>
+        <button type="button" class="btn btn--raised" [disabled]="!running()" (click)="skip()">
+          {{ t().charades.skip }}
+        </button>
+        <button type="button" class="btn btn--ghost" [disabled]="!team()" (click)="nextTeam()">
+          {{ t().charades.nextTeam }} &#8594;
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

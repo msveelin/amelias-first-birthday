@@ -6,12 +6,17 @@ import { filter, map, startWith } from 'rxjs';
 import { SessionSocket } from '../../../core/games/session-socket';
 import { I18n } from '../../../core/i18n/i18n';
 
-/** The switcher, in the design's order. Game names are not translated. */
+/**
+ * The switcher, in the design's order. Game names are not translated.
+ *
+ * `phone` marks a game played partly on a guest's own handset, which is what
+ * decides whether the bar reports one.
+ */
 const GAMES = [
-  { name: 'Nappy Dash', slug: 'nappy-dash', built: true },
-  { name: 'Charades', slug: 'charades', built: false },
-  { name: 'Guess That Song', slug: 'guess-that-song', built: false },
-  { name: 'Photo hunt', slug: 'photo-hunt', built: false },
+  { name: 'Nappy Dash', slug: 'nappy-dash', built: true, phone: false },
+  { name: 'Charades', slug: 'charades', built: true, phone: true },
+  { name: 'Guess That Song', slug: 'guess-that-song', built: false, phone: true },
+  { name: 'Photo hunt', slug: 'photo-hunt', built: false, phone: false },
 ];
 
 /**
@@ -41,6 +46,7 @@ export class HostShell {
   // Whether a television is actually answering, not merely whether this
   // screen's own socket is open.
   protected readonly tvHere = this.socket.partnerPresent;
+  protected readonly phoneName = this.socket.performerName;
   protected readonly games = GAMES;
 
   private readonly url = toSignal(
@@ -52,10 +58,24 @@ export class HostShell {
     { initialValue: this.router.url },
   );
 
+  /** The game whose host screen is open, if it is one that has been built. */
+  private readonly open = computed(
+    () => GAMES.find((game) => game.built && this.url().includes(`/host/${game.slug}`)) ?? null,
+  );
+
   /** Which TV display belongs to the game on screen. */
   protected readonly tvPath = computed(() => {
-    const open = GAMES.find((game) => game.built && this.url().includes(`/host/${game.slug}`));
+    const open = this.open();
     return open ? `/tv/${open.slug}` : null;
+  });
+
+  /** Only a game played on a guest's phone reports whether one is there. */
+  protected readonly wantsPhone = computed(() => this.open()?.phone === true);
+
+  protected readonly phoneLabel = computed(() => {
+    const name = this.phoneName();
+    const strings = this.t().charades;
+    return name ? strings.phoneHere.replace('{name}', name) : strings.phoneWaiting;
   });
 
   protected toggleLang(): void {

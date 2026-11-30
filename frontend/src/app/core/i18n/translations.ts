@@ -63,6 +63,59 @@ export interface HostStrings {
   timeTooLong: string;
 }
 
+export interface CharadesStrings {
+  /** Category labels, keyed by the code the API uses. */
+  categories: {
+    baby_things: string;
+    animals: string;
+    movies: string;
+    everyday: string;
+    family: string;
+    funny: string;
+    disney: string;
+    tanzanian: string;
+    birthday: string;
+  };
+  difficulties: { easy: string; medium: string; hard: string };
+  teams: string;
+  editTeams: string;
+  timer: string;
+  difficulty: string;
+  category: string;
+  tapCategory: string;
+  emptyCategory: string;
+  performing: string;
+  noTeam: string;
+  noPerformer: string;
+  phoneWaiting: string;
+  phoneHere: string;
+  promptSentTo: string;
+  promptNotSent: string;
+  peek: string;
+  hidePeek: string;
+  correct: string;
+  incorrect: string;
+  skip: string;
+  nextTeam: string;
+  scoreboard: string;
+  upNext: string;
+  isActing: string;
+  noTalking: string;
+  timeLeft: string;
+  timeUp: string;
+  yourTurn: string;
+  hideScreen: string;
+  waitingForPrompt: string;
+  waitingForHost: string;
+  yourName: string;
+  imActing: string;
+  changeName: string;
+  taken: string;
+  noPrompts: string;
+  undoRound: string;
+  confirmUndoRound: string;
+}
+
 export interface AdminStrings {
   signInTitle: string;
   email: string;
@@ -157,6 +210,7 @@ export interface Strings {
   brand: string;
   pages: PageStrings;
   host: HostStrings;
+  charades: CharadesStrings;
   admin: AdminStrings;
 }
 
@@ -250,6 +304,57 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       nameMissing: 'Type who is changing before you record the time.',
       noTime: 'The stopwatch never ran.',
       timeTooLong: 'That stopwatch was left running. Record it by hand instead.',
+    },
+    charades: {
+      categories: {
+        baby_things: 'Baby things',
+        animals: 'Animals',
+        movies: 'Movies',
+        everyday: 'Everyday',
+        family: 'Family',
+        funny: 'Funny',
+        disney: 'Disney',
+        tanzanian: 'Tanzanian culture',
+        birthday: 'Birthday',
+      },
+      difficulties: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
+      teams: 'Teams',
+      editTeams: 'Edit teams',
+      timer: 'Timer',
+      difficulty: 'Difficulty',
+      category: 'Category',
+      tapCategory: 'Pick one to start the round',
+      emptyCategory: 'Nothing left in this one at this difficulty',
+      performing: 'performing',
+      noTeam: 'Pick a team',
+      noPerformer: 'Nobody has claimed a phone',
+      phoneWaiting: 'No phone',
+      phoneHere: "{name}'s phone",
+      promptSentTo: 'Prompt sent to {name}',
+      promptNotSent: 'Pick a category to send a prompt',
+      peek: 'Peek',
+      hidePeek: 'Hide',
+      correct: 'Correct +1',
+      incorrect: 'Incorrect',
+      skip: 'Skip prompt',
+      nextTeam: 'Next team',
+      scoreboard: 'Scoreboard',
+      upNext: 'Up next: {team}',
+      isActing: '{name} is acting',
+      noTalking: 'No talking! Category: {category}',
+      timeLeft: 'Time left',
+      timeUp: "Time's up",
+      yourTurn: 'Your turn, {name}. Shh!',
+      hideScreen: 'Hide this screen from your team',
+      waitingForPrompt: 'Waiting for your prompt…',
+      waitingForHost: 'Waiting for the host',
+      yourName: 'Your name',
+      imActing: "I'm the one acting",
+      changeName: 'Change name',
+      taken: 'Another phone has taken over. Claim it again if that was a mistake.',
+      noPrompts: 'There are no prompts left in that category at that difficulty.',
+      undoRound: 'Undo that round',
+      confirmUndoRound: 'Take that round off the scoreboard?',
     },
     admin: {
       signInTitle: 'Admin sign-in',
@@ -426,6 +531,57 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       nameMissing: 'Andika jina la anayebadilisha kabla ya kuhifadhi muda.',
       noTime: 'Saa haikuwahi kufanya kazi.',
       timeTooLong: 'Saa iliachwa inakimbia. Hifadhi muda huo kwa mkono.',
+    },
+    charades: {
+      categories: {
+        baby_things: 'Vitu vya mtoto',
+        animals: 'Wanyama',
+        movies: 'Filamu',
+        everyday: 'Ya kila siku',
+        family: 'Familia',
+        funny: 'Vichekesho',
+        disney: 'Disney',
+        tanzanian: 'Utamaduni wa Tanzania',
+        birthday: 'Siku ya kuzaliwa',
+      },
+      difficulties: { easy: 'Rahisi', medium: 'Wastani', hard: 'Ngumu' },
+      teams: 'Timu',
+      editTeams: 'Badilisha timu',
+      timer: 'Muda',
+      difficulty: 'Ugumu',
+      category: 'Aina',
+      tapCategory: 'Chagua moja kuanza raundi',
+      emptyCategory: 'Hamna kilichobaki katika hii kwa ugumu huu',
+      performing: 'inaigiza',
+      noTeam: 'Chagua timu',
+      noPerformer: 'Hakuna aliyechukua simu',
+      phoneWaiting: 'Hakuna simu',
+      phoneHere: 'Simu ya {name}',
+      promptSentTo: 'Maelekezo yamepelekwa kwa {name}',
+      promptNotSent: 'Chagua aina ili kupeleka maelekezo',
+      peek: 'Chungulia',
+      hidePeek: 'Ficha',
+      correct: 'Sahihi +1',
+      incorrect: 'Si sahihi',
+      skip: 'Ruka maelekezo',
+      nextTeam: 'Timu inayofuata',
+      scoreboard: 'Jedwali la matokeo',
+      upNext: 'Inayofuata: {team}',
+      isActing: '{name} anaigiza',
+      noTalking: 'Hakuna kuzungumza! Aina: {category}',
+      timeLeft: 'Muda uliobaki',
+      timeUp: 'Muda umeisha',
+      yourTurn: 'Ni zamu yako, {name}. Nyamaza!',
+      hideScreen: 'Ficha skrini hii kwa timu yako',
+      waitingForPrompt: 'Inasubiri maelekezo yako…',
+      waitingForHost: 'Inasubiri mwenyeji',
+      yourName: 'Jina lako',
+      imActing: 'Mimi ndiye ninayeigiza',
+      changeName: 'Badilisha jina',
+      taken: 'Simu nyingine imechukua nafasi. Chukua tena kama ilikuwa kosa.',
+      noPrompts: 'Hakuna maelekezo yaliyobaki katika aina hiyo kwa ugumu huo.',
+      undoRound: 'Tengua raundi hiyo',
+      confirmUndoRound: 'Ondoa raundi hiyo kwenye jedwali?',
     },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',

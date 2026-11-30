@@ -125,6 +125,86 @@ class SessionSocketTests(TransactionTestCase):
         self.assertEqual(await host.receive_json_from(), {"type": "state.request"})
         await self.close_all()
 
+    # -- the charades prompt ----------------------------------------------
+    async def test_a_prompt_never_crosses_the_tv_socket(self):
+        """
+        The design says the prompt never appears on the TV. A template cannot
+        promise that — anyone could read it out of the traffic — so it has to
+        not arrive.
+        """
+        host = await self.host()
+        tv = await self.join()
+        phone = await self.join()
+        await phone.send_json_to({"type": "performer.claim", "name": "Daudi"})
+        self.assertEqual((await phone.receive_json_from())["type"], "performer.accepted")
+        self.assertEqual(await host.receive_json_from(), {"type": "performer.claimed", "name": "Daudi"})
+        self.assertEqual(await tv.receive_json_from(), {"type": "performer.claimed", "name": "Daudi"})
+
+        await host.send_json_to({"type": "prompt.sent", "text_en": "Changing a nappy in the dark"})
+
+        self.assertEqual(
+            await phone.receive_json_from(),
+            {"type": "prompt.sent", "text_en": "Changing a nappy in the dark"},
+        )
+        self.assertTrue(await tv.receive_nothing(), "the prompt reached the TV")
+        await self.close_all()
+
+    async def test_a_phone_that_has_not_claimed_gets_no_prompt(self):
+        host = await self.host()
+        bystander = await self.join()
+
+        await host.send_json_to({"type": "prompt.sent", "text_en": "A giraffe"})
+
+        self.assertTrue(await bystander.receive_nothing())
+        await self.close_all()
+
+    async def test_only_one_phone_holds_the_prompts(self):
+        """A second claim takes the role rather than listening in alongside."""
+        host = await self.host()
+        first = await self.join()
+        await first.send_json_to({"type": "performer.claim", "name": "Daudi"})
+        await first.receive_json_from()
+        await host.receive_json_from()
+        second = await self.join()
+        await second.send_json_to({"type": "performer.claim", "name": "Grace"})
+        await second.receive_json_from()
+        await first.receive_json_from()  # first hears that Grace has claimed
+        await host.receive_json_from()
+
+        await host.send_json_to({"type": "prompt.sent", "text_en": "An elephant"})
+
+        self.assertEqual(
+            await second.receive_json_from(), {"type": "prompt.sent", "text_en": "An elephant"}
+        )
+        self.assertTrue(await first.receive_nothing(), "the old performer still had the prompts")
+        await self.close_all()
+
+    async def test_a_listener_cannot_send_a_prompt(self):
+        tv = await self.join()
+        intruder = await self.join()
+
+        await intruder.send_json_to({"type": "prompt.sent", "text_en": "Nonsense"})
+
+        self.assertEqual(
+            await intruder.receive_json_from(), {"type": "error", "detail": "not_the_host"}
+        )
+        self.assertTrue(await tv.receive_nothing())
+        await self.close_all()
+
+    async def test_the_host_hears_who_is_holding_the_phone(self):
+        """How a guest grabbing the prompts gives themselves away."""
+        host = await self.host()
+        phone = await self.join()
+
+        await phone.send_json_to({"type": "performer.claim", "name": "Uncle Baraka"})
+        await phone.receive_json_from()
+
+        self.assertEqual(
+            await host.receive_json_from(),
+            {"type": "performer.claimed", "name": "Uncle Baraka"},
+        )
+        await self.close_all()
+
     async def test_two_games_running_at_once_do_not_hear_each_other(self):
         nappy = await self.join()
         charades = await self.join("/ws/session/charades/")

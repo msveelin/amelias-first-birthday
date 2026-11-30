@@ -15,6 +15,12 @@ connection has to prove itself with `host.auth` before any action is accepted.
 The token travels in a message rather than in the URL, because a query string
 is the one part of a request that ends up in logs and in `Referer` headers.
 
+**A charades prompt must not cross the TV's socket at all.** "The prompt never
+appears on the TV" is not something a TV template can promise: anyone could
+read it out of the traffic. So the performer's phone claims the role and joins a
+second group of its own, and the host's `prompt.sent` is delivered to that
+group alone. Nothing else in the session ever receives it.
+
 No game state is kept here. The host device holds the clock (NFR-5), and the
 channel layer is in memory in one process, so a server restart mid-party would
 lose anything stored here anyway. State a screen must survive a refresh with
@@ -39,8 +45,20 @@ HOST_MESSAGE_TYPES = {
     "state.sync",
 }
 
-#: What a listener may send: "I have just connected, what is going on?"
-LISTENER_MESSAGE_TYPES = {"state.request"}
+#: Host messages delivered to the performer's phone and to nothing else.
+PERFORMER_ONLY_TYPES = {"prompt.sent"}
+
+#: What a listener may send: "I have just connected, what is going on?", and
+#: "I am the one acting" from the performer's phone.
+LISTENER_MESSAGE_TYPES = {"state.request", "performer.claim"}
+
+#: session id -> the channel currently holding the performer role.
+#:
+#: Module state, which is only sound because one process runs this party — the
+#: same assumption the in-memory channel layer already makes (see
+#: docs/architecture/0005-party-sync.md). A second worker would need this in
+#: the channel layer instead.
+_performers: dict[str, str] = {}
 
 
 @database_sync_to_async
@@ -65,12 +83,18 @@ class SessionConsumer(AsyncJsonWebsocketConsumer):
     async def connect(self):
         self.session_id = self.scope["url_route"]["kwargs"]["session_id"]
         self.group_name = f"session.{self.session_id}"
+        self.performer_group = f"session.{self.session_id}.performer"
         self.is_host = False
+        self.is_performer = False
         await self.channel_layer.group_add(self.group_name, self.channel_name)
         await self.accept()
 
     async def disconnect(self, code):
         await self.channel_layer.group_discard(self.group_name, self.channel_name)
+        if self.is_performer:
+            await self.channel_layer.group_discard(self.performer_group, self.channel_name)
+            if _performers.get(self.session_id) == self.channel_name:
+                _performers.pop(self.session_id, None)
 
     async def receive_json(self, content, **kwargs):
         message_type = content.get("type")
@@ -84,11 +108,15 @@ class SessionConsumer(AsyncJsonWebsocketConsumer):
             await self.send_json({"type": "host.accepted", "admin": admin.get_short_name()})
             return
 
+        if message_type == "performer.claim":
+            await self.take_the_performer_role(content.get("name") or "")
+            return
+
         if message_type in LISTENER_MESSAGE_TYPES:
             await self.broadcast(content)
             return
 
-        if message_type not in HOST_MESSAGE_TYPES:
+        if message_type not in HOST_MESSAGE_TYPES and message_type not in PERFORMER_ONLY_TYPES:
             await self.send_json({"type": "error", "detail": "unknown_message_type"})
             return
 
@@ -96,7 +124,35 @@ class SessionConsumer(AsyncJsonWebsocketConsumer):
             await self.send_json({"type": "error", "detail": "not_the_host"})
             return
 
+        if message_type in PERFORMER_ONLY_TYPES:
+            await self.channel_layer.group_send(
+                self.performer_group,
+                {"type": "session.broadcast", "payload": content, "sender": self.channel_name},
+            )
+            return
+
         await self.broadcast(content)
+
+    async def take_the_performer_role(self, name: str) -> None:
+        """
+        Hand this connection the prompts, and take them off whoever had them.
+
+        Only one phone holds the role, so a second phone claiming it takes it
+        away rather than quietly listening in alongside. The host screen shows
+        the claimed name, which is what makes that visible: a guest who grabs
+        the prompts also puts their own name on the host's screen.
+        """
+        previous = _performers.get(self.session_id)
+        if previous is not None and previous != self.channel_name:
+            await self.channel_layer.group_discard(self.performer_group, previous)
+
+        _performers[self.session_id] = self.channel_name
+        self.is_performer = True
+        await self.channel_layer.group_add(self.performer_group, self.channel_name)
+        # The claimer is told directly, because a broadcast never comes back to
+        # its sender and a phone should not have to assume it worked.
+        await self.send_json({"type": "performer.accepted", "name": name})
+        await self.broadcast({"type": "performer.claimed", "name": name})
 
     async def broadcast(self, content):
         await self.channel_layer.group_send(

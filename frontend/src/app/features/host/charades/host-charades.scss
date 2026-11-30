@@ -1,0 +1,252 @@
+// H2 — the design's 340px sidebar beside the performance panel.
+.ch {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  min-height: calc(100dvh - 56px - 56px);
+}
+
+.ch__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 600 14px var(--font-body);
+  color: var(--strawberry-ink);
+  background: var(--strawberry-pink);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+}
+
+.ch__side,
+.ch__main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ch__main { gap: 18px; }
+
+.ch__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.ch__panelhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ch__paneltitle {
+  font: 400 22px var(--font-heading);
+}
+
+.ch__label {
+  font: 700 13px var(--font-body);
+}
+
+.ch__label--spaced {
+  margin-top: 6px;
+}
+
+.ch__editteams {
+  font: 600 13px var(--font-body);
+  color: var(--strawberry-deep);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ch__hint {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--strawberry-deep);
+}
+
+// -- a team row, which is also the way to choose one ----------------------
+.chteam {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--border-dashed);
+  color: var(--color-text);
+  text-align: left;
+
+  &:hover:enabled { background: var(--strawberry-pink); }
+
+  &:disabled { cursor: not-allowed; }
+}
+
+.chteam--on {
+  background: var(--strawberry);
+  color: #fff;
+  box-shadow: none;
+
+  // Still obviously the chosen team while a round is running and the row is
+  // disabled, which is exactly when it matters most.
+  &:disabled { opacity: 1; }
+}
+
+.chteam__name {
+  font: 700 16px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.chteam__score {
+  flex: none;
+  font: 400 22px var(--font-heading);
+}
+
+// -- categories -----------------------------------------------------------
+.ch__cats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px;
+}
+
+.ch__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// -- the performance panel ------------------------------------------------
+.ch__stage {
+  flex: 1;
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ch__stagehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.ch__whose {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ch__performing {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--strawberry-accent);
+}
+
+.ch__performer {
+  font: 400 38px var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+.ch__clock {
+  flex: none;
+  font: 400 90px/1 var(--font-heading);
+  color: var(--strawberry-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ch__clock--out {
+  color: var(--strawberry);
+}
+
+.ch__prompt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: var(--ink-raised);
+}
+
+.ch__promptline {
+  font: 600 16px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.ch__promptline--idle {
+  opacity: 0.7;
+}
+
+// The words themselves, only while Peek is held open. They sit between the
+// line and the button so the host sees them without the layout jumping.
+.ch__peeked {
+  flex: 1;
+  min-width: 0;
+  font: 400 22px var(--font-heading);
+  color: var(--strawberry-accent);
+  overflow-wrap: anywhere;
+}
+
+.ch__peek {
+  flex: none;
+  margin-left: auto;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 600 14px var(--font-body);
+  color: var(--color-bg);
+  opacity: 0.7;
+
+  &:hover { opacity: 1; }
+}
+
+.ch__undo {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font: 600 13px var(--font-body);
+  color: var(--strawberry-accent);
+
+  &:hover { text-decoration: underline; }
+}
+
+.ch__buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.ch__buttons .btn {
+  flex: 1;
+  padding: 22px 0;
+  font-size: 18px;
+}
+
+.ch__correct {
+  flex: 2;
+  font-size: 20px;
+}
+
+// A smaller laptop: the sidebar goes above rather than squeezing the panel.
+@media (max-width: 1100px) {
+  .ch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch__clock {
+    font-size: 64px;
+  }
+}

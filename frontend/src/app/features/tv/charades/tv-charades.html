@@ -1,0 +1,46 @@
+<div class="tvch">
+
+  <!-- Who is acting, and the clock. No prompt: it is not sent to this screen. -->
+  <section class="tvch__stage">
+    <span class="tvch__game">Strawberry Charades</span>
+
+    <div class="tvch__who">
+      <span class="hand tvch__team">{{ teamName() || t().charades.noTeam }}</span>
+      <span class="tvch__acting">{{ acting() }}</span>
+      @if (rule()) {
+        <span class="tvch__rule">{{ rule() }}</span>
+      }
+    </div>
+
+    <div
+      class="tvch__ring"
+      [style.--spent]="spent()"
+      role="timer"
+      [attr.aria-label]="t().charades.timeLeft">
+      <div class="tvch__ringface">
+        @if (ranOut()) {
+          <span class="tvch__timeup">{{ t().charades.timeUp }}</span>
+        } @else {
+          <span class="tvch__seconds">{{ clock() }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <aside class="tvch__board">
+    <span class="tvch__boardtitle">{{ t().charades.scoreboard }}</span>
+
+    @for (team of teams(); track team.id) {
+      <div class="tvchrow" [class.tvchrow--on]="team.name === teamName()">
+        <span class="tvchrow__name">{{ team.name }}</span>
+        <span class="tvchrow__score">{{ team.score }}</span>
+      </div>
+    }
+
+    @if (!hostHere()) {
+      <span class="tvch__waiting">{{ t().charades.waitingForHost }}</span>
+    } @else if (upNext()) {
+      <span class="hand tvch__next">{{ upNext() }}</span>
+    }
+  </aside>
+</div>

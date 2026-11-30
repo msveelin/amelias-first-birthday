@@ -17,6 +17,18 @@ export function formatStopwatch(ms: number): string {
   )}`;
 }
 
+/**
+ * `M:SS` — what a countdown shows on the host screen, the TV and the phone.
+ *
+ * Rounded up, so a round with 200ms left reads "0:01" and not "0:00". A clock
+ * showing zero while the performer is still allowed to act is worse than one
+ * that lingers a moment.
+ */
+export function formatCountdown(ms: number): string {
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
 export class Stopwatch {
   private base = 0;
   private since: number | null = null;

@@ -17,7 +17,8 @@ frontend/          Angular: website, arcade, host controls, TV display, admin
                    the party socket and the stopwatch
   src/app/shared/  pieces several features share (the guest page header)
   src/app/features/ one folder per feature; games under features/arcade/,
-                   host controls under features/host/, TV displays under features/tv/
+                   host controls under features/host/, TV displays under
+                   features/tv/, players' phones under features/play/
   proxy.conf.json  /api, /media and /ws go to Django during development
 backend/           Django
   config/          settings, URLs, ASGI (HTTP + WebSocket routing)
@@ -89,7 +90,8 @@ Delivery order is SRS section 10. Done so far:
 - [x] **2d. Event configuration, admin login, guest list** (FR-A1, FR-A2, FR-A5)
 - [x] **3. Schedule and QR codes** (FR-W1)
 - [x] **4. Nappy Dash** (FR-H1, FR-H2) — host controls, TV display, the sync contract
-- [ ] 5–11. The remaining six games, in SRS order
+- [x] **5. Strawberry Charades** (FR-H3) — host, TV and the performer's phone
+- [ ] 6–11. The remaining five games, in SRS order
 
 ### What 2d covers
 
@@ -167,6 +169,44 @@ undone from beside the clock. Both exist: the board only shows a changer's best
 time, so a stop pressed by accident on a clock left running produces an attempt
 that never appears there and is reachable from nowhere else.
 
+### What 5 covers
+
+| | |
+|---|---|
+| `GET /api/games/teams/` | public — names and scores, for the TV |
+| `POST /api/games/teams/`, `PATCH`/`DELETE` `/api/games/teams/<id>/` | admin |
+| `GET /api/games/charades/scoreboard/` | public |
+| `GET /api/games/charades/categories/` | admin — how many prompts are left in each |
+| `GET /api/games/charades/draw/` | admin, `no-store` — the next prompt |
+| `POST /api/games/charades/rounds/` | record a round; answers with the new scoreboard |
+| `DELETE /api/games/charades/rounds/<id>/` | undo one |
+| `/host/charades` | screen H2, admin only |
+| `/tv/charades` | screen T2 |
+| `/play/charades` | screen A7, the performer's phone — no sign-in |
+
+**Tapping a category is what starts a round.** It draws a prompt, sends it to
+the performer's phone and starts the clock in one move; the design gives this
+screen no start button, and a round needing two taps is a round somebody starts
+late. Correct, Incorrect, Skip and the clock running out all end the round and
+all write a record, so the scoreboard is a history of the party rather than a
+tally being kept in step by hand. A skip keeps the clock running and swaps the
+prompt.
+
+**The prompt never reaches the TV.** It is delivered to the performer's phone
+alone, so there is nothing on the TV to hide — not in the template, not in that
+window's traffic. Only one phone holds the role: a second claim takes it, and
+puts its own name on the host's screen, which is what stops a guest quietly
+listening in for the prompts.
+
+A round will still run with no phone claimed. A phone can go flat, and a host
+who can see the prompt behind **Peek** can whisper it and carry on.
+
+**Teams and prompts ship seeded** — three teams and 63 prompts, two easy, three
+medium and two hard in each of the nine categories, in both languages. The team
+names are from the design's mockup and are meant to be replaced: until the games
+config screen (AD4) exists, rename them in the Django admin at
+http://localhost:8000/admin/games/team/, where the prompts can be edited too.
+
 ## Notes carried over from the design
 
 The design handoff overrides three things in the SRS:
@@ -182,8 +222,9 @@ its source and licence recorded before the party.
 The Swahili copy **needs a native speaker's review**. The guest-facing copy came
 from the design handoff; the dashboard, schedule and host copy in
 `core/i18n/translations.ts` was written for this build and has had no review at
-all. The host strings matter more than most, because the TV takes its language
-from the host and guests read the TV across the garden.
+all. The host and game strings matter more than most: the TV takes its language
+from the host and guests read it across the garden, and **the 63 charades
+prompts are read off a phone by a guest, mid-party, with their team watching**.
 
 ## Before this leaves the laptop
 

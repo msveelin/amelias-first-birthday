@@ -27,6 +27,13 @@
       <span class="hostbar__dot" aria-hidden="true">&#9679;</span>
     </span>
 
+    @if (wantsPhone()) {
+      <span class="hostbar__tv" [class.hostbar__tv--on]="phoneName()">
+        {{ phoneLabel() }}
+        <span class="hostbar__dot" aria-hidden="true">&#9679;</span>
+      </span>
+    }
+
     <div class="langswitch langswitch--dark" role="group" aria-label="Language">
       <button
         type="button"

@@ -63,6 +63,21 @@
   &:hover:enabled { background: var(--ink-raised); }
 }
 
+// The two dark-panel buttons: a raised step for a secondary action, and an
+// outline for one that only moves the game along.
+.btn--raised {
+  background: var(--ink-raised);
+  color: #fff;
+  &:hover:enabled { background: #4a423c; }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #5a4e47;
+  &:hover:enabled { background: var(--ink-raised); }
+}
+
 .btn--block { width: 100%; }
 
 // -- cards -----------------------------------------------------------------
@@ -265,3 +280,72 @@
     cursor: not-allowed;
   }
 }
+
+// -- segmented choice: 30/60/90 seconds, Easy/Medium/Hard (H2, A4) ---------
+.segments {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--border-dashed);
+}
+
+.segments__opt {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 10px 0;
+  border-radius: var(--radius-pill);
+  font: 700 14px var(--font-body);
+  color: var(--color-text);
+  text-align: center;
+
+  // Sage is the "chosen" voice throughout, the same as an approval.
+  &--on {
+    background: var(--color-accent-2-500);
+    color: #fff;
+  }
+
+  &:disabled { cursor: not-allowed; }
+  &:disabled:not(&--on) { opacity: 0.45; }
+}
+
+// -- a chip: one of several things to pick from ---------------------------
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--border-dashed);
+  font: 600 14px var(--font-body);
+  color: var(--color-text);
+
+  &:hover:enabled { background: var(--strawberry-pink); }
+
+  &--on {
+    background: var(--strawberry);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+// How many prompts are left in a category. Small, because it is a hint and
+// not the label.
+.chip__left {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-neutral-600);
+}
+
+.chip--on .chip__left { color: var(--strawberry-pink); }

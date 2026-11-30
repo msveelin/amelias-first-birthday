@@ -1,6 +1,7 @@
 # 0005 — How a host screen and a TV stay in step
 
-Status: accepted · 2026-11-30 · first needed by Nappy Dash (SRS delivery step 4)
+Status: accepted · 2026-11-30 · first needed by Nappy Dash (SRS delivery step 4),
+extended for Charades (step 5)
 
 ## The problem
 
@@ -47,23 +48,58 @@ with it.
 The token travels in a message, not in the URL. A query string is the part of
 a request that ends up in logs and in `Referer` headers.
 
+## One message can go to one screen
+
+Charades broke the assumption that everything in a session is for everybody.
+The design says the prompt never appears on the TV, and a TV template cannot
+promise that: anyone could read the words out of that window's own traffic.
+
+So the performer's phone claims the role and the server puts it in a second
+group of its own, `session.<id>.performer`. The host's `prompt.sent` is
+delivered to that group alone. The prompt is not hidden on the TV; it never
+arrives there. `state.sync`, which every screen receives, carries the category
+and the difficulty but never the words.
+
+Only one phone holds the role, so a second claim takes it rather than listening
+in alongside. That is also the safeguard against a guest grabbing the prompts
+to cheat: a claim puts its name on the host's screen, so taking the prompts
+means announcing yourself to the person running the game. A phone that has lost
+the role goes quiet until its owner asks for it back — otherwise its next
+heartbeat claims it straight back and two phones trade it every ten seconds.
+
 ## Each side proves it is still there, using the contract we already have
 
-A display repeats `state.request` every ten seconds. The host answers with
-`state.sync`, which is a host-only message type, so a second TV in the room
-cannot be mistaken for a host. Each end marks the other absent after 26
-seconds of silence.
+A display repeats `state.request` every ten seconds and a performer's phone
+repeats its `performer.claim`. The host answers each with what that screen
+needs, which is also how a TV that missed a message, or a phone that missed its
+prompt, heals itself within one beat. The host's half of the exchange is
+`state.sync`, a host-only message type, so another screen in the room cannot be
+mistaken for a host. Each end marks the other absent after 26 seconds of
+silence.
+
+A host stamps every message with an id for its page load, and a display greets
+an id it has not greeted before. That is what stops the greeting looping, and
+it took two tries to get right. Counting unanswered questions instead does
+loop: the host answers a performer's claim with both state and a prompt, so a
+screen receives more syncs than it asked for, each extra one looks like a new
+host, the greeting draws another answer, and the three screens settle into a
+few hundred messages a second. Identifying the host is the thing actually worth
+knowing, and it cannot be miscounted.
 
 This is what makes the host's "TV connected" pill honest. Without it the pill
 would only say that the host's own socket was open, and a host who trusts a
 green pill and counts down to nothing has been lied to by their own software.
 It also means a display that missed a message heals itself within one beat.
 
-## The TV takes its language from the host
+## The TV takes its language from the host; a phone does not
 
 The TV is the one guest-facing screen with nothing to tap, and nobody is going
-to find a mouse for the television. So `state.sync` carries the host's
-language and the TV follows it (NFR-15).
+to find a mouse for the television. So `state.sync` carries the host's language
+and the TV follows it (NFR-15).
+
+A player's phone keeps its own choice. It has a switch on the screen and a
+guest holding it, and the prompt travels in both languages so each phone shows
+the one its owner reads.
 
 ## The channel layer is in memory
 
@@ -75,7 +111,8 @@ no benefit today.
 **This only works while Django runs as a single process.** The moment the
 deployment grows a second worker, two screens can land on different processes
 and stop hearing each other. That is the point at which `channels-redis` has to
-go in — not before.
+go in — not before. Which phone holds the performer role is module state in
+that same process, and rests on the same assumption.
 
 ## No game state is kept on the server
 

@@ -1,0 +1,138 @@
+// A7 — a guest's phone, held at arm's length in a garden.
+//
+// Dark, because the only thing on it is a few words that have to be legible at
+// a glance and hidden from everyone else. `100dvh` rather than `100vh`: a
+// phone's address bar should not push the clock off the bottom.
+.pch {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-body);
+}
+
+.pch__top {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 0;
+}
+
+.pch__team {
+  font: 600 14px var(--font-body);
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.pch__middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 24px 8px;
+  text-align: center;
+  min-height: 0;
+}
+
+.pch__claim {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 340px;
+  text-align: left;
+}
+
+.pch__fieldlabel {
+  color: var(--strawberry-accent);
+}
+
+.pch__greeting {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--strawberry-accent);
+}
+
+.pch__tag {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-raised);
+  font: 700 12px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+// The words. 48px in the design; it shrinks on a small phone and for a long
+// prompt rather than overflowing, because a prompt that does not fit is a
+// prompt nobody can act.
+.pch__words {
+  font: 400 clamp(30px, 11vw, 52px)/1.05 var(--font-heading);
+  color: #fff;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.pch__hide {
+  font: 500 14px var(--font-body);
+  opacity: 0.7;
+}
+
+.pch__waiting {
+  font: 500 16px var(--font-body);
+  opacity: 0.7;
+}
+
+.pch__displaced {
+  margin: 0;
+  font: 600 15px var(--font-body);
+  color: var(--strawberry-accent);
+  text-wrap: pretty;
+}
+
+// -- the clock ------------------------------------------------------------
+.pch__foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px 32px;
+}
+
+.pch__clockbar {
+  width: 100%;
+  padding: 16px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-raised);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.pch__clocklab {
+  font: 600 14px var(--font-body);
+}
+
+.pch__clock {
+  font: 400 30px var(--font-heading);
+  color: var(--strawberry-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.pch__notme {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 600 13px var(--font-body);
+  color: var(--color-bg);
+  opacity: 0.6;
+
+  &:hover { opacity: 1; }
+}

@@ -1,0 +1,72 @@
+<div class="pch">
+
+  <header class="pch__top">
+    <span class="pch__team">{{ teamName() }}</span>
+    <div class="langswitch langswitch--dark" role="group" aria-label="Language">
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'en'"
+        [attr.aria-pressed]="lang() === 'en'"
+        (click)="toggleLang()">EN</button>
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'sw'"
+        [attr.aria-pressed]="lang() === 'sw'"
+        (click)="toggleLang()">SW</button>
+    </div>
+  </header>
+
+  <main class="pch__middle">
+    @if (!name()) {
+      <!-- who is holding this phone -->
+      <form class="pch__claim" (ngSubmit)="claim()">
+        <label class="field">
+          <span class="field__label pch__fieldlabel">{{ t().charades.yourName }}</span>
+          <input
+            class="field__input"
+            name="performer"
+            autocomplete="name"
+            [placeholder]="t().host.typeName"
+            [ngModel]="draft()"
+            (ngModelChange)="draft.set($event)" />
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">
+          {{ t().charades.imActing }}
+        </button>
+      </form>
+    } @else {
+      <span class="hand pch__greeting">{{ greeting() }}</span>
+
+      @if (displaced()) {
+        <p class="pch__displaced" role="alert">{{ t().charades.taken }}</p>
+        <button class="btn btn--primary" type="button" (click)="claim()">
+          {{ t().charades.imActing }}
+        </button>
+      } @else if (prompt()) {
+        <span class="pch__tag">{{ tag() }}</span>
+        <span class="pch__words">{{ words() }}</span>
+        <span class="pch__hide">{{ t().charades.hideScreen }}</span>
+      } @else {
+        <span class="pch__waiting">
+          {{ hostHere() ? t().charades.waitingForPrompt : t().charades.waitingForHost }}
+        </span>
+      }
+    }
+  </main>
+
+  <footer class="pch__foot">
+    @if (name()) {
+      <div class="pch__clockbar">
+        <span class="pch__clocklab">
+          {{ ranOut() ? t().charades.timeUp : t().charades.timeLeft }}
+        </span>
+        <span class="pch__clock">{{ clock() }}</span>
+      </div>
+      <button type="button" class="pch__notme" (click)="startOver()">
+        {{ t().charades.changeName }}
+      </button>
+    }
+  </footer>
+</div>

@@ -82,7 +82,7 @@ export class TvNappyDash implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    this.socket.join(NAPPY_SESSION);
+    this.socket.join(NAPPY_SESSION, { role: 'display' });
     this.socket.incoming.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((message) => this.heard(message));
     this.games.leaderboard().subscribe({
       next: (board) => this.setBoard(board.board, board.fastest),
