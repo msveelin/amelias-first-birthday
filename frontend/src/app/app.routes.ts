@@ -23,6 +23,30 @@ export const routes: Routes = [
       import('./features/schedule/schedule-page').then((m) => m.SchedulePage),
   },
 
+  // -- host controls and the TV display (FR-H1, FR-H2) -----------------------
+  // The host screens are an admin's; the TV display is not. A television
+  // should not have to sign in to show names and times, and it can only
+  // listen — the socket refuses actions from a screen that has not proved
+  // itself (see apps/party_display/consumers.py).
+  {
+    path: 'host',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/host/shell/host-shell').then((m) => m.HostShell),
+    children: [
+      { path: '', redirectTo: 'nappy-dash', pathMatch: 'full' },
+      {
+        path: 'nappy-dash',
+        loadComponent: () =>
+          import('./features/host/nappy-dash/host-nappy-dash').then((m) => m.HostNappyDash),
+      },
+    ],
+  },
+  {
+    path: 'tv/nappy-dash',
+    loadComponent: () =>
+      import('./features/tv/nappy-dash/tv-nappy-dash').then((m) => m.TvNappyDash),
+  },
+
   // -- the admin dashboard (FR-A1, FR-A2) ------------------------------------
   {
     path: 'admin/login',

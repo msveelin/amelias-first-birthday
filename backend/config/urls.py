@@ -13,6 +13,7 @@ urlpatterns = [
     path("api/schedule/", include(schedule_urlpatterns)),
     path("api/qr/", include(qr_urlpatterns)),
     path("api/guests/", include("apps.guests.urls")),
+    path("api/games/", include("apps.games.urls")),
 ]
 
 if settings.DEBUG:

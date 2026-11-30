@@ -5,12 +5,13 @@
 // ===========================================================================
 
 /// Gingham: two half-stop gradients crossed over a pink ground.
-/// $size grows to 40–60px on large screens.
-@mixin gingham($size: 30px) {
-  background-color: var(--strawberry-pink);
+/// $size grows to 40–60px on large screens. The TV displays pass their own
+/// ground and a fainter ink, so the motif stays one definition.
+@mixin gingham($size: 30px, $ground: var(--strawberry-pink), $ink: rgba(200, 67, 79, 0.24)) {
+  background-color: #{$ground};
   background-image:
-    linear-gradient(90deg, rgba(200, 67, 79, 0.24) 50%, transparent 50%),
-    linear-gradient(rgba(200, 67, 79, 0.24) 50%, transparent 50%);
+    linear-gradient(90deg, #{$ink} 50%, transparent 50%),
+    linear-gradient(#{$ink} 50%, transparent 50%);
   background-size: #{$size} #{$size};
 }
 

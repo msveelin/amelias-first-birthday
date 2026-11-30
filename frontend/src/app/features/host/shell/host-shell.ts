@@ -1,0 +1,64 @@
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
+
+import { SessionSocket } from '../../../core/games/session-socket';
+import { I18n } from '../../../core/i18n/i18n';
+
+/** The switcher, in the design's order. Game names are not translated. */
+const GAMES = [
+  { name: 'Nappy Dash', slug: 'nappy-dash', built: true },
+  { name: 'Charades', slug: 'charades', built: false },
+  { name: 'Guess That Song', slug: 'guess-that-song', built: false },
+  { name: 'Photo hunt', slug: 'photo-hunt', built: false },
+];
+
+/**
+ * The host frame, screens H1 to H4.
+ *
+ * A laptop screen, not a phone: the host stands at the party with this open
+ * and drives whatever is on the TV. The bar carries the game switcher, whether
+ * the TV is actually listening, and the link that opens the TV display.
+ *
+ * The TV link opens in a new window on purpose. The host screen has to stay
+ * where it is — it holds the running clock.
+ */
+@Component({
+  selector: 'olb-host-shell',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  templateUrl: './host-shell.html',
+  styleUrl: './host-shell.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class HostShell {
+  private readonly i18n = inject(I18n);
+  private readonly router = inject(Router);
+  private readonly socket = inject(SessionSocket);
+
+  protected readonly t = this.i18n.t;
+  protected readonly lang = this.i18n.lang;
+  // Whether a television is actually answering, not merely whether this
+  // screen's own socket is open.
+  protected readonly tvHere = this.socket.partnerPresent;
+  protected readonly games = GAMES;
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url),
+      startWith(this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /** Which TV display belongs to the game on screen. */
+  protected readonly tvPath = computed(() => {
+    const open = GAMES.find((game) => game.built && this.url().includes(`/host/${game.slug}`));
+    return open ? `/tv/${open.slug}` : null;
+  });
+
+  protected toggleLang(): void {
+    this.i18n.toggle();
+  }
+}

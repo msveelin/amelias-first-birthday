@@ -13,9 +13,11 @@ Angular 20 · SCSS · Django 6.1 + DRF · MySQL · Django Channels · Phaser
 ```
 frontend/          Angular: website, arcade, host controls, TV display, admin
   src/styles/      the one SCSS design system (tokens, motifs, base, components)
-  src/app/core/    i18n, countdown + event config, schedule, API client, auth
+  src/app/core/    i18n, countdown + event config, schedule, API client, auth,
+                   the party socket and the stopwatch
   src/app/shared/  pieces several features share (the guest page header)
-  src/app/features/ one folder per feature; games under features/arcade/
+  src/app/features/ one folder per feature; games under features/arcade/,
+                   host controls under features/host/, TV displays under features/tv/
   proxy.conf.json  /api, /media and /ws go to Django during development
 backend/           Django
   config/          settings, URLs, ASGI (HTTP + WebSocket routing)
@@ -86,7 +88,8 @@ Delivery order is SRS section 10. Done so far:
 - [x] **2c. Database** — MariaDB 11.4.14 on 3307, Django migrations applied
 - [x] **2d. Event configuration, admin login, guest list** (FR-A1, FR-A2, FR-A5)
 - [x] **3. Schedule and QR codes** (FR-W1)
-- [ ] 4–11. The seven games, in SRS order
+- [x] **4. Nappy Dash** (FR-H1, FR-H2) — host controls, TV display, the sync contract
+- [ ] 5–11. The remaining six games, in SRS order
 
 ### What 2d covers
 
@@ -133,6 +136,37 @@ A guest's name is the gallery's key (FR-W6), so guest names must be unique
 after folding away case, spacing and accents. A clash is refused with the name
 it clashed with, and the dashboard phrases that in the language on screen.
 
+### What 4 covers
+
+| | |
+|---|---|
+| `GET /api/games/nappy-dash/leaderboard/` | public — the TV reads it without a token |
+| `POST /api/games/nappy-dash/attempts/` | record a run; answers with the new board |
+| `DELETE /api/games/nappy-dash/attempts/<id>/` | undo one |
+| `/host`, `/host/nappy-dash` | screen H1, admin only |
+| `/tv/nappy-dash` | screen T1, no sign-in — a television only listens |
+| `ws/session/nappy-dash/` | the host-to-TV contract (SRS 8.2) |
+
+Open the host screen from the dashboard sidebar ("Open host controls"), then
+the TV display from the bar at the top of it. The TV opens in a new window
+because the host screen holds the running clock and has to stay put.
+
+How the two screens stay in step, why the socket is open to listeners but
+closed to anything they send, and why the channel layer is in memory:
+[docs/architecture/0005-party-sync.md](docs/architecture/0005-party-sync.md).
+
+**Every attempt is kept; the leaderboard shows each changer's best one.** The
+design prototype replaced a name's row with their newest attempt, which at a
+real party means somebody who fumbles a second go loses a good first run while
+a board headed "Fastest changers" shows something that is not the fastest.
+Names are folded the same way guest names are, so "Baba Joh" and "baba joh"
+are one changer — the board shows the spelling from the run it is displaying.
+
+A run can be taken off the board from its row, and the run just recorded can be
+undone from beside the clock. Both exist: the board only shows a changer's best
+time, so a stop pressed by accident on a clock left running produces an attempt
+that never appears there and is reachable from nowhere else.
+
 ## Notes carried over from the design
 
 The design handoff overrides three things in the SRS:
@@ -146,8 +180,10 @@ icon and sound must be replaced with something licensed for free personal use, w
 its source and licence recorded before the party.
 
 The Swahili copy **needs a native speaker's review**. The guest-facing copy came
-from the design handoff; the dashboard copy in `core/i18n/translations.ts` was
-written for this build and has had no review at all.
+from the design handoff; the dashboard, schedule and host copy in
+`core/i18n/translations.ts` was written for this build and has had no review at
+all. The host strings matter more than most, because the TV takes its language
+from the host and guests read the TV across the garden.
 
 ## Before this leaves the laptop
 

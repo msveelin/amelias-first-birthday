@@ -1,0 +1,107 @@
+<section class="nd">
+
+  @if (error()) {
+    <p class="nd__error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="nd__left">
+
+    <!-- who is next at the changing mat -->
+    <form class="card nd__register" (ngSubmit)="register()">
+      <label class="field nd__name">
+        <span class="field__label">{{ t().host.nextChanger }}</span>
+        <input
+          class="field__input"
+          name="changer"
+          autocomplete="off"
+          [placeholder]="t().host.typeName"
+          [ngModel]="draft()"
+          (ngModelChange)="draft.set($event)" />
+      </label>
+      <button class="btn btn--sage" type="submit">{{ t().host.register }}</button>
+    </form>
+
+    <!-- the clock -->
+    <div class="card nd__clock">
+      <div class="nd__who">
+        <div class="nd__wholab">
+          <span class="hand nd__kicker">{{ t().host.nowChanging }}</span>
+          <span class="nd__name-big">{{ changer() || t().host.nobodyYet }}</span>
+        </div>
+        <span class="pill nd__status">{{ status() }}</span>
+      </div>
+
+      <div class="nd__digits" [class.nd__digits--counting]="step()">
+        {{ step() ?? clock() }}
+      </div>
+
+      <!-- What was saved, and the one control that can take it back. The board
+           below only shows a changer's best run, so a stray slow attempt is
+           reachable from here and nowhere else. -->
+      @if (recorded(); as run) {
+        <p class="nd__recorded">
+          <span class="nd__recordedlab">{{ t().host.recorded }}</span>
+          <strong>{{ run.changerName }}</strong>
+          <span class="nd__recordedtime">{{ time(run.elapsedMs) }}</span>
+          <button class="linkbtn" type="button" (click)="undo(run.id)">
+            {{ t().host.undoRecorded }}
+          </button>
+        </p>
+      }
+
+      <div class="nd__buttons">
+        <button
+          class="btn btn--primary nd__start"
+          type="button"
+          [disabled]="!canStart()"
+          (click)="start()">
+          {{ phase() === 'paused' ? t().host.resume : t().host.start }}
+        </button>
+        <button class="btn btn--outline" type="button" [disabled]="!running()" (click)="pause()">
+          {{ t().host.pause }}
+        </button>
+        <button class="btn btn--ink" type="button" [disabled]="!canStop()" (click)="stop()">
+          {{ t().host.stopRecord }}
+        </button>
+        <button class="linkbtn nd__resetbtn" type="button" [disabled]="!canReset()" (click)="reset()">
+          {{ t().host.reset }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- the leaderboard -->
+  <aside class="card nd__board">
+    <span class="nd__boardtitle">{{ t().host.leaderboard }}</span>
+
+    @if (board().length === 0) {
+      <p class="table__empty">{{ t().host.noAttempts }}</p>
+    }
+
+    @for (row of board(); track row.attempt_id) {
+      <div class="ndrow" [class.ndrow--lead]="row.rank === 1">
+        <span class="ndrow__rank">{{ row.rank }}</span>
+        <span class="ndrow__name">{{ row.changer_name }}</span>
+        @if (justRecorded() === row.attempt_id) {
+          <span class="hand ndrow__just">{{ t().host.justNow }}</span>
+        }
+        <span class="ndrow__time">{{ time(row.elapsed_ms) }}</span>
+        <button
+          class="linkbtn ndrow__undo"
+          type="button"
+          [attr.aria-label]="t().host.undo + ' ' + row.changer_name"
+          (click)="undo(row.attempt_id)">
+          {{ t().host.undo }}
+        </button>
+      </div>
+    }
+
+    <button
+      class="btn btn--outline nd__announce"
+      type="button"
+      [disabled]="!fastest()"
+      (click)="announce()">
+      {{ t().host.announceFastest }}
+    </button>
+  </aside>
+</section>

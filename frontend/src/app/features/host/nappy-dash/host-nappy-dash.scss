@@ -1,0 +1,226 @@
+// H1 — the controls, and the leaderboard beside them.
+.nd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
+  align-items: stretch;
+  min-height: calc(100dvh - 56px - 56px);
+}
+
+.nd__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 600 14px var(--font-body);
+  color: var(--strawberry-ink);
+  background: var(--strawberry-pink);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+}
+
+.nd__left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+// -- register the next changer ---------------------------------------------
+.nd__register {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  padding: 22px 26px;
+}
+
+.nd__name {
+  flex: 1;
+  min-width: 0;
+}
+
+// -- the clock -------------------------------------------------------------
+.nd__clock {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px;
+}
+
+.nd__who {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.nd__wholab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nd__kicker {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--strawberry-deep);
+}
+
+.nd__name-big {
+  font: 400 40px/1 var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+.nd__status {
+  flex: none;
+  padding: 8px 18px;
+  font-size: 14px;
+  background: var(--strawberry-pink);
+  color: var(--strawberry-ink);
+}
+
+// Figtree, not Caprasimo: tabular numerals so the digits stop dancing.
+.nd__digits {
+  font: 700 130px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+// 3-2-1-GO takes the clock's place, in the strawberry voice.
+.nd__digits--counting {
+  color: var(--strawberry);
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.nd__recorded {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 500 15px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.nd__recordedlab {
+  font-weight: 700;
+  color: var(--color-accent-2-700);
+}
+
+.nd__recordedtime {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.nd__buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.nd__buttons .btn {
+  flex: 1;
+  padding: 22px 0;
+  font-size: 18px;
+}
+
+.nd__start {
+  flex: 2;
+  font-size: 20px;
+}
+
+.nd__resetbtn {
+  flex: 1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-neutral-700);
+
+  &:hover:enabled {
+    color: var(--strawberry-deep);
+    text-decoration: none;
+  }
+}
+
+// -- the leaderboard -------------------------------------------------------
+.nd__board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+}
+
+.nd__boardtitle {
+  font: 400 24px var(--font-heading);
+}
+
+.ndrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.ndrow--lead {
+  background: var(--strawberry-pink);
+}
+
+.ndrow__rank {
+  width: 22px;
+  flex: none;
+  font: 400 20px var(--font-heading);
+  color: var(--strawberry);
+}
+
+.ndrow__name {
+  flex: 1;
+  min-width: 0;
+  font: 600 17px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.ndrow__just {
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--strawberry-deep);
+}
+
+.ndrow__time {
+  flex: none;
+  font: 700 17px var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+// Undo stays quiet until the row is under the pointer: it deletes a time.
+.ndrow__undo {
+  flex: none;
+  opacity: 0;
+  font-size: 12px;
+  color: var(--color-neutral-700);
+}
+
+.ndrow:hover .ndrow__undo,
+.ndrow__undo:focus-visible {
+  opacity: 1;
+}
+
+.nd__announce {
+  margin-top: auto;
+  width: 100%;
+  font-size: 14px;
+}
+
+// A smaller laptop: the board goes under the clock rather than squeezing it.
+@media (max-width: 1100px) {
+  .nd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nd__digits {
+    font-size: 96px;
+  }
+}

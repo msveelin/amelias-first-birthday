@@ -41,10 +41,8 @@
         <span class="adminnav__who">{{ t().admin.signedInAs }} {{ admin()!.name }}</span>
       }
 
-      <!-- any admin may host (FR-H1); the controls land in a later step -->
-      <span class="adminnav__host" [attr.title]="t().admin.notBuiltYet" aria-disabled="true">
-        {{ t().admin.openHost }}
-      </span>
+      <!-- any admin may host (FR-H1) -->
+      <a class="adminnav__host" routerLink="/host">{{ t().admin.openHost }}</a>
 
       <button type="button" class="adminnav__signout" (click)="signOut()">
         {{ t().admin.signOut }}

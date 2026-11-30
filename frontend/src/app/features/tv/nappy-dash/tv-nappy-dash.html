@@ -1,0 +1,46 @@
+<div class="tv">
+
+  <section class="tv__stage">
+    <header class="tv__top">
+      <span class="tv__game">Nappy Dash</span>
+      <span class="tv__status" [class.tv__status--waiting]="!hostHere()">{{ status() }}</span>
+    </header>
+
+    <div class="tv__who">
+      <span class="hand tv__kicker">{{ t().host.nowChanging }}</span>
+      <span class="tv__name">{{ changer() || t().host.nobodyYet }}</span>
+    </div>
+
+    <div class="tv__digits">{{ clock() }}</div>
+  </section>
+
+  <aside class="tv__panel">
+    <span class="tv__paneltitle">{{ t().host.fastestChangers }}</span>
+
+    @if (board().length === 0) {
+      <p class="tv__empty">{{ t().host.noAttempts }}</p>
+    }
+
+    @for (row of board(); track row.attempt_id) {
+      <div class="tvrow" [class.tvrow--lead]="row.rank === 1">
+        <span class="tvrow__rank">{{ row.rank }}</span>
+        <span class="tvrow__name">{{ row.changer_name }}</span>
+        <span class="tvrow__time">{{ time(row.elapsed_ms) }}</span>
+      </div>
+    }
+
+    @if (fastest()) {
+      <div class="tv__fastest" [class.tv__fastest--shout]="announcing()">
+        <span class="hand tv__fastestlab">{{ t().host.fastestChanger }}</span>
+        <span class="tv__fastestname">
+          {{ fastest()!.changer_name }} &middot; {{ time(fastest()!.elapsed_ms) }}
+        </span>
+      </div>
+    }
+  </aside>
+
+  <!-- 3-2-1-GO, over everything -->
+  @if (step()) {
+    <div class="tv__pre" aria-live="assertive">{{ step() }}</div>
+  }
+</div>

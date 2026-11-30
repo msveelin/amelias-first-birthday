@@ -23,6 +23,46 @@ export interface PageStrings {
   schedule: { chapter: string; title: string; empty: string };
 }
 
+export interface HostStrings {
+  title: string;
+  tvConnected: string;
+  tvWaiting: string;
+  openTv: string;
+  nextChanger: string;
+  typeName: string;
+  register: string;
+  nowChanging: string;
+  nobodyYet: string;
+  start: string;
+  resume: string;
+  pause: string;
+  stopRecord: string;
+  reset: string;
+  leaderboard: string;
+  fastestChangers: string;
+  announceFastest: string;
+  fastestChanger: string;
+  status: {
+    ready: string;
+    getReady: string;
+    running: string;
+    paused: string;
+    finished: string;
+  };
+  justNow: string;
+  recorded: string;
+  undo: string;
+  undoRecorded: string;
+  confirmUndo: string;
+  noAttempts: string;
+  waitingForHost: string;
+  lostTheTv: string;
+  notTheHost: string;
+  nameMissing: string;
+  noTime: string;
+  timeTooLong: string;
+}
+
 export interface AdminStrings {
   signInTitle: string;
   email: string;
@@ -116,6 +156,7 @@ export interface Strings {
   footer: string;
   brand: string;
   pages: PageStrings;
+  host: HostStrings;
   admin: AdminStrings;
 }
 
@@ -170,6 +211,45 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
         title: 'Schedule',
         empty: 'The schedule goes up soon.',
       },
+    },
+    host: {
+      title: 'Host controls',
+      tvConnected: 'TV connected',
+      tvWaiting: 'Waiting for the TV',
+      openTv: 'Open TV display',
+      nextChanger: 'Next participant or team',
+      typeName: 'Type a name',
+      register: 'Register',
+      nowChanging: 'Now changing',
+      nobodyYet: 'Nobody yet',
+      start: 'Start',
+      resume: 'Resume',
+      pause: 'Pause',
+      stopRecord: 'Stop & record',
+      reset: 'Reset',
+      leaderboard: 'Leaderboard',
+      fastestChangers: 'Fastest changers',
+      announceFastest: 'Announce fastest changer on TV',
+      fastestChanger: 'Fastest nappy changer',
+      status: {
+        ready: 'Ready',
+        getReady: 'Get ready',
+        running: 'Running',
+        paused: 'Paused',
+        finished: 'Finished',
+      },
+      justNow: 'just now',
+      recorded: 'Recorded',
+      undo: 'Undo',
+      undoRecorded: 'Undo that',
+      confirmUndo: 'Take this time off the board?',
+      noAttempts: 'Nobody has had a go yet.',
+      waitingForHost: 'Waiting for the host',
+      lostTheTv: 'Lost the TV. Trying to reconnect…',
+      notTheHost: 'Sign in again — the TV is not taking instructions from this screen.',
+      nameMissing: 'Type who is changing before you record the time.',
+      noTime: 'The stopwatch never ran.',
+      timeTooLong: 'That stopwatch was left running. Record it by hand instead.',
     },
     admin: {
       signInTitle: 'Admin sign-in',
@@ -307,6 +387,45 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
         title: 'Ratiba',
         empty: 'Ratiba itawekwa hivi karibuni.',
       },
+    },
+    host: {
+      title: 'Vidhibiti vya mwenyeji',
+      tvConnected: 'TV imeunganishwa',
+      tvWaiting: 'Inasubiri TV',
+      openTv: 'Fungua onyesho la TV',
+      nextChanger: 'Mshiriki au timu inayofuata',
+      typeName: 'Andika jina',
+      register: 'Sajili',
+      nowChanging: 'Anabadilisha sasa',
+      nobodyYet: 'Hakuna mtu bado',
+      start: 'Anza',
+      resume: 'Endelea',
+      pause: 'Simamisha',
+      stopRecord: 'Komesha na hifadhi',
+      reset: 'Anzisha upya',
+      leaderboard: 'Jedwali la matokeo',
+      fastestChangers: 'Waliobadilisha haraka',
+      announceFastest: 'Tangaza bingwa kwenye TV',
+      fastestChanger: 'Bingwa wa kubadilisha nepi',
+      status: {
+        ready: 'Tayari',
+        getReady: 'Jiandae',
+        running: 'Inaendelea',
+        paused: 'Imesimama',
+        finished: 'Imekamilika',
+      },
+      justNow: 'sasa hivi',
+      recorded: 'Imehifadhiwa',
+      undo: 'Tengua',
+      undoRecorded: 'Tengua hiyo',
+      confirmUndo: 'Ondoa muda huu kwenye jedwali?',
+      noAttempts: 'Hakuna aliyejaribu bado.',
+      waitingForHost: 'Inasubiri mwenyeji',
+      lostTheTv: 'Imekatika kutoka TV. Inajaribu kuunganisha tena…',
+      notTheHost: 'Ingia tena — TV haichukui maagizo kutoka skrini hii.',
+      nameMissing: 'Andika jina la anayebadilisha kabla ya kuhifadhi muda.',
+      noTime: 'Saa haikuwahi kufanya kazi.',
+      timeTooLong: 'Saa iliachwa inakimbia. Hifadhi muda huo kwa mkono.',
     },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',

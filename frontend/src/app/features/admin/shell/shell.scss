@@ -70,8 +70,10 @@
   background: var(--strawberry);
   font: 700 14px var(--font-body);
   text-align: center;
-  opacity: 0.45;
-  cursor: default;
+  color: #fff;
+  text-decoration: none;
+
+  &:hover { background: var(--strawberry-deep); }
 }
 
 .adminnav__signout {

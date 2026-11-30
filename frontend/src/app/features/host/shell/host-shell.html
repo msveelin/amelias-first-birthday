@@ -1,0 +1,56 @@
+<div class="host">
+  <header class="hostbar">
+    <span class="hostbar__brand">{{ t().host.title }}</span>
+
+    <nav class="hostbar__games">
+      @for (game of games; track game.slug) {
+        @if (game.built) {
+          <a
+            class="hostbar__game"
+            [routerLink]="['/host', game.slug]"
+            routerLinkActive="hostbar__game--on">
+            {{ game.name }}
+          </a>
+        } @else {
+          <span
+            class="hostbar__game hostbar__game--off"
+            [attr.title]="t().admin.notBuiltYet"
+            aria-disabled="true">
+            {{ game.name }}
+          </span>
+        }
+      }
+    </nav>
+
+    <span class="hostbar__tv" [class.hostbar__tv--on]="tvHere()">
+      {{ tvHere() ? t().host.tvConnected : t().host.tvWaiting }}
+      <span class="hostbar__dot" aria-hidden="true">&#9679;</span>
+    </span>
+
+    <div class="langswitch langswitch--dark" role="group" aria-label="Language">
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'en'"
+        [attr.aria-pressed]="lang() === 'en'"
+        (click)="toggleLang()">EN</button>
+      <button
+        type="button"
+        class="langswitch__opt"
+        [class.langswitch__opt--on]="lang() === 'sw'"
+        [attr.aria-pressed]="lang() === 'sw'"
+        (click)="toggleLang()">SW</button>
+    </div>
+
+    <!-- a new window: this screen holds the running clock and must stay put -->
+    @if (tvPath()) {
+      <a class="hostbar__open" [href]="tvPath()" target="_blank" rel="noopener">
+        {{ t().host.openTv }} &#8599;
+      </a>
+    }
+  </header>
+
+  <main class="host__work">
+    <router-outlet />
+  </main>
+</div>

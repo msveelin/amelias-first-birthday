@@ -9,6 +9,11 @@
   --color-surface: #ebddc5;
   --color-card: #fffaf3;        // cards sitting on the ground
   --color-text: #201e1d;        // ink; also dark surfaces (arcade, TV, admin)
+  // One step up from the ink: the raised pieces on every dark surface
+  // (arcade strip, admin sidebar, host bar, TV panel).
+  --ink-raised: #3a332f;
+  // The ground behind a TV display's main panel, a shade off the ink.
+  --ink-stage: #2a2522;
   --color-divider: color-mix(in srgb, #201e1d 16%, transparent);
 
   // -- strawberry: the one added accent ------------------------------------

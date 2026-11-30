@@ -1,0 +1,90 @@
+// H1-H4 frame. A laptop screen the host stands at, not a phone.
+.host {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.hostbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 28px;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.hostbar__brand {
+  font: 400 20px var(--font-heading);
+  color: var(--strawberry-accent);
+  white-space: nowrap;
+}
+
+.hostbar__games {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-raised);
+}
+
+.hostbar__game {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font: 600 13px var(--font-body);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hostbar__game--on {
+  background: var(--strawberry);
+  color: #fff;
+}
+
+// Games the SRS delivery order has not reached: visible, so the finished
+// switcher's shape is obvious, but plainly not ready.
+.hostbar__game--off {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hostbar__tv {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 13px var(--font-body);
+  opacity: 0.7;
+}
+
+.hostbar__dot {
+  font-size: 11px;
+  color: var(--color-neutral-400);
+}
+
+.hostbar__tv--on {
+  opacity: 1;
+  .hostbar__dot { color: var(--color-accent-2-400); }
+}
+
+.hostbar__open {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-raised);
+  font: 600 13px var(--font-body);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover { background: var(--strawberry); color: #fff; }
+}
+
+.host__work {
+  flex: 1;
+  padding: 28px;
+  // The work area is plain: no gingham behind a 130px stopwatch.
+  min-height: 0;
+}
