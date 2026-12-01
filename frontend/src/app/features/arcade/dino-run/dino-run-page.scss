@@ -1,0 +1,210 @@
+// A3 — the design's phone screen: a sage ground with the garden filling it,
+// two pills and a sound switch above, and the game-over sheet floating at the
+// bottom. The garden is the canvas; nothing here draws it.
+//
+// The canvas's own two rules are set from the Phaser config, not here: Phaser
+// appends it, so it never carries Angular's scoping attribute.
+.dr {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  // The design gives this screen the sage ground rather than gingham, and the
+  // canvas is transparent, so this is also the garden's sky.
+  background: var(--color-accent-2-100);
+}
+
+// -- the top bar ---------------------------------------------------------
+.drbar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 22px 10px;
+  font: 600 14px var(--font-body);
+}
+
+.drbar__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.drbar__row--lang { justify-content: center; }
+
+.drbar__exit {
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.85;
+
+  &:hover { opacity: 1; }
+}
+
+.drbar__pills {
+  display: flex;
+  gap: 8px;
+}
+
+.drpill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  font: 700 14px var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.drpill--berries { color: var(--strawberry-deep); }
+
+.drbar__sound {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-text);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+// -- the garden ----------------------------------------------------------
+// The canvas measures this box when it is created, so the box owns the size
+// and the ground strip reaches the bottom edge of the screen.
+.dr__garden {
+  flex: 1;
+  min-height: 360px;
+  position: relative;
+}
+
+// -- the line under it ---------------------------------------------------
+// A fixed height, so the "tap to jump" line going away does not resize the
+// garden under the player's finger mid-run.
+.dr__foot {
+  flex: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px 16px;
+}
+
+.dr__note {
+  margin: 0;
+  font: 500 12.5px/1.4 var(--font-body);
+  color: var(--color-accent-2-800);
+  text-align: center;
+}
+
+// -- the game-over sheet -------------------------------------------------
+.drsheet {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 30px;
+  z-index: 10;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  background: var(--color-card);
+  border-radius: 34px;
+  box-shadow: var(--shadow-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+
+.drsheet__oops {
+  font: 700 22px/1 var(--font-hand);
+  color: var(--strawberry-deep);
+}
+
+.drsheet__title {
+  margin: 0;
+  font: 400 24px/1.05 var(--font-heading);
+}
+
+.drsheet__score {
+  font: 400 30px/1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.drsheet__stats {
+  margin: 0;
+  font: 500 14px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.drsheet__saved {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  font: 600 13.5px var(--font-body);
+  color: var(--color-accent-2-700);
+}
+
+.drsheet__change {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: 600 13.5px var(--font-body);
+  color: var(--strawberry);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.drsheet__field { width: 100%; }
+
+.drsheet__buttons {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+
+  .btn {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// -- the high scores -----------------------------------------------------
+.drboard {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drboard__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+}
+
+.drboard__rank {
+  flex: none;
+  width: 18px;
+  font: 400 15px var(--font-heading);
+  color: var(--strawberry);
+}
+
+.drboard__name {
+  flex: 1;
+  min-width: 0;
+  font: 600 14px var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.drboard__score {
+  flex: none;
+  font: 400 18px var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}

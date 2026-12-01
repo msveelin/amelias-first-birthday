@@ -32,7 +32,7 @@ const GAMES: ArcadeGame[] = [
   { name: 'Strawberry Charades', type: 'party', path: '', built: true },
   { name: 'Guess That Song', type: 'party', path: '', built: true },
   { name: 'Berry Match', type: 'solo', path: '/arcade/berry-match', built: true },
-  { name: 'Berry Dino Run', type: 'solo', path: '/arcade/dino-run', built: false },
+  { name: 'Berry Dino Run', type: 'solo', path: '/arcade/dino-run', built: true },
   { name: 'Photo Scavenger Hunt', type: 'hunt', path: '/arcade/photo-hunt', built: false },
   { name: 'Berry Heads Up', type: 'group', path: '/arcade/heads-up', built: false },
 ];

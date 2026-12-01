@@ -36,6 +36,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/arcade/berry-match/berry-match-page').then((m) => m.BerryMatchPage),
   },
+  {
+    path: 'arcade/dino-run',
+    loadComponent: () =>
+      import('./features/arcade/dino-run/dino-run-page').then((m) => m.DinoRunPage),
+  },
 
   // -- host controls and the TV display (FR-H1, FR-H2) -----------------------
   // The host screens are an admin's; the TV display is not. A television

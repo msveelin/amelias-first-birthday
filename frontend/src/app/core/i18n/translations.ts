@@ -170,6 +170,32 @@ export interface SongsStrings {
  * The seven game names are not here: a game's name is its name, like a song's
  * (see 0006-youtube-clips.md). Everything said *about* a game is.
  */
+/**
+ * Screen A3's own strings.
+ *
+ * A block rather than thirteen more keys on `ArcadeStrings`, so it is obvious
+ * which screen each one belongs to and a game that goes away takes its copy
+ * with it.
+ */
+export interface DinoStrings {
+  tapToJump: string;
+  strawberryCount: string;
+  endedBasket: string;
+  endedMushroom: string;
+  /** One of them, because "1 strawberries" is not a sentence. */
+  berryOne: string;
+  berries: string;
+  andGolden: string;
+  bestToday: string;
+  runAgain: string;
+  highScores: string;
+  savedAs: string;
+  changeName: string;
+  back: string;
+  loading: string;
+  trouble: string;
+}
+
 export interface ArcadeStrings {
   intro: string;
   types: { party: string; solo: string; hunt: string; group: string };
@@ -205,6 +231,7 @@ export interface ArcadeStrings {
   reachedGoal: string;
   loadingLevels: string;
   noLevels: string;
+  dino: DinoStrings;
 }
 
 export interface AdminStrings {
@@ -539,6 +566,23 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       reachedGoal: 'made the goal',
       loadingLevels: 'Setting out the tray…',
       noLevels: 'No levels have been set up yet.',
+      dino: {
+        tapToJump: 'Tap anywhere to jump. One jump at a time.',
+        strawberryCount: 'Strawberries picked',
+        endedBasket: 'Oops, a basket!',
+        endedMushroom: 'Oops, a mushroom!',
+        berryOne: '1 strawberry',
+        berries: '{n} strawberries',
+        andGolden: '{n} golden',
+        bestToday: 'Best today {score} ({name})',
+        runAgain: 'Run again',
+        highScores: 'High scores',
+        savedAs: 'Saved as {name}',
+        changeName: 'Not you?',
+        back: 'Back',
+        loading: 'Growing the garden…',
+        trouble: 'The garden could not be reached. Try again in a moment.',
+      },
     },
     admin: {
       signInTitle: 'Admin sign-in',
@@ -857,6 +901,23 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       reachedGoal: 'alifikia lengo',
       loadingLevels: 'Inatandaza trei…',
       noLevels: 'Hakuna ngazi zilizowekwa bado.',
+      dino: {
+        tapToJump: 'Gusa mahali popote ili kuruka. Ruka moja kwa wakati.',
+        strawberryCount: 'Matunda yaliyochumwa',
+        endedBasket: 'Pole, kikapu!',
+        endedMushroom: 'Pole, uyoga!',
+        berryOne: 'tunda 1',
+        berries: 'matunda {n}',
+        andGolden: '{n} ya dhahabu',
+        bestToday: 'Bora leo {score} ({name})',
+        runAgain: 'Kimbia tena',
+        highScores: 'Alama za juu',
+        savedAs: 'Imehifadhiwa kama {name}',
+        changeName: 'Si wewe?',
+        back: 'Nyuma',
+        loading: 'Inaotesha bustani…',
+        trouble: 'Bustani haikupatikana. Jaribu tena baada ya muda.',
+      },
     },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',

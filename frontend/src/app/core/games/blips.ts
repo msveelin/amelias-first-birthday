@@ -17,7 +17,22 @@
  */
 
 /** The notes the arcade can ask for. */
-export type Blip = 'tap' | 'swap' | 'match' | 'chain' | 'special' | 'win' | 'lose';
+export type Blip =
+  | 'tap'
+  | 'swap'
+  | 'match'
+  | 'chain'
+  | 'special'
+  | 'win'
+  | 'lose'
+  // The runner's own four (screen A3). A jump and a landing are the two
+  // sounds a player makes constantly, so both are shorter and quieter than
+  // anything Berry Match asks for: at a jump a second, a note with any
+  // weight to it becomes a drill.
+  | 'jump'
+  | 'land'
+  | 'berry'
+  | 'golden';
 
 interface Note {
   /** Hz, in order. More than one is a little arpeggio. */
@@ -38,6 +53,10 @@ const NOTES: Record<Blip, Note> = {
   special: { tones: [660, 880, 1175], seconds: 0.1, volume: 0.2 },
   win: { tones: [523, 659, 784, 1047], seconds: 0.16, volume: 0.22 },
   lose: { tones: [392, 311], seconds: 0.22, volume: 0.18 },
+  jump: { tones: [587], seconds: 0.06, volume: 0.09 },
+  land: { tones: [294], seconds: 0.04, volume: 0.06 },
+  berry: { tones: [880], seconds: 0.07, volume: 0.13 },
+  golden: { tones: [880, 1175, 1568], seconds: 0.08, volume: 0.18 },
 };
 
 export class Blips {

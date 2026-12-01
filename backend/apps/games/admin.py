@@ -5,6 +5,7 @@ from .models import (
     BerryMatchScore,
     CharadesPrompt,
     CharadesRound,
+    DinoRunScore,
     NappyAttempt,
     Song,
     SongGuess,
@@ -107,3 +108,30 @@ class BerryMatchScoreAdmin(admin.ModelAdmin):
     list_filter = ("level", "reached_goal")
     search_fields = ("player_name",)
     readonly_fields = ("player_key", "recorded_at")
+
+
+@admin.register(DinoRunScore)
+class DinoRunScoreAdmin(admin.ModelAdmin):
+    """
+    Where a run comes off the board.
+
+    Everything is read-only: a run is a thing that happened on a phone, and
+    editing one here would quietly break the arithmetic the serializer refuses
+    to accept on the way in. The useful action is deleting a row whose name is
+    not a name, which the list page already offers.
+    """
+
+    list_display = ("player_name", "score", "distance", "strawberries", "golden", "ended_by", "recorded_at")
+    list_filter = ("ended_by",)
+    search_fields = ("player_name",)
+    readonly_fields = (
+        "player_name",
+        "player_key",
+        "score",
+        "distance",
+        "strawberries",
+        "golden",
+        "ran_for_ms",
+        "ended_by",
+        "recorded_at",
+    )

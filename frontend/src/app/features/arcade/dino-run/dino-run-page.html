@@ -1,0 +1,132 @@
+<div class="dr">
+  <!--
+    The top bar: exit, the two pills, the sound switch, and the language
+    switch on a line of its own. The design draws only the first three, but
+    every guest screen carries a language switch (NFR-15) and the game-over
+    sheet floats over the bottom of this one — so down there it would be
+    reachable only between runs.
+  -->
+  <header class="drbar">
+    <div class="drbar__row">
+      <a class="drbar__exit" routerLink="/arcade">&#10005; {{ t().arcade.exit }}</a>
+
+      <div class="drbar__pills">
+        <span class="drpill" [attr.aria-label]="t().arcade.score">{{ grouped(score()) }}</span>
+        <span
+          class="drpill drpill--berries"
+          [attr.aria-label]="t().arcade.dino.strawberryCount">
+          &#9679; {{ strawberries() }}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="drbar__sound"
+        [attr.aria-label]="soundOn() ? t().arcade.soundOn : t().arcade.soundOff"
+        [attr.aria-pressed]="soundOn()"
+        (click)="toggleSound()">
+        &#9834;
+      </button>
+    </div>
+
+    <div class="drbar__row drbar__row--lang">
+      <div class="langswitch" role="group" aria-label="Language">
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'en'"
+          (click)="toggleLang()">EN</button>
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'sw'"
+          (click)="toggleLang()">SW</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- the garden. This element is the Phaser canvas's parent and nothing else. -->
+  <div class="dr__garden" #garden></div>
+
+  <div class="dr__foot">
+    @if (loadFailed()) {
+      <p class="dr__note">{{ t().arcade.dino.trouble }}</p>
+    } @else if (!rule()) {
+      <p class="dr__note">{{ t().arcade.dino.loading }}</p>
+    } @else if (!running()) {
+      <p class="dr__note">{{ t().arcade.dino.tapToJump }}</p>
+    }
+  </div>
+
+  <!-- the game-over sheet, floating over the garden as the design draws it -->
+  @if (over()) {
+    <div class="drsheet" role="dialog" aria-modal="true">
+      @if (showingBoard()) {
+        <h2 class="drsheet__title">{{ t().arcade.bestRuns }}</h2>
+        @if (board().length === 0) {
+          <p class="drsheet__stats">{{ t().arcade.noRuns }}</p>
+        } @else {
+          <ol class="drboard">
+            @for (row of board(); track row.score_id) {
+              <li class="drboard__row">
+                <span class="drboard__rank">{{ row.rank }}</span>
+                <span class="drboard__name">{{ row.player_name }}</span>
+                <span class="drboard__score">{{ grouped(row.score) }}</span>
+              </li>
+            }
+          </ol>
+        }
+        <div class="drsheet__buttons">
+          <button type="button" class="btn btn--primary" (click)="hideBoard()">
+            {{ t().arcade.dino.back }}
+          </button>
+          <a class="btn btn--outline" routerLink="/arcade">{{ t().arcade.backToArcade }}</a>
+        </div>
+      } @else {
+        <span class="drsheet__oops">{{ resultTitle() }}</span>
+        <span class="drsheet__score">{{ grouped(score()) }}</span>
+        <span class="drsheet__stats">{{ statsLine() }}</span>
+
+        @if (asking()) {
+          <div class="field drsheet__field">
+            <label class="field__label" for="dr-name">{{ t().arcade.yourName }}</label>
+            <input
+              id="dr-name"
+              class="field__input"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              [ngModel]="playerName()"
+              (ngModelChange)="playerName.set($event)" />
+            @if (saveError()) {
+              <span class="field__error">{{ saveError() }}</span>
+            }
+          </div>
+          <button
+            type="button"
+            class="btn btn--primary btn--block"
+            [disabled]="!canSave()"
+            (click)="save()">
+            {{ t().arcade.save }}
+          </button>
+        } @else if (saved()) {
+          <span class="drsheet__saved">
+            {{ savedLine() }}
+            <button type="button" class="drsheet__change" (click)="changeName()">
+              {{ t().arcade.dino.changeName }}
+            </button>
+          </span>
+        }
+
+        <div class="drsheet__buttons">
+          <button type="button" class="btn btn--primary" (click)="again()">
+            {{ t().arcade.dino.runAgain }}
+          </button>
+          <button type="button" class="btn btn--outline" (click)="showBoard()">
+            {{ t().arcade.dino.highScores }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

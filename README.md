@@ -78,8 +78,8 @@ Then sign in at http://localhost:4200/admin.
 backend/.venv/Scripts/python.exe backend/manage.py test apps
 ```
 
-The frontend has tests too — the Berry Match rules — but **`ng test` cannot
-run from this folder**. Angular's test builder writes the project's absolute
+The frontend has tests too — the Berry Match and Dino Run rules, forty specs
+between them — but **`ng test` cannot run from this folder**. Angular's test builder writes the project's absolute
 path into a generated module without quoting it, and this path has an
 apostrophe in it (`amelia's first birthday`), so the bundle fails to parse
 before a single spec runs. Renaming the folder to something without one fixes
@@ -104,7 +104,8 @@ Delivery order is SRS section 10. Done so far:
 - [x] **5. Strawberry Charades** (FR-H3) — host, TV and the performer's phone
 - [x] **6. Guess That Song** (FR-H4) — host with the YouTube clip, TV and team phones
 - [x] **7. Berry Match** (screens A1, A2) — the arcade's front door and the first Phaser game
-- [ ] 8–11. The remaining three games, in SRS order
+- [x] **8. Berry Dino Run** (screen A3) — the endless garden, and the keyboard path
+- [ ] 9–11. The remaining two games and the photo hunt, in SRS order
 
 ### What 2d covers
 
@@ -301,6 +302,45 @@ The "♪ On" switch in the HUD makes its own sounds with WebAudio rather than
 playing a file, because no sound has been licensed yet (NFR-7) and a switch
 that turns nothing on or off is worse than no switch.
 
+### What 8 covers
+
+| | |
+|---|---|
+| `GET /api/games/dino-run/rules/` | public — the scoring rule the engine is handed |
+| `GET /api/games/dino-run/scores/` | the board, and the day's best run |
+| `POST /api/games/dino-run/scores/` | save a run; answers with the new board |
+| `DELETE /api/games/dino-run/scores/<id>/` | take one off, admin only |
+| `/arcade/dino-run` | screen A3 |
+
+**No obstacle is ever dealt closer to the one before it than a jump can
+cross.** A runner that can deal an impossible pair is not hard, it is broken,
+and the player cannot tell the difference — they just lose and blame
+themselves. The spacing is worked out from the jump's own physics, and a spec
+plays four minutes with a player who times every jump and checks they are
+still running. The rules are plain TypeScript in `core/games/dino-run/`, apart
+from Phaser, which is what makes nineteen specs like that possible.
+
+**The scoring rule is served, not copied.** A metre is a point, a strawberry
+ten and a golden berry fifty — and both the HUD and the server need those
+numbers, so they come from `/rules/` rather than being written out twice. A
+saved run is refused if its own figures cannot all be true at once; beyond
+that it is trusted, as Berry Match is.
+
+**This screen can be played from a keyboard**, which Berry Match cannot:
+ArrowUp jumps whatever has the focus, and Space and Enter jump unless a field
+or a button has it.
+
+The five pacing numbers — start speed, how fast it rises, the top speed, the
+grace before the first obstacle, how often berries come — are a first guess in
+`engine.ts`, fitted to the design's screen rather than to a child. A runner has
+no levels, so there is nothing to tune in the admin; tuning them means editing
+those constants.
+
+Why the world runs on a fixed timestep, what the server can and cannot know
+about a run, the MariaDB date lookup that silently finds nothing, and why the
+language switch is in the top bar:
+[docs/architecture/0008-dino-run.md](docs/architecture/0008-dino-run.md).
+
 ## Notes carried over from the design
 
 The design handoff overrides three things in the SRS:
@@ -329,3 +369,6 @@ Song titles and artists are not translated at all — a song's name is its name.
   one, not the placeholder in `.env.example`
 - **Set the site address** on the event screen, then print the QR cards from
   `/admin/qr` — the codes are built from it
+- Play both arcade games on a real phone and tune them: the five Berry Match
+  levels in the admin, the five Dino Run pacing constants in
+  `core/games/dino-run/engine.ts`. Neither has been played by a child
