@@ -145,4 +145,9 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 # uploads are checked and processed with Pillow (NFR-6)
-MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(12 * 1024 * 1024)))
+#
+# 25 MB because the gallery keeps the original at full quality now, and the
+# point of that is lost if a good photograph is refused at the door. A modern
+# phone shoots 3-8 MB; 25 leaves room for a camera without inviting someone to
+# upload a video by mistake.
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(25 * 1024 * 1024)))

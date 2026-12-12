@@ -35,8 +35,8 @@ def tearDownModule():  # noqa: N802 - unittest's own spelling
     shutil.rmtree(MEDIA, ignore_errors=True)
 
 
-def a_photo() -> BytesIO:
-    image = Image.new("RGB", (200, 140), (200, 67, 79))
+def a_photo(width: int = 200, height: int = 140) -> BytesIO:
+    image = Image.new("RGB", (width, height), (200, 67, 79))
     buffer = BytesIO()
     image.save(buffer, format="JPEG")
     buffer.seek(0)
@@ -55,10 +55,10 @@ class GalleryTestCase(APITestCase):
         self.client.force_authenticate(admin)
         return admin
 
-    def upload(self, name="Neema Mushi", album=Album.PARTY_DAY):
+    def upload(self, name="Neema Mushi", album=Album.PARTY_DAY, photo=None):
         return self.client.post(
             PHOTOS,
-            {"author_name": name, "album": album, "photo": a_photo()},
+            {"author_name": name, "album": album, "photo": photo or a_photo()},
             format="multipart",
         )
 
@@ -148,7 +148,28 @@ class UploadingTests(GalleryTestCase):
         self.upload()
         photo = GalleryPhoto.objects.get()
         self.assertTrue(photo.thumbnail)
+        self.assertTrue(photo.original)
         self.assertEqual((photo.width, photo.height), (200, 140))
+
+    def test_a_guest_downloads_the_full_quality_copy_not_the_grid_one(self):
+        """
+        The whole reason there are three files.
+
+        The grid and the TV want something small; a guest saving their own
+        photograph wants their photograph. The API hands out both, and the
+        download link is the one pointed at `original_url`.
+        """
+        self.upload(photo=a_photo(2000, 1500))
+        GalleryPhoto.objects.get().review("approve")
+
+        row = self.client.get(PHOTOS, {"name": "Neema Mushi"}).data["photos"][0]
+        self.assertNotEqual(row["original_url"], row["photo_url"])
+
+        photo = GalleryPhoto.objects.get()
+        with Image.open(photo.original.path) as original:
+            self.assertEqual(original.size, (2000, 1500))
+        with Image.open(photo.photo.path) as display:
+            self.assertLessEqual(max(display.size), 1600)
 
     def test_a_file_that_is_not_an_image_is_refused(self):
         rubbish = BytesIO(b"not a JPEG at all")

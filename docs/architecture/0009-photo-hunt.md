@@ -30,10 +30,37 @@ first and every portrait photo at the party comes out on its side. There is a
 test for this, because it is the sort of thing that is obvious once and
 invisible forever afterwards.
 
-**Size.** The largest a photograph is ever shown is the TV's hero polaroid,
-420px wide on a 1280px screen. We keep 1600px and a 480px thumbnail. Storing
-the camera's 4000px frame would be twenty times the bytes for pixels nothing
-in this site can display.
+**Size — three copies, because two jobs were in conflict.** The largest a
+photograph is ever *shown* is the TV's hero polaroid, 420px wide on a 1280px
+screen, and the gallery grid draws a hundred tiles at once over a garden's
+wifi. Both want small files. But the family has to be able to download these
+photographs afterwards and still have the photographs, and that wants the file
+untouched. One file cannot do both, so every upload is stored three times:
+`original` at full resolution, `display` capped at 1600px, and a 480px
+`thumb`. Screens only ever load the latter two; a download link only ever
+points at the first.
+
+"Full quality" means it. A JPEG that needs no rotation never reaches an
+encoder: its metadata segments are cut out of the byte stream and the
+compressed scan data is copied over, so the file is the file that was uploaded
+minus the metadata. A PNG stays a PNG. Only a photo that must be rotated, or
+that arrives as something else, is re-encoded — at quality 95 with no chroma
+subsampling, which is as close to free as re-encoding gets.
+
+The ICC colour profile is kept, deliberately: dropping it would change how the
+photograph renders, which is a quality loss even though no pixel moved.
+
+This was not the first implementation. Pillow's `quality="keep"` reads as
+though it copies the compressed data and does not — it decodes and re-runs the
+DCT, and although it reuses the original quantization tables the round trip is
+not bit-exact. The test written alongside it passed anyway, because it used a
+flat-colour rectangle, and flat colour survives any re-encode. Uploading a
+detailed photograph through the running app is what showed the file shrinking
+by a fifth. There are now two tests: one asserting the pixels are identical,
+and one asserting that the image used in it *would* register a re-encode.
+
+That makes rotation the one case that costs an original a generation, and it is
+a trade worth making: a sideways keepsake is not a keepsake.
 
 Uploads are checked **before** they are decoded (NFR-6): a byte cap from
 settings, and a pixel cap, because a few hundred kilobytes of PNG can describe
@@ -126,6 +153,8 @@ anything that was not already watching.
   the mission thumbnails and the loading state are the striped stand-in
   (NFR-7).
 - **The Swahili is unreviewed**, including the five seeded missions.
-- A rejected photograph is kept, and its file with it. Nothing prunes
-  `media/` — at this party's scale that is a few dozen megabytes, but it is a
-  decision made by not deciding.
+- A rejected photograph is kept, and its files with it. Nothing prunes
+  `media/`. Keeping originals makes this bigger than it was — a few hundred
+  party photographs is a gigabyte or two rather than a few dozen megabytes.
+  On a family laptop that is nothing; it is still a decision made by not
+  deciding.

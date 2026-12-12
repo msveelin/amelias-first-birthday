@@ -25,6 +25,7 @@ export interface Memory {
   caption_sw: string;
   photo_url: string;
   thumbnail_url: string;
+  original_url: string;
   width: number;
   height: number;
   published: boolean;
@@ -39,6 +40,8 @@ export interface GalleryPhoto {
   author_name: string;
   photo_url: string;
   thumbnail_url: string;
+  /** The full-quality copy. Downloads point here; the grid never does. */
+  original_url: string;
   width: number;
   height: number;
   created_at: string;

@@ -93,6 +93,7 @@ class MemoryTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         memory = Memory.objects.get(title_en="Her first big smile")
         self.assertTrue(memory.thumbnail)
+        self.assertTrue(memory.original)
         self.assertEqual((memory.width, memory.height), (300, 200))
 
     def test_deleting_a_memory_takes_its_files_with_it(self):
@@ -110,6 +111,7 @@ class MemoryTests(APITestCase):
             format="multipart",
         )
         memory = Memory.objects.get(title_en="Her first big smile")
-        path = memory.photo.path
+        kept = [memory.original.path, memory.photo.path, memory.thumbnail.path]
         self.client.delete(reverse("memory-detail", args=[memory.pk]))
-        self.assertFalse(os.path.exists(path))
+        for path in kept:
+            self.assertFalse(os.path.exists(path))

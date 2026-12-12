@@ -33,6 +33,7 @@ class MemoryDetail(RetrieveUpdateDestroyAPIView):
 
     def destroy(self, request, *args, **kwargs):
         memory = self.get_object()
+        memory.original.delete(save=False)
         memory.photo.delete(save=False)
         memory.thumbnail.delete(save=False)
         memory.delete()

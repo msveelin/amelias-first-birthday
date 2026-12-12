@@ -78,9 +78,11 @@ class MemoryAdmin(admin.ModelAdmin):
         processed = form.cleaned_data.get("upload")
         if processed:
             # The old pair goes, or every edit leaves a copy in media/.
+            memory.original.delete(save=False)
             memory.photo.delete(save=False)
             memory.thumbnail.delete(save=False)
-            memory.photo.save(processed.full.name, processed.full, save=False)
+            memory.original.save(processed.original.name, processed.original, save=False)
+            memory.photo.save(processed.display.name, processed.display, save=False)
             memory.thumbnail.save(processed.thumb.name, processed.thumb, save=False)
             memory.width = processed.width
             memory.height = processed.height

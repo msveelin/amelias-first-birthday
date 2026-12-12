@@ -17,6 +17,7 @@ class MemorySerializer(serializers.ModelSerializer):
 
     photo_url = serializers.SerializerMethodField()
     thumbnail_url = serializers.SerializerMethodField()
+    original_url = serializers.SerializerMethodField()
     #: Write-only: the upload. The two URLs above are what comes back.
     photo = serializers.ImageField(write_only=True, required=False)
 
@@ -34,17 +35,21 @@ class MemorySerializer(serializers.ModelSerializer):
             "photo",
             "photo_url",
             "thumbnail_url",
+            "original_url",
             "width",
             "height",
             "published",
         )
-        read_only_fields = ("id", "photo_url", "thumbnail_url", "width", "height")
+        read_only_fields = ("id", "photo_url", "thumbnail_url", "original_url", "width", "height")
 
     def get_photo_url(self, memory: Memory) -> str:
         return memory.photo.url if memory.photo else ""
 
     def get_thumbnail_url(self, memory: Memory) -> str:
         return memory.thumbnail.url if memory.thumbnail else ""
+
+    def get_original_url(self, memory: Memory) -> str:
+        return memory.original.url if memory.original else self.get_photo_url(memory)
 
     def validate(self, attrs):
         upload = attrs.pop("photo", None)
@@ -58,7 +63,8 @@ class MemorySerializer(serializers.ModelSerializer):
         return attrs
 
     def _attach(self, memory: Memory, processed) -> None:
-        memory.photo.save(processed.full.name, processed.full, save=False)
+        memory.original.save(processed.original.name, processed.original, save=False)
+        memory.photo.save(processed.display.name, processed.display, save=False)
         memory.thumbnail.save(processed.thumb.name, processed.thumb, save=False)
         memory.width = processed.width
         memory.height = processed.height
@@ -77,6 +83,7 @@ class MemorySerializer(serializers.ModelSerializer):
             setattr(memory, field, value)
         if processed:
             # The old files go, or every edit leaves a copy behind.
+            memory.original.delete(save=False)
             memory.photo.delete(save=False)
             memory.thumbnail.delete(save=False)
             self._attach(memory, processed)

@@ -368,12 +368,19 @@ to *send* a photograph, and nobody but the host may *read* the ones waiting —
 a list of unapproved photos is exactly what "nothing shows until you approve
 it" is about.
 
-**No photograph is stored as it arrived.** Every upload is re-encoded, which
-is what removes the EXIF a phone attaches — including the GPS coordinates of
-the house. The orientation is applied first, because it lives in the tag being
-thrown away, and the file is saved under a random name, because Django serves
-`media/` as plain files and an API that refuses to name a file cannot protect
-one whose name can be guessed.
+**Every upload is stored three times** — the full-quality original, a 1600px
+copy for screens, and a 480px thumbnail. Screens only load the small two; a
+download link only ever points at the original, so a guest saving their own
+photograph gets the photograph and the TV still is not asked to move 6 MB a
+tile. A JPEG that needs no rotation keeps its exact pixels — its metadata is
+cut out of the byte stream and nothing is re-encoded — and only a rotated or
+non-JPEG upload goes through an encoder, at quality 95.
+
+**What is removed is the metadata, not the picture.** The EXIF a phone
+attaches includes the GPS coordinates of the house. The orientation is applied
+first, because it lives in the tag being thrown away, and the files are saved
+under random names, because Django serves `media/` as plain files and an API
+that refuses to name a file cannot protect one whose name can be guessed.
 
 A mission pays once however many of its photos are approved, and the hunt's
 board is its own: it includes guests who never joined a team.

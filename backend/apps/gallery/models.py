@@ -45,6 +45,9 @@ class GalleryPhoto(Moderated):
 
     album = models.CharField(max_length=20, choices=Album.choices, default=Album.PARTY_DAY)
     caption = models.CharField(max_length=160, blank=True)
+    #: The keepsake copy: full resolution, nothing thrown away. This is the
+    #: one a download link points at; `photo` is the copy screens use.
+    original = models.ImageField(upload_to="gallery/", blank=True)
     photo = models.ImageField(upload_to="gallery/")
     thumbnail = models.ImageField(upload_to="gallery/", blank=True)
     width = models.PositiveSmallIntegerField(default=0)

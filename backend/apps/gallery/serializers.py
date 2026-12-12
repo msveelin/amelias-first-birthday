@@ -12,6 +12,9 @@ class PhotoSerializer(serializers.ModelSerializer):
 
     photo_url = serializers.SerializerMethodField()
     thumbnail_url = serializers.SerializerMethodField()
+    #: Where a download goes: the full-quality copy, not the 1600px one the
+    #: grid draws. The two are different files for exactly this reason.
+    original_url = serializers.SerializerMethodField()
 
     class Meta:
         model = GalleryPhoto
@@ -22,6 +25,7 @@ class PhotoSerializer(serializers.ModelSerializer):
             "author_name",
             "photo_url",
             "thumbnail_url",
+            "original_url",
             "width",
             "height",
             "status",
@@ -34,6 +38,11 @@ class PhotoSerializer(serializers.ModelSerializer):
 
     def get_thumbnail_url(self, photo: GalleryPhoto) -> str:
         return photo.thumbnail.url if photo.thumbnail else ""
+
+    def get_original_url(self, photo: GalleryPhoto) -> str:
+        # Falls back to the display copy for rows stored before originals
+        # were kept, so an old photo still has something to download.
+        return photo.original.url if photo.original else self.get_photo_url(photo)
 
 
 class UploadSerializer(serializers.Serializer):
@@ -88,7 +97,8 @@ class UploadSerializer(serializers.Serializer):
             width=processed.width,
             height=processed.height,
         )
-        photo.photo.save(processed.full.name, processed.full, save=False)
+        photo.original.save(processed.original.name, processed.original, save=False)
+        photo.photo.save(processed.display.name, processed.display, save=False)
         photo.thumbnail.save(processed.thumb.name, processed.thumb, save=False)
         photo.save()
 

@@ -28,6 +28,9 @@ class Memory(models.Model):
     title_sw = models.CharField(max_length=80, blank=True)
     caption_en = models.CharField(max_length=160, blank=True)
     caption_sw = models.CharField(max_length=160, blank=True)
+    #: The keepsake copy: full resolution, nothing thrown away. This is the
+    #: one a download link points at; `photo` is the copy screens use.
+    original = models.ImageField(upload_to="memories/", blank=True)
     photo = models.ImageField(upload_to="memories/", blank=True)
     thumbnail = models.ImageField(upload_to="memories/", blank=True)
     width = models.PositiveSmallIntegerField(default=0)

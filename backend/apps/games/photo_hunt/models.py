@@ -99,6 +99,9 @@ class HuntEntry(models.Model):
         related_name="hunt_entries",
         help_text="Set when the hunter is playing for a team; the board shows the team instead.",
     )
+    #: The keepsake copy: full resolution, nothing thrown away. This is the
+    #: one a download link points at; `photo` is the copy screens use.
+    original = models.ImageField(upload_to="hunt/", blank=True)
     photo = models.ImageField(upload_to="hunt/")
     thumbnail = models.ImageField(upload_to="hunt/", blank=True)
     width = models.PositiveSmallIntegerField(default=0)

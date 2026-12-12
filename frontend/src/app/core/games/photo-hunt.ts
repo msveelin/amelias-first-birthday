@@ -78,6 +78,8 @@ export interface HuntEntry {
   credited_to: string;
   photo_url: string;
   thumbnail_url: string;
+  /** Full quality, for the host who wants a proper look before deciding. */
+  original_url: string;
   width: number;
   height: number;
   status: MissionStatus;

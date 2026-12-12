@@ -67,11 +67,18 @@
       }
 
       @for (photo of photos(); track photo.id; let i = $index) {
+        <!--
+          The tile draws the thumbnail and links the original, so tapping a
+          photo gets the full-quality file and the grid still only downloads
+          480px tiles. `download` asks the browser to save it rather than
+          navigate to it, which is what a guest wants from their own photo.
+        -->
         <a
           class="tile"
           [class.tile--round]="i % 4 === 1"
           [class.tile--leaf]="i % 4 === 3"
-          [href]="photo.photo_url"
+          [href]="photo.original_url"
+          [download]="downloadName(photo)"
           target="_blank"
           rel="noopener">
           <img

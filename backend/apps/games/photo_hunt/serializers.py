@@ -55,6 +55,7 @@ class EntrySerializer(serializers.ModelSerializer):
     credited_to = serializers.CharField(read_only=True)
     photo_url = serializers.SerializerMethodField()
     thumbnail_url = serializers.SerializerMethodField()
+    original_url = serializers.SerializerMethodField()
 
     class Meta:
         model = HuntEntry
@@ -67,6 +68,7 @@ class EntrySerializer(serializers.ModelSerializer):
             "credited_to",
             "photo_url",
             "thumbnail_url",
+            "original_url",
             "width",
             "height",
             "status",
@@ -81,6 +83,9 @@ class EntrySerializer(serializers.ModelSerializer):
 
     def get_thumbnail_url(self, entry: HuntEntry) -> str:
         return entry.thumbnail.url if entry.thumbnail else entry.photo.url if entry.photo else ""
+
+    def get_original_url(self, entry: HuntEntry) -> str:
+        return entry.original.url if entry.original else self.get_photo_url(entry)
 
 
 class SubmissionSerializer(serializers.Serializer):
@@ -131,7 +136,8 @@ class SubmissionSerializer(serializers.Serializer):
         )
         # The two files are saved without a second write each: `save=False`
         # attaches them, and the single `entry.save()` below stores the row.
-        entry.photo.save(processed.full.name, processed.full, save=False)
+        entry.original.save(processed.original.name, processed.original, save=False)
+        entry.photo.save(processed.display.name, processed.display, save=False)
         entry.thumbnail.save(processed.thumb.name, processed.thumb, save=False)
         entry.save()
         return entry

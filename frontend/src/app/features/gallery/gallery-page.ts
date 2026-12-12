@@ -91,6 +91,22 @@ export class GalleryPage implements OnInit {
     if (this.open()) this.load();
   }
 
+  /**
+   * What a downloaded photo is called on the guest's phone.
+   *
+   * The stored name is a random hex string, which is deliberate — see the
+   * note in `apps/gallery/images.py` — but it makes a useless filename in
+   * somebody's downloads folder. This puts the party and the photographer
+   * on it instead, keeping the extension the server actually stored, since
+   * a PNG upload is archived as a PNG.
+   */
+  protected downloadName(photo: GalleryPhoto): string {
+    const url = photo.original_url || photo.photo_url;
+    const extension = url.split('?')[0].split('.').pop() ?? 'jpg';
+    const who = (photo.author_name || 'guest').replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase();
+    return `our-little-berry-${who}-${Math.abs(photo.id)}.${extension}`;
+  }
+
   protected albumLabel(album: Album | ''): string {
     const strings = this.t().keepsakes;
     switch (album) {

@@ -59,6 +59,26 @@ def a_photo(width: int = 120, height: int = 80, exif: bool = False) -> BytesIO:
     return buffer
 
 
+def a_detailed_photo(width: int = 320, height: int = 240) -> BytesIO:
+    """
+    A photograph with detail in it, for the tests that care about quality.
+
+    `a_photo` is one flat colour, which is the right thing for the tests that
+    only need *a* valid JPEG — and useless for asking whether a copy was
+    re-encoded, because flat colour comes through any re-encode untouched.
+    """
+    image = Image.new("RGB", (width, height))
+    pixels = image.load()
+    for y in range(height):
+        for x in range(width):
+            pixels[x, y] = ((x * 7 + y * 3) % 256, (x * 3 + y * 11) % 256, (x * 13 + y * 5) % 256)
+    buffer = BytesIO()
+    image.save(buffer, format="JPEG", quality=92)
+    buffer.seek(0)
+    buffer.name = "detailed.jpg"
+    return buffer
+
+
 @override_settings(MEDIA_ROOT=MEDIA)
 class HuntTestCase(APITestCase):
     """Three missions and a team, which every test here starts from."""
@@ -210,12 +230,15 @@ class WhatWeKeepTests(HuntTestCase):
     def test_the_metadata_a_phone_attached_does_not_survive(self):
         self.submit(photo=a_photo(120, 80, exif=True))
         entry = HuntEntry.objects.get()
-        with Image.open(entry.photo.path) as stored:
-            # No EXIF at all, rather than a list of tags we remembered to
-            # remove: that is the difference between stripping metadata and
-            # keeping up with where metadata hides. The motivating case is
-            # GPS — a photo taken at the family's house.
-            self.assertEqual(dict(stored.getexif()), {})
+        # All three renditions, and the original most of all: it is the one
+        # a guest downloads and keeps.
+        for field in (entry.original, entry.photo, entry.thumbnail):
+            with Image.open(field.path) as stored:
+                # No EXIF at all, rather than a list of tags we remembered to
+                # remove: that is the difference between stripping metadata
+                # and keeping up with where metadata hides. The motivating
+                # case is GPS — a photo taken at the family's house.
+                self.assertEqual(dict(stored.getexif()), {})
 
     def test_a_sideways_photo_is_stored_the_right_way_up(self):
         # Orientation 6 means "rotate clockwise to view", so a 120x80 upload
@@ -224,35 +247,93 @@ class WhatWeKeepTests(HuntTestCase):
         self.submit(photo=a_photo(120, 80, exif=True))
         entry = HuntEntry.objects.get()
         self.assertEqual((entry.width, entry.height), (80, 120))
-        with Image.open(entry.photo.path) as stored:
-            self.assertEqual(stored.size, (80, 120))
+        for field in (entry.original, entry.photo):
+            with Image.open(field.path) as stored:
+                self.assertEqual(stored.size, (80, 120))
 
-    def test_a_thumbnail_is_stored_beside_it(self):
-        self.submit(photo=a_photo(1200, 900))
+    def test_three_renditions_are_stored(self):
+        self.submit(photo=a_photo(2400, 1800))
         entry = HuntEntry.objects.get()
+
         with Image.open(entry.thumbnail.path) as thumb:
             self.assertLessEqual(max(thumb.size), 480)
-        with Image.open(entry.photo.path) as full:
-            self.assertLessEqual(max(full.size), 1600)
+        with Image.open(entry.photo.path) as display:
+            self.assertLessEqual(max(display.size), 1600)
+        # The keepsake keeps every pixel it arrived with.
+        with Image.open(entry.original.path) as original:
+            self.assertEqual(original.size, (2400, 1800))
+
+    def test_an_unrotated_jpeg_keeps_its_exact_pixels(self):
+        """
+        The point of the original: no generation loss at all.
+
+        A JPEG that needs no rotation has its metadata segments removed and
+        its compressed scan data copied over byte for byte, so what comes
+        back out is what went in.
+
+        **The photograph here is detailed on purpose.** The flat rectangle the
+        other tests use survives any re-encode exactly, so it cannot tell a
+        lossless copy from a lossy one — a version of this test written with
+        one passed while the code was still re-encoding through Pillow and
+        losing a fifth of the file.
+        """
+        source = a_detailed_photo()
+        before = Image.open(source).convert("RGB").tobytes()
+        source.seek(0)
+        self.submit(photo=source)
+
+        entry = HuntEntry.objects.get()
+        with Image.open(entry.original.path) as original:
+            self.assertEqual(original.convert("RGB").tobytes(), before)
+
+    def test_a_detailed_photo_would_catch_a_re_encode(self):
+        """A guard on the test above: this image does not survive a re-encode."""
+        source = a_detailed_photo()
+        before = Image.open(source).convert("RGB").tobytes()
+
+        squeezed = BytesIO()
+        source.seek(0)
+        Image.open(source).save(squeezed, format="JPEG", quality=95)
+        squeezed.seek(0)
+        self.assertNotEqual(Image.open(squeezed).convert("RGB").tobytes(), before)
+
+    def test_the_original_is_not_the_display_copy(self):
+        # Two files, not one row pointing at the same thing twice.
+        self.submit(photo=a_photo(2400, 1800))
+        entry = HuntEntry.objects.get()
+        self.assertNotEqual(entry.original.name, entry.photo.name)
+        self.assertGreater(entry.original.size, entry.photo.size)
 
     def test_the_filename_is_not_guessable_from_the_mission_and_the_name(self):
+        import re
+
         self.submit(name="Grace", mission=self.hug)
         entry = HuntEntry.objects.get()
-        stored = entry.photo.name.lower()
-        for guessable in ("grace", "hug", "sweetest", str(entry.pk)):
-            self.assertNotIn(guessable, stored)
+
+        for field in (entry.original, entry.photo, entry.thumbnail):
+            stored = field.name.lower()
+            # Nothing anybody could know about the photo is in its name.
+            for guessable in ("grace", "hug", "sweetest"):
+                self.assertNotIn(guessable, stored)
+            # And the part that is left is a full uuid4, which is the actual
+            # reason it cannot be guessed. Asserting the row's id is absent
+            # would be a weaker test *and* a flaky one: a two-digit id turns
+            # up inside a thirty-two character hex string often enough to
+            # fail on its own.
+            self.assertRegex(stored, r"^hunt/[0-9a-f]{32}(-full|-thumb)?\.(jpg|png)$")
 
     def test_deleting_an_entry_takes_its_files_with_it(self):
         self.submit()
         entry = HuntEntry.objects.get()
-        full, thumb = entry.photo.path, entry.thumbnail.path
+        kept = [entry.original.path, entry.photo.path, entry.thumbnail.path]
         self.as_admin()
         response = self.client.delete(reverse("hunt-entry-detail", args=[entry.pk]))
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         import os
 
-        self.assertFalse(os.path.exists(full))
-        self.assertFalse(os.path.exists(thumb))
+        # All three go, or media/ only ever grows.
+        for path in kept:
+            self.assertFalse(os.path.exists(path))
 
 
 @override_settings(MEDIA_ROOT=MEDIA)

@@ -198,6 +198,7 @@ class EntryDetail(DestroyAPIView):
         entry = self.get_object()
         # The files go with the row. Django stopped deleting them for us in 1.3
         # and the alternative is a media folder that only ever grows.
+        entry.original.delete(save=False)
         entry.photo.delete(save=False)
         entry.thumbnail.delete(save=False)
         entry.delete()

@@ -115,6 +115,13 @@ class Photos(APIView):
                     "author_name": entry.credited_to,
                     "photo_url": entry.photo.url if entry.photo else "",
                     "thumbnail_url": entry.thumbnail.url if entry.thumbnail else "",
+                    "original_url": (
+                        entry.original.url
+                        if entry.original
+                        else entry.photo.url
+                        if entry.photo
+                        else ""
+                    ),
                     "width": entry.width,
                     "height": entry.height,
                     "status": Status.APPROVED,
@@ -147,6 +154,7 @@ class PhotoDetail(DestroyAPIView):
 
     def destroy(self, request, *args, **kwargs):
         photo = self.get_object()
+        photo.original.delete(save=False)
         photo.photo.delete(save=False)
         photo.thumbnail.delete(save=False)
         photo.delete()
