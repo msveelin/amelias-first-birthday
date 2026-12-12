@@ -1,4 +1,6 @@
 """Root URL configuration. Every domain app owns its own router (SRS 8.1)."""
+import os
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -13,7 +15,9 @@ from apps.guestbook.urls import (
 )
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    # Angular owns /admin in the browser, so behind nginx Django's own admin
+    # moves aside (DJANGO_ADMIN_PATH=django-admin/ in docker-compose.yml).
+    path(os.getenv("DJANGO_ADMIN_PATH", "admin/"), admin.site.urls),
     path("api/auth/", include("apps.users.urls")),
     path("api/event/", include(event_urlpatterns)),
     path("api/schedule/", include(schedule_urlpatterns)),

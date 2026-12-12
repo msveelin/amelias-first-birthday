@@ -1,0 +1,13 @@
+.git
+.claude
+docs
+**/node_modules
+frontend/dist
+frontend/.angular
+backend/.venv
+backend/venv
+backend/media
+backend/staticfiles
+**/__pycache__
+**/.env
+.env

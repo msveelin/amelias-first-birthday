@@ -144,6 +144,9 @@ CORS_ALLOWED_ORIGINS = [
     o for o in os.getenv("CORS_ORIGINS", "http://localhost:4200,http://127.0.0.1:4200").split(",") if o
 ]
 
+# Django's own admin posts forms; behind a proxy its origin has to be named.
+CSRF_TRUSTED_ORIGINS = [o for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
+
 # uploads are checked and processed with Pillow (NFR-6)
 #
 # 25 MB because the gallery keeps the original at full quality now, and the
