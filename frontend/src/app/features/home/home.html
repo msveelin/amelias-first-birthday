@@ -1,12 +1,25 @@
 <article class="home">
 
-  <!-- ----------------------------------------------- the gingham header -->
-  <header class="home__header gingham-header">
-    <div class="home__bar">
-      <span class="home__brandmark">{{ t().brand }}</span>
+  <!-- =================================================== 1 · the hero ==
+       A mosaic of Amelia, a warm veil over it, and one cream card in the
+       middle. The photographs are decoration — the card is what is read —
+       so the grid is one labelled image and the tiles are hidden.        -->
+  <header class="hero">
+    <div class="hero__photos" role="img" [attr.aria-label]="t().heroPhotosLabel">
+      @for (photo of heroPhotos; track photo) {
+        <!-- the photograph is attached by `data-photo` in CSS, so changing the
+             mosaic is a stylesheet edit and never a template one -->
+        <div class="hero__photo" [attr.data-photo]="photo" aria-hidden="true"></div>
+      }
+    </div>
+
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="hero__bar">
+      <span class="hero__brandmark">{{ t().brand }}</span>
 
       <!-- the language switch sits on every guest screen (NFR-15) -->
-      <div class="langswitch" role="group" [attr.aria-label]="'Language'">
+      <div class="langswitch langswitch--dark" role="group" [attr.aria-label]="'Language'">
         <button
           type="button"
           class="langswitch__opt"
@@ -22,70 +35,138 @@
       </div>
     </div>
 
-    <!-- placeholder art: replace with licensed illustration (NFR-7) -->
-    <div class="home__scene" role="img" aria-label="Amelia in the strawberry garden">
-      storybook scene:<br />Amelia in the<br />strawberry garden
-    </div>
-  </header>
+    <div class="hero__plate">
+      <div class="card hero__card">
+        <span class="hand hero__once">{{ t().once }}</span>
+        <h1 class="hero__title">{{ title() }}</h1>
+        <p class="hero__note">{{ t().heroNote }}</p>
 
-  <!-- ------------------------------------------------------ the opening -->
-  <section class="home__opening">
-    <span class="hand home__once">{{ t().once }}</span>
-    <h1>{{ title() }}</h1>
-    <span class="home__when">{{ dateLine() }}</span>
+        <span class="hero__when">{{ dateLine() }}</span>
 
-    <div class="countdown">
-      @for (part of countdown.parts(); track part.unitIndex) {
-        <div class="countdown__part">
-          <span class="countdown__value">{{ part.value }}</span>
-          <span class="hand countdown__unit">{{ t().countdownUnits[part.unitIndex] }}</span>
-        </div>
-      }
-    </div>
-
-    <span class="hand home__turn">&#8595; {{ t().turn }}</span>
-  </section>
-
-  <!-- -------------------------------------------------------- chapters -->
-  <section class="home__chapters">
-    @for (chapter of t().chapters; track chapter.title) {
-      <div class="card chapter">
-        <div class="chapter__head">
-          <div class="chapter__heading">
-            <span class="hand chapter__kicker">{{ chapter.kicker }}</span>
-            <h2>{{ chapter.title }}</h2>
-          </div>
-          <div class="chapter__art" aria-hidden="true">{{ chapter.art }}</div>
-        </div>
-
-        <p class="chapter__desc">{{ chapter.description }}</p>
-
-        <div class="chapter__links">
-          @for (link of chapter.links; track link.path) {
-            <a class="btn btn--pink" [routerLink]="link.path">{{ link.label }} &#8594;</a>
+        <div class="countdown">
+          @for (part of countdown.parts(); track part.unitIndex) {
+            <div class="countdown__part">
+              <span class="countdown__value">{{ part.value }}</span>
+              <span class="hand countdown__unit">{{ t().countdownUnits[part.unitIndex] }}</span>
+            </div>
           }
         </div>
       </div>
-    }
 
-    <!-- chapter four: the arcade, the one dark card on the page -->
-    <div class="card card--dark arcade">
-      <span class="hand arcade__kicker">{{ t().arcadeKicker }}</span>
-      <h2>{{ t().arcadeTitle }}</h2>
-      <p class="arcade__desc">{{ t().arcadeDescription }}</p>
+      <span class="hand hero__turn">&#8595; {{ t().turn }}</span>
+    </div>
+  </header>
 
-      <div class="arcade__strip" aria-hidden="true">
-        @for (game of arcadeStrip; track game) {
-          <div class="arcade__tile">{{ game }}</div>
+  <!-- ============================================== 2 · the day itself ==
+       Labels here, values from the event row an admin edits (FR-A5).     -->
+  <section class="band details" id="details">
+    <div class="section-head">
+      <span class="hand section-head__kicker">{{ t().details.kicker }}</span>
+      <h2>{{ t().details.title }}</h2>
+      <p class="section-head__note">{{ t().details.note }}</p>
+    </div>
+
+    <dl class="details__grid">
+      <div class="card detail">
+        <dt class="detail__label">{{ t().details.whenLabel }}</dt>
+        <dd class="detail__value">{{ dateLine() }}</dd>
+      </div>
+
+      <div class="card detail">
+        <dt class="detail__label">{{ t().details.whereLabel }}</dt>
+        <dd class="detail__value">{{ place() }}</dd>
+        @if (mapUrl()) {
+          <dd class="detail__extra">
+            <a class="linkbtn" [href]="mapUrl()" target="_blank" rel="noopener">
+              {{ t().details.openMap }} &#8594;
+            </a>
+          </dd>
         }
       </div>
 
-      <a class="btn btn--primary btn--block" routerLink="/arcade">{{ t().play }}</a>
+      <div class="card detail">
+        <dt class="detail__label">{{ t().details.dressLabel }}</dt>
+        <dd class="detail__text">{{ t().details.dress }}</dd>
+      </div>
+
+      <div class="card detail">
+        <dt class="detail__label">{{ t().details.bringLabel }}</dt>
+        <dd class="detail__text">{{ t().details.bring }}</dd>
+      </div>
+    </dl>
+
+    <a class="btn btn--pink details__cta" routerLink="/schedule">
+      {{ t().details.scheduleLink }} &#8594;
+    </a>
+  </section>
+
+  <!-- ============================================== 3 · things to do ==
+       The arcade is the one dark card on the page, which is how a guest
+       can tell the games from the keepsake pages at a glance.            -->
+  <section class="band activities">
+    <div class="section-head">
+      <span class="hand section-head__kicker">{{ t().activities.kicker }}</span>
+      <h2>{{ t().activities.title }}</h2>
+      <p class="section-head__note">{{ t().activities.description }}</p>
+    </div>
+
+    <div class="activities__grid">
+      <div class="card card--dark games">
+        <span class="hand games__kicker">{{ t().arcadeKicker }}</span>
+        <h3>{{ t().arcadeTitle }}</h3>
+        <p class="games__desc">{{ t().arcadeDescription }}</p>
+
+        <ul class="games__list">
+          @for (game of games; track game.name) {
+            <li [class]="'games__tile games__tile--' + game.type">
+              <span class="games__icon"><olb-icon [name]="game.icon" /></span>
+              <span class="games__name">{{ game.name }}</span>
+            </li>
+          }
+        </ul>
+
+        <a class="btn btn--primary games__cta" routerLink="/arcade">{{ t().play }}</a>
+      </div>
+
+      <div class="card keepsake">
+        <h3>{{ t().activities.keepsakeHeading }}</h3>
+
+        <ul class="keepsake__list">
+          @for (chapter of chapters(); track chapter.title) {
+            <li class="keepsake__row">
+              <div class="keepsake__head">
+                <div class="keepsake__heading">
+                  <span class="hand keepsake__kicker">{{ chapter.kicker }}</span>
+                  <span class="keepsake__title">{{ chapter.title }}</span>
+                </div>
+                <div class="keepsake__art"><olb-icon [name]="chapter.icon" /></div>
+              </div>
+              <p class="keepsake__desc">{{ chapter.description }}</p>
+              <div class="keepsake__links">
+                @for (link of chapter.links; track link.path) {
+                  <a class="btn btn--pink" [routerLink]="link.path">{{ link.label }} &#8594;</a>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
-  <footer class="home__footer">
-    <span class="home__brand">{{ t().brand }}</span>
-    <span class="hand home__footnote">{{ t().footer }}</span>
+  <!-- ============================================== 4 · the last page ==
+       The thank-you note, on the gingham the whole site closes on.       -->
+  <footer class="closing">
+    <div class="card closing__note">
+      <span class="hand closing__kicker">{{ t().thanks.kicker }}</span>
+      <h2>{{ t().thanks.title }}</h2>
+      <p class="closing__body">{{ t().thanks.body }}</p>
+      <span class="hand closing__signoff">{{ t().thanks.signoff }}</span>
+    </div>
+
+    <div class="closing__brand">
+      <span class="home__brand">{{ t().brand }}</span>
+      <span class="hand home__footnote">{{ t().footer }}</span>
+    </div>
   </footer>
 </article>

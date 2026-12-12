@@ -23,6 +23,33 @@ export const routes: Routes = [
       import('./features/schedule/schedule-page').then((m) => m.SchedulePage),
   },
 
+  // -- the keepsake screens (FR-W5 to FR-W10, screens W3 to W8) -------------
+  // Everything a guest reads or writes outside the arcade. Each is its own
+  // chunk: somebody opening the guestbook should not download the gallery.
+  {
+    path: 'memories',
+    loadComponent: () =>
+      import('./features/memories/memories-page').then((m) => m.MemoriesPage),
+  },
+  {
+    path: 'gallery',
+    loadComponent: () => import('./features/gallery/gallery-page').then((m) => m.GalleryPage),
+  },
+  {
+    path: 'guestbook',
+    loadComponent: () =>
+      import('./features/guestbook/guestbook-page').then((m) => m.GuestbookPage),
+  },
+  {
+    path: 'predictions',
+    loadComponent: () =>
+      import('./features/predictions/predictions-page').then((m) => m.PredictionsPage),
+  },
+  {
+    path: 'wishes',
+    loadComponent: () => import('./features/wishes/wishes-page').then((m) => m.WishesPage),
+  },
+
   // -- the Strawberry Arcade (SRS 1.2, screens A1 to A8) ---------------------
   // Guest screens, played on a guest's own phone, so no sign-in. A game's
   // code is its own chunk: Berry Match carries Phaser with it, and a guest
@@ -40,6 +67,16 @@ export const routes: Routes = [
     path: 'arcade/dino-run',
     loadComponent: () =>
       import('./features/arcade/dino-run/dino-run-page').then((m) => m.DinoRunPage),
+  },
+  {
+    path: 'arcade/photo-hunt',
+    loadComponent: () =>
+      import('./features/arcade/photo-hunt/hunt-page').then((m) => m.HuntPage),
+  },
+  {
+    path: 'arcade/heads-up',
+    loadComponent: () =>
+      import('./features/arcade/heads-up/heads-up-page').then((m) => m.HeadsUpPage),
   },
 
   // -- host controls and the TV display (FR-H1, FR-H2) -----------------------
@@ -68,6 +105,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/host/guess-that-song/host-songs').then((m) => m.HostSongs),
       },
+      {
+        path: 'photo-hunt',
+        loadComponent: () =>
+          import('./features/host/photo-hunt/host-hunt').then((m) => m.HostHunt),
+      },
     ],
   },
   {
@@ -83,6 +125,10 @@ export const routes: Routes = [
     path: 'tv/guess-that-song',
     loadComponent: () =>
       import('./features/tv/guess-that-song/tv-songs').then((m) => m.TvSongs),
+  },
+  {
+    path: 'tv/photo-hunt',
+    loadComponent: () => import('./features/tv/photo-hunt/tv-hunt').then((m) => m.TvHunt),
   },
 
   // A player's own phone. No sign-in: it says who is holding it, and the
@@ -118,6 +164,16 @@ export const routes: Routes = [
         path: 'event',
         loadComponent: () =>
           import('./features/admin/event/event-settings').then((m) => m.AdminEventSettings),
+      },
+      {
+        path: 'approvals',
+        loadComponent: () =>
+          import('./features/admin/approvals/approvals').then((m) => m.AdminApprovals),
+      },
+      {
+        path: 'games',
+        loadComponent: () =>
+          import('./features/admin/games/games-config').then((m) => m.AdminGamesConfig),
       },
       {
         path: 'qr',

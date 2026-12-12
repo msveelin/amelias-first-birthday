@@ -1,0 +1,56 @@
+<div class="tvhunt">
+  <section class="tvhunt__wall">
+    <span class="tvhunt__title">{{ t().hunt.tvTitle }}</span>
+
+    @if (!hero()) {
+      <div class="tvhunt__blank">
+        <span>{{ t().hunt.noPhotosYet }}</span>
+      </div>
+    } @else {
+      <div class="tvhunt__spread">
+        <figure
+          class="polaroid polaroid--hero"
+          [style.transform]="'rotate(' + hero()!.tilt + 'deg)'">
+          <img class="polaroid__img" [src]="hero()!.url" [alt]="hero()!.caption" />
+          <figcaption class="polaroid__cap">{{ hero()!.caption }}</figcaption>
+        </figure>
+
+        @for (photo of rest(); track photo.id) {
+          <figure class="polaroid" [style.transform]="'rotate(' + photo.tilt + 'deg)'">
+            <img class="polaroid__img" [src]="photo.url" [alt]="photo.caption" />
+            <figcaption class="polaroid__cap">{{ photo.caption }}</figcaption>
+          </figure>
+        }
+      </div>
+    }
+
+    <!--
+      The winner across the wall, while the host is announcing. It is a state
+      the host holds, not an event, so a television plugged in mid-announcement
+      still shows it.
+    -->
+    @if (announced() && winnerLine()) {
+      <div class="tvhunt__winner">
+        <span>{{ winnerLine() }}</span>
+      </div>
+    }
+  </section>
+
+  <aside class="tvhunt__side">
+    <span class="tvhunt__board">{{ t().hunt.leaderboard }}</span>
+
+    @if (leaderboard().length === 0) {
+      <span class="tvhunt__none">{{ t().hunt.nobodyYet }}</span>
+    }
+
+    @for (row of leaderboard(); track row.name) {
+      <div class="tvrow">
+        <span class="tvrow__rank">{{ row.rank }}</span>
+        <span class="tvrow__name">{{ row.name }}</span>
+        <span class="tvrow__points">{{ row.points }}</span>
+      </div>
+    }
+
+    <span class="tvhunt__join">{{ t().hunt.joinLine }}</span>
+  </aside>
+</div>

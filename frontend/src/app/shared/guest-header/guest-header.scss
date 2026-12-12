@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as bp;
+
 .gheader {
   padding-bottom: 30px;
 }
@@ -47,4 +49,23 @@
 .gheader__sub {
   font: 500 14px var(--font-body);
   color: var(--color-neutral-700);
+}
+
+
+// The header sits above pages that widen on a bigger screen, so it has to
+// widen with them or the title floats away from the content it introduces.
+@include bp.up(bp.$md) {
+  .gheader__bar {
+    @include bp.container(760px);
+    padding-block: 20px 14px;
+  }
+
+  .gheader__card {
+    @include bp.container(760px);
+    padding: 22px 26px;
+
+    h1 { font-size: clamp(34px, 4vw, 46px); }
+  }
+
+  .gheader__sub { font-size: 15px; }
 }

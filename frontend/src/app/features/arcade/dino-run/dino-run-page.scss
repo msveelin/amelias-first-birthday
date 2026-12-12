@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 // A3 — the design's phone screen: a sage ground with the garden filling it,
 // two pills and a sound switch above, and the game-over sheet floating at the
 // bottom. The garden is the canvas; nothing here draws it.
@@ -72,7 +74,10 @@
 // and the ground strip reaches the bottom edge of the screen.
 .dr__garden {
   flex: 1;
-  min-height: 360px;
+  // A floor, but not one taller than the screen: a phone on its side has
+  // about 360px of height in total, and the bar and the line below want
+  // some of it. Whichever is smaller wins.
+  min-height: min(360px, 52dvh);
   position: relative;
 }
 
@@ -207,4 +212,87 @@
   flex: none;
   font: 400 18px var(--font-heading);
   font-variant-numeric: tabular-nums;
+}
+
+
+// ===========================================================================
+// A tablet and up
+//
+// Phaser measures this box once and draws the world in pixels, so a garden
+// 1400px wide does not show more garden — it shows the same garden with a
+// runner the size of a full stop, and obstacles arriving from much further
+// away. Capping the box keeps the game the game, whatever it is played on.
+// ===========================================================================
+@include bp.up(bp.$md) {
+  .drbar {
+    width: min(100%, 620px);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .dr__garden {
+    flex: none;
+    width: min(100%, 620px);
+    height: min(62dvh, 520px);
+    margin-inline: auto;
+  }
+
+  .dr__foot { padding-bottom: calc(16px + var(--safe-bottom)); }
+
+  // The sheet followed the page's edges, so on a laptop it was a 1400px-wide
+  // bar across the bottom of the screen. It sits over the garden instead.
+  .drsheet {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(100% - 40px, 440px);
+  }
+}
+
+// ===========================================================================
+// A phone on its side
+//
+// The bar's two rows cost 90px of a 360px screen, so they become one, and the
+// garden takes what is left rather than insisting on 360 of its own.
+// ===========================================================================
+@include bp.short {
+  .drbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 6px;
+    padding-left: calc(16px + var(--safe-left));
+    padding-right: calc(16px + var(--safe-right));
+  }
+
+  .drbar__row { flex: 1; }
+  .drbar__row--lang { flex: none; }
+
+  .dr__garden { min-height: 0; }
+
+  .dr__foot {
+    min-height: 0;
+    padding: 2px 16px calc(6px + var(--safe-bottom));
+  }
+
+  .dr__note { font-size: 11.5px; }
+
+  // Bottom: 30px of a 360px screen, holding a sheet that wants 300. It
+  // centres and scrolls inside itself instead.
+  .drsheet {
+    top: 12px;
+    bottom: 12px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(100% - 32px, 460px);
+    max-height: none;
+    border-radius: 26px;
+    padding: 14px 18px;
+    gap: 8px;
+  }
+
+  .drsheet__title { font-size: 20px; }
+  .drsheet__score { font-size: 24px; }
 }

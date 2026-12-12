@@ -32,7 +32,15 @@ export type Blip =
   | 'jump'
   | 'land'
   | 'berry'
-  | 'golden';
+  | 'golden'
+  // Heads Up's three (screen A5). Louder than anything else here, on
+  // purpose: the player has the phone on their forehead and cannot see the
+  // screen, so the note is the *only* confirmation that their tilt was
+  // read. A sound nobody hears across a noisy garden is a game where
+  // people tilt twice and lose a word.
+  | 'gotit'
+  | 'passed'
+  | 'timeup';
 
 interface Note {
   /** Hz, in order. More than one is a little arpeggio. */
@@ -57,6 +65,9 @@ const NOTES: Record<Blip, Note> = {
   land: { tones: [294], seconds: 0.04, volume: 0.06 },
   berry: { tones: [880], seconds: 0.07, volume: 0.13 },
   golden: { tones: [880, 1175, 1568], seconds: 0.08, volume: 0.18 },
+  gotit: { tones: [784, 1047], seconds: 0.1, volume: 0.3 },
+  passed: { tones: [392, 330], seconds: 0.12, volume: 0.26 },
+  timeup: { tones: [523, 392, 262], seconds: 0.2, volume: 0.32 },
 };
 
 export class Blips {

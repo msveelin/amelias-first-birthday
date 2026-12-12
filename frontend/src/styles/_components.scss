@@ -3,6 +3,7 @@
 // and the arcade read as one berry universe (NFR-1).
 // ===========================================================================
 @use 'motifs' as m;
+@use 'breakpoints' as bp;
 
 // -- buttons ---------------------------------------------------------------
 .btn {
@@ -46,7 +47,8 @@
 
 .btn--sage {
   background: var(--color-accent-2-500);
-  color: #fff;
+  // Ink on green, never white: white on bright green is 1.7:1.
+  color: var(--color-text);
   &:hover:enabled { background: var(--color-accent-2-600); }
 }
 
@@ -68,13 +70,13 @@
 .btn--raised {
   background: var(--ink-raised);
   color: #fff;
-  &:hover:enabled { background: #4a423c; }
+  &:hover:enabled { background: #52302a; }
 }
 
 .btn--ghost {
   background: transparent;
   color: #fff;
-  box-shadow: inset 0 0 0 2px #5a4e47;
+  box-shadow: inset 0 0 0 2px #5e3a33;
   &:hover:enabled { background: var(--ink-raised); }
 }
 
@@ -114,7 +116,7 @@
   @include m.gingham(30px);
   padding-bottom: 30px;
 
-  @media (min-width: 768px) { @include m.gingham(48px); }
+  @include bp.up(bp.$md) { @include m.gingham(48px); }
 
   &::after {
     content: '';
@@ -142,7 +144,7 @@
   padding: 4px 9px;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: #6b5d55;
+  color: var(--color-neutral-700);
   font: 700 11px var(--font-body);
 
   &--on {
@@ -175,7 +177,7 @@
   box-sizing: border-box;
   padding: 15px 20px;
   border-radius: var(--radius-pill);
-  border: 2px solid #e5d6c4;
+  border: 2px solid var(--border-input);
   background: #fff;
   font: 500 16px var(--font-body);
   color: var(--color-text);
@@ -207,7 +209,7 @@
 
   h1 {
     margin: 0;
-    font: 400 34px var(--font-heading);
+    font: 400 clamp(26px, 3.4vw, 36px) var(--font-heading);
   }
 }
 
@@ -226,12 +228,18 @@
 }
 
 // -- the dashboard table: dashed dividers, no gridlines -------------------
+// Wider than a phone by nature: a guest list has five columns and they do not
+// usefully stack. It scrolls sideways inside its own card instead of taking
+// the page with it, and the swipe stops at its own edge rather than walking
+// the browser back a page.
 .table {
   background: var(--color-card);
   border-radius: var(--radius-lg);
-  padding: 8px 24px;
+  padding: 8px clamp(14px, 3vw, 24px);
   box-shadow: var(--shadow-sm);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table__head,
@@ -247,13 +255,13 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--color-neutral-700);
-  border-bottom: 2px solid #ecd9c6;
+  border-bottom: 2px solid var(--border-dashed);
 }
 
 .table__row {
   padding: 15px 0;
   font: 500 15px var(--font-body);
-  border-bottom: 1.5px dashed #ecd9c6;
+  border-bottom: 1.5px dashed var(--border-dashed);
 
   &:last-child { border-bottom: 0; }
 }
@@ -305,7 +313,7 @@
   // Sage is the "chosen" voice throughout, the same as an approval.
   &--on {
     background: var(--color-accent-2-500);
-    color: #fff;
+    color: var(--color-text);
   }
 
   &:disabled { cursor: not-allowed; }
@@ -349,3 +357,40 @@
 }
 
 .chip--on .chip__left { color: var(--strawberry-pink); }
+
+
+// ===========================================================================
+// Fingers
+//
+// Everything above is sized for a pointer. A finger is about 9mm across and
+// cannot aim, so on a touchscreen the small controls grow a hit area — the
+// ink stays where the design put it, only the target around it gets bigger.
+// `hover: none and pointer: coarse` rather than a width: a touchscreen laptop
+// is still a laptop, and a narrow window on a desk is still a mouse.
+// ===========================================================================
+@include bp.touch {
+  .btn--pink,
+  .chip,
+  .segments__opt { min-height: 44px; }
+
+  .linkbtn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  // The hit area grows around the pill without moving it: the padding is on
+  // the outside, so EN and SW still read as two small tabs.
+  .langswitch { padding: 3px; }
+
+  .langswitch__opt {
+    min-width: 44px;
+    min-height: 38px;
+  }
+
+  // Safari zooms the whole page in when a field under 16px takes focus, and
+  // never zooms back out. The small fields keep their compact box and borrow
+  // the full size only where a finger is doing the typing.
+  .field__input--sm,
+  .field__select--sm { font-size: 16px; }
+}

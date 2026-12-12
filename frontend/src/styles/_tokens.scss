@@ -1,72 +1,89 @@
 // ===========================================================================
-// Design tokens — ported from the Organic design system, with strawberry red
-// added as the one extra accent (design handoff, "Design tokens").
+// Design tokens — built on the four-colour party palette:
+//
+//   #E00000  strawberry red   the primary voice: buttons, numerals, dots
+//   #FFA97B  peach            the "waiting / pending" voice
+//   #FFECCB  cream            the page ground
+//   #9FED72  leaf green       the "chosen / approved / success" voice
+//
+// Every other value here is derived from one of those four by moving only
+// lightness and saturation, so the ramps stay on the palette's own hues
+// (red 0deg, peach 21deg, cream 38deg, green 98deg). The ink is the cream
+// hue family pulled almost to black, which keeps the dark surfaces (arcade,
+// TV, admin) warm rather than grey.
+//
+// Contrast: ink on cream 14.8:1, white on strawberry 5.0:1, ink on green-400
+// 12.1:1, accent-800 on accent-200 7.0:1. Green fills carry INK text, never
+// white — white on bright green is 1.7:1 and unreadable.
 // ===========================================================================
 
 :root {
   // -- ground and ink ------------------------------------------------------
-  --color-bg: #f5ead8;          // page ground
-  --color-surface: #ebddc5;
-  --color-card: #fffaf3;        // cards sitting on the ground
-  --color-text: #201e1d;        // ink; also dark surfaces (arcade, TV, admin)
+  --color-bg: #ffeccb;          // page ground — palette cream
+  --color-surface: #f7e1bb;
+  --color-card: #fffaf0;        // cards sitting on the ground
+  --color-text: #2b1612;        // ink; also dark surfaces (arcade, TV, admin)
   // One step up from the ink: the raised pieces on every dark surface
   // (arcade strip, admin sidebar, host bar, TV panel).
-  --ink-raised: #3a332f;
+  --ink-raised: #44221d;
   // The ground behind a TV display's main panel, a shade off the ink.
-  --ink-stage: #2a2522;
-  --color-divider: color-mix(in srgb, #201e1d 16%, transparent);
+  --ink-stage: #361b17;
+  --color-divider: color-mix(in srgb, #2b1612 16%, transparent);
 
-  // -- strawberry: the one added accent ------------------------------------
-  --strawberry: #c8434f;        // primary buttons, numerals, active pills
-  --strawberry-deep: #a8323d;   // hover
-  --strawberry-ink: #7d222b;    // text on pink
-  --strawberry-pink: #f7e3df;   // fills
-  --strawberry-pink-deep: #f0cfc9;
-  --strawberry-accent: #f3a9a5; // accent on dark
+  // -- strawberry red: the primary voice -----------------------------------
+  --strawberry: #e00000;        // primary buttons, numerals, active pills
+  --strawberry-deep: #b80000;   // hover
+  --strawberry-ink: #8f0000;    // text on pink
+  --strawberry-pink: #ffdbd2;   // fills
+  --strawberry-pink-deep: #ffc4b8;
+  --strawberry-accent: #ff9080; // accent on dark
 
-  // -- terracotta: "waiting / pending" states only -------------------------
-  --color-accent: #c67139;
-  --color-accent-100: #fff2eb;
-  --color-accent-200: #ffe1d0;
-  --color-accent-300: #ffc6a5;
-  --color-accent-400: #f6a06b;
-  --color-accent-500: #d67f48;
-  --color-accent-600: #b2622d;
-  --color-accent-700: #8c491a;
-  --color-accent-800: #643312;
-  --color-accent-900: #402310;
+  // -- peach: "waiting / pending" states only ------------------------------
+  --color-accent: #e3611c;
+  --color-accent-100: #ffeee5;
+  --color-accent-200: #ffdac7;
+  --color-accent-300: #ffc3a3;
+  --color-accent-400: #ffa97b;  // palette peach
+  --color-accent-500: #f38449;
+  --color-accent-600: #e3611c;
+  --color-accent-700: #a74c1b;
+  --color-accent-800: #753615;
+  --color-accent-900: #49220e;
 
-  // -- sage: the secondary voice (selected, approved, success) -------------
-  --color-accent-2: #7a8a5e;
-  --color-accent-2-100: #f0fae1;
-  --color-accent-2-200: #e1eecc;
-  --color-accent-2-300: #ccdbb2;
-  --color-accent-2-400: #aebf92;
-  --color-accent-2-500: #8fa073;
-  --color-accent-2-600: #728157;
-  --color-accent-2-700: #56633f;
-  --color-accent-2-800: #3d472b;
-  --color-accent-2-900: #272e1b;
+  // -- leaf green: the secondary voice (selected, approved, success) --------
+  --color-accent-2: #377016;
+  --color-accent-2-100: #ecfde3;
+  --color-accent-2-200: #dafac7;
+  --color-accent-2-300: #bef59e;
+  --color-accent-2-400: #9fed72; // palette green
+  --color-accent-2-500: #7fe147;
+  --color-accent-2-600: #59b422;
+  --color-accent-2-700: #377016;
+  --color-accent-2-800: #28500f;
+  --color-accent-2-900: #18330a;
 
-  // -- neutrals ------------------------------------------------------------
-  --color-neutral-100: #f9f4ed;
-  --color-neutral-200: #eee7db;
-  --color-neutral-300: #dcd3c4;
-  --color-neutral-400: #c0b6a5;
-  --color-neutral-500: #a19786;
-  --color-neutral-600: #82796a;
-  --color-neutral-700: #645c50;
-  --color-neutral-800: #474238;
-  --color-neutral-900: #2e2b25;
+  // -- neutrals (the cream hue, desaturated) -------------------------------
+  --color-neutral-100: #fbf5ef;
+  --color-neutral-200: #f1e6da;
+  --color-neutral-300: #e0cfbe;
+  --color-neutral-400: #c6b09a;
+  --color-neutral-500: #ac9177;
+  --color-neutral-600: #8c735a;
+  --color-neutral-700: #6c5947;
+  --color-neutral-800: #493d31;
+  --color-neutral-900: #2c241c;
 
   // -- borders -------------------------------------------------------------
-  --border-input: #e5d6c4;
-  --border-dashed: #ecd9c6;
+  --border-input: #f5dbad;
+  --border-dashed: #f9e9cd;
 
   // -- type ----------------------------------------------------------------
   --font-heading: 'Caprasimo', system-ui, sans-serif;   // titles and numerals
   --font-body: 'Figtree', system-ui, sans-serif;        // UI and body
   --font-hand: 'Caveat', cursive;                       // storybook asides only
+  // The one script line: the home hero's name plate. Not a second body or
+  // heading face — anything else keeps Caprasimo.
+  --font-script: 'Dancing Script', 'Caveat', cursive;
 
   // -- space ---------------------------------------------------------------
   --space-1: 4.4px;
@@ -83,8 +100,18 @@
   --radius-pill: 999px;  // buttons, inputs, chips
   --radius-phone: 46px;  // phone frames
 
+  // -- the notch, the home bar and the rounded corners ---------------------
+  // index.html asks for `viewport-fit=cover`, so the page runs under the
+  // phone's own furniture. These are what every screen pads itself by so a
+  // button is never under the home indicator or behind a camera cut-out.
+  // They are 0 everywhere that has none of it.
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
   // -- elevation -----------------------------------------------------------
-  --shadow-sm: 0 1px 2px color-mix(in srgb, #2e2b25 14%, transparent);
-  --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
-  --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 22%, transparent);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2c241c 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2c241c 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2c241c 22%, transparent);
 }

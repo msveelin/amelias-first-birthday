@@ -1,0 +1,114 @@
+<article class="gal">
+  @if (!open()) {
+    <!-- W4: the name check -->
+    <olb-guest-header
+      [chapter]="t().keepsakes.galleryChapter"
+      [heading]="t().keepsakes.galleryTitle" />
+
+    <section class="gate">
+      <div class="gate__peek" aria-hidden="true"></div>
+
+      <h2 class="gate__title">{{ t().keepsakes.galleryGateTitle }}</h2>
+      <p class="gate__body">{{ t().keepsakes.galleryGateBody }}</p>
+
+      <div class="field">
+        <label class="field__label" for="gal-name">{{ t().keepsakes.yourName }}</label>
+        <input
+          id="gal-name"
+          class="field__input"
+          type="text"
+          autocomplete="name"
+          maxlength="80"
+          [placeholder]="t().keepsakes.namePlaceholder"
+          [ngModel]="typed()"
+          (ngModelChange)="typed.set($event)"
+          (keyup.enter)="enter()" />
+      </div>
+
+      <button
+        type="button"
+        class="btn btn--primary btn--block"
+        [disabled]="!canOpen()"
+        (click)="enter()">
+        {{ checking() ? t().keepsakes.loading : t().keepsakes.openGallery }}
+      </button>
+
+      @if (gateError()) {
+        <p class="gate__error">{{ gateError() }}</p>
+      }
+    </section>
+  } @else {
+    <!-- W5: the grid -->
+    <olb-guest-header
+      [chapter]="t().keepsakes.galleryChapter"
+      [heading]="t().keepsakes.galleryTitle"
+      [subtitle]="greeting()" />
+
+    <div class="gal__chips">
+      @for (chip of albums; track chip) {
+        <button
+          type="button"
+          class="chip"
+          [class.chip--on]="album() === chip"
+          (click)="pick(chip)">
+          {{ albumLabel(chip) }}
+        </button>
+      }
+      <button type="button" class="linkbtn gal__leave" (click)="leave()">
+        {{ t().keepsakes.notYou }}
+      </button>
+    </div>
+
+    <section class="gal__grid">
+      @if (loading()) {
+        <p class="gal__note">{{ t().keepsakes.loading }}</p>
+      } @else if (photos().length === 0) {
+        <p class="gal__note">{{ t().keepsakes.galleryEmpty }}</p>
+      }
+
+      @for (photo of photos(); track photo.id; let i = $index) {
+        <a
+          class="tile"
+          [class.tile--round]="i % 4 === 1"
+          [class.tile--leaf]="i % 4 === 3"
+          [href]="photo.photo_url"
+          target="_blank"
+          rel="noopener">
+          <img
+            class="tile__img"
+            [src]="photo.thumbnail_url || photo.photo_url"
+            [alt]="photo.caption || photo.author_name"
+            loading="lazy" />
+        </a>
+      }
+    </section>
+
+    <div class="gal__foot">
+      @if (uploadError()) {
+        <p class="gal__error">{{ uploadError() }}</p>
+      }
+      @if (waitingLine()) {
+        <p class="gal__waiting">
+          <span class="gal__dot" aria-hidden="true"></span>{{ waitingLine() }}
+        </p>
+      }
+      <button
+        type="button"
+        class="btn btn--primary btn--block"
+        [disabled]="uploading()"
+        (click)="addPhotos()">
+        {{ uploading() ? t().keepsakes.sending : t().keepsakes.addPhotos }}
+      </button>
+    </div>
+  }
+
+  <input
+    #picker
+    class="gal__picker"
+    type="file"
+    accept="image/*"
+    multiple
+    tabindex="-1"
+    aria-hidden="true"
+    (change)="onPicked($event)" />
+</article>

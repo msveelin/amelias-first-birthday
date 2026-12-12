@@ -1,4 +1,5 @@
 @use '../../../../styles/motifs' as m;
+@use '../../../../styles/breakpoints' as bp;
 
 // T2 — half strawberry, half gingham, as the design draws it.
 //
@@ -96,7 +97,7 @@
 
 // -- the scoreboard -------------------------------------------------------
 .tvch__board {
-  @include m.gingham(clamp(28px, 3.9vw, 74px), var(--strawberry-pink), rgba(200, 67, 79, 0.14));
+  @include m.gingham(clamp(28px, 3.9vw, 74px), var(--strawberry-pink), rgba(224, 0, 0, 0.12));
   padding: clamp(24px, 4vw, 80px) clamp(22px, 4.4vw, 84px);
   display: flex;
   flex-direction: column;
@@ -151,7 +152,7 @@
 }
 
 // A TV turned portrait, or a narrow window.
-@media (max-width: 760px) {
+@include bp.down(bp.$md) {
   .tvch {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;

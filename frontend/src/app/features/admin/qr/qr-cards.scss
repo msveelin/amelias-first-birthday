@@ -32,7 +32,7 @@
   gap: 6px;
   text-align: center;
   // A dashed outline is the cutting line, and it prints.
-  outline: 2px dashed rgba(125, 34, 43, 0.35);
+  outline: 2px dashed rgba(143, 0, 0, 0.35);
   outline-offset: 6px;
 }
 
@@ -83,7 +83,7 @@
 
   .qrcard {
     break-inside: avoid;
-    outline-color: #999;
+    outline-color: var(--color-neutral-500);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

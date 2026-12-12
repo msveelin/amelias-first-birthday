@@ -1,7 +1,11 @@
+@use '../../../styles/breakpoints' as bp;
+
 .schedule {
-  min-height: 100vh;
+  // dvh, not vh: on a phone `100vh` is the height the page would have if the
+  // address bar were hidden, which it is not when the page first opens.
+  min-height: 100dvh;
   background: var(--color-bg);
-  padding-bottom: 40px;
+  padding-bottom: calc(40px + var(--safe-bottom));
 }
 
 .schedule__list {
@@ -41,7 +45,7 @@
 .sline__stem {
   width: 2px;
   height: 18px;
-  background: #ecd2c8;
+  background: var(--strawberry-pink-deep);
 }
 
 .sline__dot {
@@ -56,7 +60,7 @@
 .sline__tail {
   width: 2px;
   flex: 1;
-  background: #ecd2c8;
+  background: var(--strawberry-pink-deep);
 }
 
 // The connector should not run past the last dot into empty space.
@@ -76,4 +80,41 @@
 .sline__desc {
   font: 500 14px/1.4 var(--font-body);
   color: var(--color-neutral-700);
+}
+
+
+// ===========================================================================
+// A tablet and up
+//
+// One column still — a timeline read top to bottom is the point — but a wider
+// one, with the times given room to be read from further away.
+// ===========================================================================
+@include bp.up(bp.$md) {
+  .schedule__list {
+    max-width: 760px;
+    @include bp.gutter;
+    padding-top: 18px;
+  }
+
+  .sline {
+    grid-template-columns: 96px 22px 1fr;
+    gap: 0 18px;
+  }
+
+  .sline__time {
+    font-size: 24px;
+    padding-top: 18px;
+  }
+
+  .sline__stem { height: 22px; }
+
+  .sline__dot {
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 0 0 5px var(--strawberry-pink);
+  }
+
+  .sline__body { padding: 16px 0 20px; }
+  .sline__title { font-size: 19px; }
+  .sline__desc { font-size: 15.5px; }
 }

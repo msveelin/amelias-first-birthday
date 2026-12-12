@@ -1,41 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { ARCADE_GAMES } from '../../../core/games/catalog';
 import { I18n } from '../../../core/i18n/i18n';
-
-type GameType = 'party' | 'solo' | 'hunt' | 'group';
-
-interface ArcadeGame {
-  /** Not translated: a game's name is its name. */
-  readonly name: string;
-  readonly type: GameType;
-  /** Where a guest's own phone goes. Empty for the three the host runs. */
-  readonly path: string;
-  readonly built: boolean;
-}
-
-/**
- * The seven games, in the design's order.
- *
- * Three of them are the host's: Nappy Dash, Charades and Guess That Song are
- * run from a laptop on the TV, and a guest tapping one of those rows would
- * land on a screen that is not theirs. The design gives all seven equal
- * weight in the list, which is right — they are all at the party — so they
- * stay listed, and the row says who runs it instead of pretending to open.
- *
- * Charades and Guess That Song do have a guest screen, but only for the one
- * phone the host has handed the round to: it is reached from the host's
- * screen or a QR card, not by browsing. So those rows say the same thing.
- */
-const GAMES: ArcadeGame[] = [
-  { name: 'Nappy Dash', type: 'party', path: '', built: true },
-  { name: 'Strawberry Charades', type: 'party', path: '', built: true },
-  { name: 'Guess That Song', type: 'party', path: '', built: true },
-  { name: 'Berry Match', type: 'solo', path: '/arcade/berry-match', built: true },
-  { name: 'Berry Dino Run', type: 'solo', path: '/arcade/dino-run', built: true },
-  { name: 'Photo Scavenger Hunt', type: 'hunt', path: '/arcade/photo-hunt', built: false },
-  { name: 'Berry Heads Up', type: 'group', path: '/arcade/heads-up', built: false },
-];
+import { IconComponent } from '../../../shared/icon/icon';
 
 /**
  * Screen A1 — the arcade's front door.
@@ -46,7 +14,7 @@ const GAMES: ArcadeGame[] = [
  */
 @Component({
   selector: 'olb-arcade-home',
-  imports: [RouterLink],
+  imports: [RouterLink, IconComponent],
   templateUrl: './arcade-home.html',
   styleUrl: './arcade-home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,7 +26,7 @@ export class ArcadeHome {
   protected readonly lang = this.i18n.lang;
 
   protected readonly rows = computed(() =>
-    GAMES.map((game, position) => ({
+    ARCADE_GAMES.map((game, position) => ({
       ...game,
       blurb: this.t().arcade.blurbs[position] ?? '',
       typeLabel: this.t().arcade.types[game.type],

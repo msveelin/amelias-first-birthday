@@ -12,13 +12,17 @@
   font-family: var(--font-body);
 }
 
+// index.html asks for `viewport-fit=cover`, so this dark screen runs under
+// the notch and the home indicator. Everything a thumb has to reach, or an
+// eye has to read, is inset past both.
 .pch__top {
   flex: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px 0;
+  padding: calc(16px + var(--safe-top)) calc(20px + var(--safe-right)) 0
+           calc(20px + var(--safe-left));
 }
 
 .pch__team {
@@ -101,7 +105,8 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 0 24px 32px;
+  padding: 0 calc(24px + var(--safe-right)) calc(32px + var(--safe-bottom))
+           calc(24px + var(--safe-left));
 }
 
 .pch__clockbar {

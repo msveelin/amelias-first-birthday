@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 // H1 — the controls, and the leaderboard beside them.
 .nd {
   display: grid;
@@ -80,8 +82,11 @@
 }
 
 // Figtree, not Caprasimo: tabular numerals so the digits stop dancing.
+// 130px is `00:00.0` at about 430px wide, which is wider than a phone — the
+// clock is the one thing on this screen that must always be readable whole,
+// so it takes whatever width there is and no more.
 .nd__digits {
-  font: 700 130px/1 var(--font-body);
+  font: 700 clamp(48px, 13vw, 130px)/1 var(--font-body);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
 }
@@ -115,14 +120,17 @@
 
 .nd__buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: auto;
 }
 
+// Four controls in a row is four unreadable circles on a phone. Each keeps a
+// width it can hold its own label at, and the row wraps when they do not fit.
 .nd__buttons .btn {
-  flex: 1;
-  padding: 22px 0;
-  font-size: 18px;
+  flex: 1 1 130px;
+  padding: clamp(16px, 2.4vw, 22px) 10px;
+  font-size: clamp(16px, 1.5vw, 18px);
 }
 
 .nd__start {
@@ -215,12 +223,31 @@
 }
 
 // A smaller laptop: the board goes under the clock rather than squeezing it.
-@media (max-width: 1100px) {
+@include bp.down(bp.$lg) {
   .nd {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .nd__digits {
-    font-size: 96px;
+// On a phone the register row is a field and a button that will not share a
+// line, and the clock's name and status badge will not either.
+@include bp.down(bp.$sm) {
+  .nd__register {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 18px;
   }
+
+  .nd__clock { padding: 20px; }
+
+  .nd__who {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .nd__name-big { font-size: 32px; }
+
+  .nd__board { padding: 18px; }
 }

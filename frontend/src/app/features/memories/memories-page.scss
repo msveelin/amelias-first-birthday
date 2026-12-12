@@ -1,0 +1,90 @@
+// W3 — the memory timeline: an age pill, a date, a photo card and a
+// handwritten caption, oldest first.
+.mem {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.mem__list {
+  flex: 1;
+  padding: 6px 20px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mem__empty {
+  margin: 20px 4px;
+  text-align: center;
+  font: 500 13.5px/1.5 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.moment {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moment__when {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.moment__age {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--strawberry);
+  color: #fff;
+  font: 700 12px var(--font-body);
+}
+
+.moment__date {
+  font: 500 13px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.moment__card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 10px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+// The photo keeps its shape rather than a fixed height: these are family
+// photographs and some of them are portraits.
+.moment__art {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: repeating-linear-gradient(45deg, #eadccc 0 8px, #e2d2c0 8px 16px);
+}
+
+.moment__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.moment__body {
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.moment__title {
+  font: 400 19px var(--font-heading);
+}
+
+.moment__caption {
+  font: 600 17px/1.2 var(--font-hand);
+  color: var(--color-neutral-700);
+}

@@ -1,0 +1,40 @@
+<article class="mem">
+  <olb-guest-header
+    [chapter]="t().keepsakes.memoriesChapter"
+    [heading]="t().keepsakes.memoriesTitle" />
+
+  <section class="mem__list">
+    @if (loaded() && moments().length === 0) {
+      <p class="mem__empty">{{ t().keepsakes.memoriesEmpty }}</p>
+    }
+
+    @for (moment of moments(); track moment.id) {
+      <div class="moment">
+        <div class="moment__when">
+          <span class="moment__age">{{ moment.age }}</span>
+          <span class="moment__date">{{ moment.when }}</span>
+        </div>
+
+        <div class="moment__card">
+          <div class="moment__art">
+            @if (moment.photo) {
+              <img
+                class="moment__img"
+                [src]="moment.photo"
+                [attr.width]="moment.width || null"
+                [attr.height]="moment.height || null"
+                [alt]="moment.title"
+                loading="lazy" />
+            }
+          </div>
+          <div class="moment__body">
+            <span class="moment__title">{{ moment.title }}</span>
+            @if (moment.caption) {
+              <span class="moment__caption">{{ moment.caption }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </section>
+</article>

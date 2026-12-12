@@ -1,0 +1,70 @@
+<article class="wsh">
+  <olb-guest-header
+    [chapter]="t().keepsakes.wishesChapter"
+    [heading]="t().keepsakes.wishesTitle" />
+
+  <section class="wsh__body">
+    @if (sent()) {
+      <!-- the design's sage confirmation card -->
+      <div class="wsent">
+        <div class="wsent__art" aria-hidden="true"></div>
+        <div class="wsent__words">
+          <span class="wsent__title">{{ t().keepsakes.wishSent }}</span>
+          <span class="wsent__body">{{ t().keepsakes.wishSentBody }}</span>
+        </div>
+      </div>
+    } @else {
+      <div class="card wsh__form">
+        <input
+          class="field__input"
+          type="text"
+          autocomplete="name"
+          maxlength="80"
+          [attr.aria-label]="t().keepsakes.yourName"
+          [placeholder]="t().keepsakes.yourName"
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event)" />
+
+        <input
+          class="field__input"
+          type="text"
+          maxlength="160"
+          [attr.aria-label]="t().keepsakes.wishesTitle"
+          [placeholder]="t().keepsakes.wishPlaceholder"
+          [ngModel]="message()"
+          (ngModelChange)="message.set($event)"
+          (keyup.enter)="send()" />
+
+        <button
+          type="button"
+          class="btn btn--primary btn--block"
+          [disabled]="!canSend()"
+          (click)="send()">
+          {{ sending() ? t().keepsakes.loading : t().keepsakes.sendWish }}
+        </button>
+
+        @if (error()) {
+          <span class="field__error">{{ error() }}</span>
+        }
+      </div>
+    }
+
+    <span class="wsh__wall">{{ t().keepsakes.theWall }}</span>
+
+    @if (loaded() && wishes().length === 0) {
+      <p class="wsh__empty">{{ t().keepsakes.wishesEmpty }}</p>
+    }
+
+    <div class="wsh__grid">
+      @for (wish of wishes(); track wish.id; let i = $index) {
+        <div
+          class="wcard"
+          [class.wcard--pink]="pinkAt(i)"
+          [style.transform]="'rotate(' + tiltFor(i) + 'deg)'">
+          <span class="wcard__msg">{{ wish.message }}</span>
+          <span class="wcard__by">{{ wish.author_name }}</span>
+        </div>
+      }
+    </div>
+  </section>
+</article>

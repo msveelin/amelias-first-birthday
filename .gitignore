@@ -26,3 +26,12 @@ Thumbs.db
 .agents/
 .claude/skills/
 skills-lock.json
+
+# Windows device-name artifacts.
+#
+# A mistyped `> nul` on Windows creates a FILE called nul instead of writing
+# to the null device, and these are compiled CSS that landed that way. They
+# are ignored rather than committed because `nul` is a reserved device name:
+# a repository containing one cannot be cloned on Windows at all.
+nul
+nul.map

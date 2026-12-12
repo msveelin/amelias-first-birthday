@@ -1,0 +1,67 @@
+<section class="apv">
+  <header class="page-head">
+    <div>
+      <span class="page-head__kicker">{{ t().approvals.kicker }}</span>
+      <h1>{{ t().approvals.title }}</h1>
+    </div>
+
+    <div class="page-head__tools">
+      @for (pill of pills(); track pill.key) {
+        <button
+          type="button"
+          class="apv__pill"
+          [class.apv__pill--on]="kind() === pill.key"
+          [attr.aria-pressed]="kind() === pill.key"
+          (click)="show(pill.key)">
+          {{ pill.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="apv__bar">
+    <button type="button" class="linkbtn" (click)="toggleRejected()">
+      {{ showingRejected() ? t().approvals.showWaiting : t().approvals.showRejected }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="apv__error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="apv__empty">{{ t().admin.loading }}</p>
+  } @else if (items().length === 0) {
+    <p class="apv__empty">{{ t().approvals.queueClear }}</p>
+  }
+
+  @for (item of items(); track item.kind + ':' + item.id) {
+    <article class="qrow">
+      <span class="qrow__kind">{{ kindLabel(item.kind) }}</span>
+
+      @if (item.thumbnail_url) {
+        <img class="qrow__thumb" [src]="item.thumbnail_url" alt="" />
+      }
+
+      <div class="qrow__body">
+        <span class="qrow__line">{{ item.line }}</span>
+        <span class="qrow__by">{{ item.author_name }}</span>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn--sage qrow__act"
+        [disabled]="isBusy(item)"
+        (click)="decide(item, 'approve')">
+        {{ t().approvals.approve }}
+      </button>
+      <button
+        type="button"
+        class="btn btn--outline qrow__act"
+        [disabled]="isBusy(item)"
+        (click)="decide(item, 'reject')">
+        {{ t().approvals.reject }}
+      </button>
+    </article>
+  }
+</section>

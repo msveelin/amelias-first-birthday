@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 // H2 — the design's 340px sidebar beside the performance panel.
 .ch {
   display: grid;
@@ -161,7 +163,7 @@
 
 .ch__clock {
   flex: none;
-  font: 400 90px/1 var(--font-heading);
+  font: 400 clamp(44px, 9vw, 90px)/1 var(--font-heading);
   color: var(--strawberry-accent);
   font-variant-numeric: tabular-nums;
 }
@@ -241,12 +243,8 @@
 }
 
 // A smaller laptop: the sidebar goes above rather than squeezing the panel.
-@media (max-width: 1100px) {
+@include bp.down(bp.$lg) {
   .ch {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ch__clock {
-    font-size: 64px;
   }
 }

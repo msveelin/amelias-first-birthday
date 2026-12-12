@@ -5,6 +5,12 @@ from django.contrib import admin
 from django.urls import include, path
 
 from apps.events.urls import event_urlpatterns, qr_urlpatterns, schedule_urlpatterns
+from apps.guestbook.approvals_views import ApprovalDecision, Approvals
+from apps.guestbook.urls import (
+    guestbook_urlpatterns,
+    prediction_urlpatterns,
+    wish_urlpatterns,
+)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -14,6 +20,13 @@ urlpatterns = [
     path("api/qr/", include(qr_urlpatterns)),
     path("api/guests/", include("apps.guests.urls")),
     path("api/games/", include("apps.games.urls")),
+    path("api/memories/", include("apps.memories.urls")),
+    path("api/gallery/", include("apps.gallery.urls")),
+    path("api/guestbook/", include(guestbook_urlpatterns)),
+    path("api/wishes/", include(wish_urlpatterns)),
+    path("api/predictions/", include(prediction_urlpatterns)),
+    path("api/approvals/", Approvals.as_view(), name="approvals"),
+    path("api/approvals/<str:kind>/<int:pk>/", ApprovalDecision.as_view(), name="approval-decision"),
 ]
 
 if settings.DEBUG:

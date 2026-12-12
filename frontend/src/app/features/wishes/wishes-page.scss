@@ -1,0 +1,99 @@
+// W8 — the wishing wall: a form (or the sage card once sent), then a
+// two-column wall of tilted notes.
+.wsh {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.wsh__body {
+  flex: 1;
+  padding: 6px 20px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wsh__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// -- the confirmation ----------------------------------------------------
+.wsent {
+  background: var(--color-accent-2-200);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.wsent__art {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(45deg, #e4ead9 0 6px, #cfdabd 6px 12px);
+}
+
+.wsent__words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wsent__title {
+  font: 400 18px var(--font-heading);
+  color: var(--color-accent-2-900);
+}
+
+.wsent__body {
+  font: 500 13.5px/1.4 var(--font-body);
+  color: var(--color-accent-2-800);
+}
+
+// -- the wall ------------------------------------------------------------
+.wsh__wall {
+  padding: 6px 4px 0;
+  font: 700 20px var(--font-hand);
+  color: var(--strawberry-deep);
+}
+
+.wsh__empty {
+  margin: 0 4px;
+  font: 500 13.5px/1.5 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.wsh__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.wcard {
+  background: #fff;
+  border-radius: 24px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wcard--pink { background: var(--strawberry-pink); }
+
+.wcard__msg {
+  font: 600 18px/1.2 var(--font-hand);
+  overflow-wrap: anywhere;
+}
+
+.wcard__by {
+  font: 700 11.5px var(--font-body);
+  color: var(--color-neutral-700);
+  overflow-wrap: anywhere;
+}

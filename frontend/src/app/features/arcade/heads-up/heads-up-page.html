@@ -1,0 +1,235 @@
+@if (screen() === 'setup') {
+  <!-- A4: set up a round -->
+  <article class="hu">
+    <header class="hu__bar">
+      <a class="hu__back" routerLink="/arcade">&#8249; {{ t().arcade.exit }}</a>
+      <div class="langswitch" role="group" aria-label="Language">
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'en'"
+          (click)="toggleLang()">EN</button>
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'sw'"
+          (click)="toggleLang()">SW</button>
+      </div>
+    </header>
+
+    <div class="hu__body">
+      <div class="hu__title">
+        <span class="hu__kicker">{{ t().headsUp.kicker }}</span>
+        <h1 class="hu__h1">{{ t().headsUp.title }}</h1>
+      </div>
+
+      <section class="hu__group">
+        <span class="hu__label">{{ t().headsUp.category }}</span>
+        <div class="hu__chips">
+          @for (chip of categories(); track chip.code) {
+            <button
+              type="button"
+              class="chip"
+              [class.chip--on]="category() === chip.code"
+              [disabled]="chip.empty"
+              [attr.title]="chip.empty ? t().headsUp.emptyCategory : null"
+              (click)="pickCategory(chip.code)">
+              {{ chip.label }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="hu__group">
+        <span class="hu__label">{{ t().headsUp.level }}</span>
+        <div class="segments">
+          @for (level of levels; track level) {
+            <button
+              type="button"
+              class="segments__opt"
+              [class.segments__opt--on]="difficulty() === level"
+              (click)="pickDifficulty(level)">
+              {{ levelLabel(level) }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="hu__group">
+        <span class="hu__label">{{ t().headsUp.round }}</span>
+        <div class="segments">
+          @for (length of lengths(); track length) {
+            <button
+              type="button"
+              class="segments__opt"
+              [class.segments__opt--on]="seconds() === length"
+              (click)="pickSeconds(length)">
+              {{ t().headsUp.seconds.replace('{n}', '' + length) }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- the design's tilt legend -->
+      <div class="hu__legend">
+        <span>
+          <b class="hu__down">{{ t().headsUp.tiltDown }}</b><br />{{ t().headsUp.tiltDownWhat }}
+        </span>
+        <span>
+          <b class="hu__up">{{ t().headsUp.tiltUp }}</b><br />{{ t().headsUp.tiltUpWhat }}
+        </span>
+      </div>
+
+      @if (dealError()) {
+        <p class="field__error hu__error">{{ dealError() }}</p>
+      }
+
+      <button
+        type="button"
+        class="btn btn--primary btn--block"
+        [disabled]="dealing() || !rule()"
+        (click)="startWithMotion()">
+        {{ dealing() ? t().headsUp.loading : t().headsUp.allowAndStart }}
+      </button>
+
+      <!--
+        Not a fallback that appears when motion fails: the tilt direction has
+        never been checked on a real phone, so the buttons are offered up
+        front as the path this game is known to work on.
+      -->
+      <button
+        type="button"
+        class="linkbtn hu__buttons-start"
+        [disabled]="dealing() || !rule()"
+        (click)="startWithButtons()">
+        {{ t().headsUp.startWithButtons }}
+      </button>
+
+      <span class="hu__note">{{ t().headsUp.noSensor }}</span>
+    </div>
+  </article>
+}
+
+@if (screen() === 'playing') {
+  <!-- A5: playing. Full strawberry, the word as large as it will go. -->
+  <article class="hup">
+    <header class="hup__top">
+      <span class="hup__where">{{ heading() }}</span>
+      <span class="hup__clock">{{ clock() }}</span>
+      <span class="hup__score">{{ t().arcade.score }} {{ correct() - passed() }}</span>
+    </header>
+
+    <div class="hup__stage">
+      @if (phase() === 'ready') {
+        <span class="hup__ready">{{ t().headsUp.getReady }}</span>
+        <span class="hup__count">{{ readySeconds() }}</span>
+      } @else {
+        <span class="hup__word">{{ lang() === 'sw' && word()?.text_sw ? word()!.text_sw : word()?.text_en }}</span>
+      }
+    </div>
+
+    <footer class="hup__foot">
+      <button type="button" class="hup__btn" (click)="answer('passed')">
+        {{ t().headsUp.pass }}
+      </button>
+      <button type="button" class="linkbtn hup__end" (click)="endRound()">
+        {{ t().headsUp.stop }}
+      </button>
+      <button type="button" class="hup__btn hup__btn--got" (click)="answer('correct')">
+        {{ t().headsUp.gotIt }}
+      </button>
+    </footer>
+
+    <!-- Shown only in portrait; the game wants the phone sideways. -->
+    <p class="hup__turn">{{ t().headsUp.turnSideways }}</p>
+  </article>
+}
+
+@if (screen() === 'over') {
+  <!-- the results sheet -->
+  <article class="hur">
+    @if (showingBoard()) {
+      <h2 class="hur__title">{{ t().headsUp.leaderboard }}</h2>
+      @if (board().length === 0) {
+        <p class="hur__tally">{{ t().headsUp.noRounds }}</p>
+      } @else {
+        <ol class="hurboard">
+          @for (row of board(); track row.score_id) {
+            <li class="hurboard__row">
+              <span class="hurboard__rank">{{ row.rank }}</span>
+              <span class="hurboard__name">{{ row.player_name }}</span>
+              <span class="hurboard__score">{{ row.score }}</span>
+            </li>
+          }
+        </ol>
+      }
+      <div class="hur__buttons">
+        <button type="button" class="btn btn--primary" (click)="hideBoard()">
+          {{ t().headsUp.backToSetup }}
+        </button>
+        <a class="btn btn--outline" routerLink="/arcade">{{ t().arcade.backToArcade }}</a>
+      </div>
+    } @else {
+      <div class="hur__head">
+        <span class="hur__up">{{ resultTitle() }}</span>
+        <span class="hur__score">{{ score() }}</span>
+        <span class="hur__tally">{{ tallyLine() }}</span>
+      </div>
+
+      <div class="hur__lists">
+        <div class="hurlist hurlist--got">
+          <span class="hurlist__head">{{ t().headsUp.gotItList }}</span>
+          @for (word of got(); track word.id) {
+            <span class="hurlist__word">{{ lang() === 'sw' && word.text_sw ? word.text_sw : word.text_en }}</span>
+          }
+        </div>
+        <div class="hurlist hurlist--passed">
+          <span class="hurlist__head">{{ t().headsUp.passedList }}</span>
+          @for (word of missed(); track word.id) {
+            <span class="hurlist__word">{{ lang() === 'sw' && word.text_sw ? word.text_sw : word.text_en }}</span>
+          }
+        </div>
+      </div>
+
+      @if (asking()) {
+        <div class="field hur__field">
+          <label class="field__label" for="hu-name">{{ t().headsUp.yourName }}</label>
+          <input
+            id="hu-name"
+            class="field__input"
+            type="text"
+            autocomplete="name"
+            maxlength="80"
+            [ngModel]="playerName()"
+            (ngModelChange)="playerName.set($event)" />
+          @if (saveError()) {
+            <span class="field__error">{{ saveError() }}</span>
+          }
+        </div>
+        <button
+          type="button"
+          class="btn btn--primary btn--block"
+          [disabled]="!canSave()"
+          (click)="save()">
+          {{ t().headsUp.save }}
+        </button>
+      } @else if (saved()) {
+        <span class="hur__saved">
+          {{ savedLine() }}
+          <button type="button" class="linkbtn" (click)="changeName()">
+            {{ t().headsUp.notYou }}
+          </button>
+        </span>
+      }
+
+      <div class="hur__buttons hur__buttons--stack">
+        <button type="button" class="btn btn--primary btn--block" (click)="again()">
+          {{ t().headsUp.nextPlayer }}
+        </button>
+        <button type="button" class="btn btn--outline btn--block" (click)="showBoard()">
+          {{ t().headsUp.leaderboard }}
+        </button>
+      </div>
+    }
+  </article>
+}

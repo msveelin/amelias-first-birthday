@@ -7,7 +7,7 @@
 /// Gingham: two half-stop gradients crossed over a pink ground.
 /// $size grows to 40–60px on large screens. The TV displays pass their own
 /// ground and a fainter ink, so the motif stays one definition.
-@mixin gingham($size: 30px, $ground: var(--strawberry-pink), $ink: rgba(200, 67, 79, 0.24)) {
+@mixin gingham($size: 30px, $ground: var(--strawberry-pink), $ink: rgba(224, 0, 0, 0.16)) {
   background-color: #{$ground};
   background-image:
     linear-gradient(90deg, #{$ink} 50%, transparent 50%),
@@ -28,8 +28,16 @@
 }
 
 /// The arched window the hero illustration sits in.
+///
+/// The top is a half-round, so its radius is half the window's width and the
+/// two have to move together — a fixed 120px radius on a window that grew to
+/// 340px is a flat-topped box, not an arch. The caller sets `--arch-w`; this
+/// takes both the width and the arch from it.
 @mixin arched-window($border: 8px) {
-  border-radius: 120px 120px var(--radius-lg) var(--radius-lg);
+  width: var(--arch-w);
+  max-width: 100%;
+  border-radius: calc(var(--arch-w) / 2) calc(var(--arch-w) / 2)
+                 var(--radius-lg) var(--radius-lg);
   border: #{$border} solid var(--color-card);
   box-sizing: border-box;
 }
@@ -47,12 +55,12 @@
 
 /// The striped placeholder standing in for art that is not licensed yet
 /// (NFR-7). Replace each one with real artwork before the party.
-@mixin art-placeholder($a: #eadccc, $b: #e2d2c0) {
+@mixin art-placeholder($a: #f5e2c0, $b: #ead2a8) {
   background: repeating-linear-gradient(45deg, #{$a} 0 8px, #{$b} 8px 16px);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   font: 11px ui-monospace, Menlo, monospace;
-  color: #7a6a5e;
+  color: var(--color-neutral-600);
 }

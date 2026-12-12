@@ -16,7 +16,7 @@ const GAMES = [
   { name: 'Nappy Dash', slug: 'nappy-dash', built: true, phone: false },
   { name: 'Charades', slug: 'charades', built: true, phone: true },
   { name: 'Guess That Song', slug: 'guess-that-song', built: true, phone: true },
-  { name: 'Photo hunt', slug: 'photo-hunt', built: false, phone: false },
+  { name: 'Photo hunt', slug: 'photo-hunt', built: true, phone: false },
 ];
 
 /**

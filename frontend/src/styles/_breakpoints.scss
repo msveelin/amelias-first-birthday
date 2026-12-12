@@ -1,0 +1,74 @@
+// ===========================================================================
+// Breakpoints — one scale for the whole site (NFR-2).
+//
+// Before this file every screen invented its own numbers: 760 here, 900 and
+// 1100 and 1240 there. A guest's phone, a host's laptop and the party TV are
+// all one design system, so they share one ladder:
+//
+//   sm   480  a large phone, and the point a phone column stops being one
+//   md   768  tablet held upright
+//   lg  1024  tablet turned sideways, and the smallest laptop
+//   xl  1280  a laptop screen
+//   xxl 1600  a desk monitor and the TV
+//
+// `short` is the one that is not a width at all: a phone turned sideways has
+// plenty of room across and almost none down, and every full-height screen
+// here (the two arcade games above all) has to be told about it.
+// ===========================================================================
+
+$sm: 480px;
+$md: 768px;
+$lg: 1024px;
+$xl: 1280px;
+$xxl: 1600px;
+
+/// From this width up.
+@mixin up($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+/// Below this width. Half a pixel under, so `up` and `down` never both match.
+@mixin down($bp) {
+  @media (max-width: $bp - 0.02px) { @content; }
+}
+
+/// Between two steps, the lower one included.
+@mixin between($from, $to) {
+  @media (min-width: $from) and (max-width: $to - 0.02px) { @content; }
+}
+
+/// A phone lying on its side: wide enough, but only a few hundred pixels tall.
+/// Anything that fills the viewport has to earn its height here.
+@mixin short {
+  @media (max-height: 560px) and (orientation: landscape) { @content; }
+}
+
+/// Which way the device is being held. Heads Up is played sideways with the
+/// phone on someone's forehead, so for that screen portrait is the thing to
+/// warn about rather than the thing to lay out for.
+@mixin portrait {
+  @media (orientation: portrait) { @content; }
+}
+
+@mixin landscape {
+  @media (orientation: landscape) { @content; }
+}
+
+/// A finger rather than a pointer. Used for hit areas, not for layout: a
+/// touchscreen laptop is still a laptop.
+@mixin touch {
+  @media (hover: none) and (pointer: coarse) { @content; }
+}
+
+/// The page gutter, which grows with the screen.
+@mixin gutter($prop: padding-inline) {
+  #{$prop}: clamp(16px, 4vw, 40px);
+}
+
+/// A centred column of at most $max, with the page gutter either side.
+@mixin container($max: $xl) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  @include gutter;
+}

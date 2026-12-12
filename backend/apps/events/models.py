@@ -7,7 +7,7 @@ from here, so the date is changed in one place rather than in the Angular
 source.
 
 Why two columns for the date line instead of formatting a timestamp: East
-African Swahili counts hours from dawn, so 10:00 am reads "saa nne asubuhi",
+African Swahili counts hours from dawn, so 1:00 pm reads "saa saba mchana",
 which no date formatter will produce. Phrasing that an admin can edit is
 simpler and safer than a locale rule nobody will maintain.
 """
@@ -61,10 +61,10 @@ class Event(models.Model):
 
         return {
             "child_name": "Amelia",
-            "starts_at": parse_datetime("2026-12-13T10:00:00+03:00"),
+            "starts_at": parse_datetime("2026-12-12T13:00:00+03:00"),
             "city": "Arusha",
-            "date_line_en": "Sunday 13 December · 10:00 am · Arusha",
-            "date_line_sw": "Jumapili 13 Desemba · Saa 4:00 asubuhi · Arusha",
+            "date_line_en": "Saturday 12 December · 1:00 pm – 4:00 pm · Arusha",
+            "date_line_sw": "Jumamosi 12 Desemba · Saa 7:00 mchana – 10:00 jioni · Arusha",
         }
 
 

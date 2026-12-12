@@ -1,0 +1,151 @@
+@use '../../../../styles/breakpoints' as bp;
+
+// H4 — the host's review grid. A laptop screen: three columns of photographs
+// with Approve and Reject under each, and the three stacks as pills above.
+.hhunt {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hhunt__top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hhunt__pill {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  color: var(--color-text);
+  font: 600 13.5px var(--font-body);
+  cursor: pointer;
+
+  &--on {
+    background: var(--color-text);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+.hhunt__announce {
+  margin-left: auto;
+
+  &--on {
+    background: var(--strawberry);
+    color: #fff;
+    box-shadow: none;
+  }
+}
+
+.hhunt__error {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--strawberry-pink);
+  color: var(--strawberry-ink);
+  font: 600 13px var(--font-body);
+}
+
+.hhunt__empty {
+  margin: 0;
+  font: 500 14px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// Three columns is the design, and three is the most a review grid wants —
+// past that the photographs get small and the eye has further to travel. So
+// the count is pinned at a laptop and left to the column width below it: two
+// on a tablet, one on a phone, with no breakpoint naming either.
+.hhunt__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+
+  @include bp.up(bp.$xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.shot {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+// The photograph keeps its shape instead of its height: a card that is 170px
+// tall and 340px wide on a phone is a letterbox slot through a photo taken
+// upright in a garden.
+.shot__frame {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  // Showing through while the thumbnail loads, which on a garden's wifi is
+  // long enough to matter.
+  background: repeating-linear-gradient(45deg, #eadccc 0 8px, #e2d2c0 8px 16px);
+}
+
+.shot__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.shot__foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 6px 4px;
+}
+
+.shot__who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.shot__mission {
+  font: 400 16px var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+.shot__by {
+  font: 500 12.5px var(--font-body);
+  color: var(--color-neutral-700);
+  overflow-wrap: anywhere;
+}
+
+.shot__act {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.shot__remove {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-neutral-600);
+}
+
+
+// Below a laptop the pill row wraps, and `margin-left: auto` would put
+// Announce alone on a line of its own above the stacks it belongs beside.
+@include bp.down(bp.$lg) {
+  .hhunt__announce { margin-left: 0; }
+}
+
+@include bp.touch {
+  .hhunt__pill,
+  .shot__act { min-height: 44px; }
+}

@@ -1,77 +1,218 @@
 @use '../../../styles/motifs' as m;
+@use '../../../styles/breakpoints' as bp;
 
-// The page is phone-first (NFR-3). On a wider screen it stays a column and
-// centres, because the storybook reads as a narrow page by design.
+// ===========================================================================
+// The homepage — four bands, phone-first (NFR-3)
+//
+//   1. the hero      a mosaic of Amelia, a warm veil, one cream title card
+//   2. the day        when, where, what to wear, what to bring
+//   3. things to do   the arcade's games (dark) and the keepsake pages
+//   4. the last page  the thank-you note, on closing gingham
+//
+// The page is no longer a 430px column: the hero mosaic and the gingham run
+// edge to edge at every width, and each band centres its own reading measure
+// with `bp.container`, so a laptop gets a page rather than a phone-shaped
+// strip on an empty field.
+//
+// ---------------------------------------------------------------------------
+// THE PHOTOGRAPHS
+//
+// Twelve square WebP files in `public/photos/`, one per entry in
+// `HERO_PHOTOS` (core/i18n/translations.ts), each matched below by its
+// `data-photo` name. They are cropped to 760x760 and stripped of their EXIF
+// (the phone's GPS tag with it) by the time they land there.
+//
+// To change one: drop the new file in under the same name, or add the name to
+// `HERO_PHOTOS` and give it a rule here. A tile with no rule falls back to a
+// flat pink, so a missing file is a quiet gap and never a broken page.
+// ---------------------------------------------------------------------------
+// ===========================================================================
 .home {
   display: block;
-  max-width: 430px;
-  margin: 0 auto;
   background: var(--color-bg);
-  min-height: 100dvh;
 }
 
-// -- header ----------------------------------------------------------------
-.home__header { padding-bottom: 30px; }
+// ===========================================================================
+// 1 · the hero
+// ===========================================================================
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  // Tall enough for the card to breathe, capped so a desk monitor does not
+  // give the mosaic the whole screen and the details nothing.
+  min-height: clamp(580px, 96dvh, 900px);
 
-.home__bar {
+  // the storybook scallop, biting the page ground out of the mosaic
+  &::after {
+    content: '';
+    @include m.scalloped-edge();
+    z-index: 3;
+  }
+}
+
+// -- the mosaic ------------------------------------------------------------
+// Twelve tiles, and the column count always divides into twelve, so the grid
+// is full at every width: 3 x 4 on a phone, 4 x 3 from a tablet, 6 x 2 on a
+// laptop.
+.hero__photos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.hero__photo {
+  overflow: hidden;
+  background-color: var(--strawberry-pink);
+  background-image: var(--photo);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__photo[data-photo='newborn']      { --photo: url('/photos/newborn.webp'); }
+.hero__photo[data-photo='first-sips']   { --photo: url('/photos/first-sips.webp'); }
+.hero__photo[data-photo='first-smile']  { --photo: url('/photos/first-smile.webp'); }
+.hero__photo[data-photo='at-the-beach'] { --photo: url('/photos/at-the-beach.webp'); }
+.hero__photo[data-photo='with-mum']     { --photo: url('/photos/with-mum.webp'); }
+.hero__photo[data-photo='sunday-best']  { --photo: url('/photos/sunday-best.webp'); }
+.hero__photo[data-photo='with-dad']     { --photo: url('/photos/with-dad.webp'); }
+.hero__photo[data-photo='little-crown'] { --photo: url('/photos/little-crown.webp'); }
+.hero__photo[data-photo='giggles']      { --photo: url('/photos/giggles.webp'); }
+.hero__photo[data-photo='candles']      { --photo: url('/photos/candles.webp'); }
+.hero__photo[data-photo='family']       { --photo: url('/photos/family.webp'); }
+.hero__photo[data-photo='bunny-ears']   { --photo: url('/photos/bunny-ears.webp'); }
+
+// -- the veil --------------------------------------------------------------
+// Dark at the top so the brandmark and the language switch are legible over
+// whatever photograph lands there, and cream at the bottom so the mosaic
+// melts into the page ground instead of stopping at a line.
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(
+      130% 95% at 50% 42%,
+      rgba(43, 22, 18, 0.04) 0%,
+      rgba(43, 22, 18, 0.34) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(43, 22, 18, 0.5) 0%,
+      rgba(43, 22, 18, 0.08) 32%,
+      rgba(255, 236, 203, 0.18) 72%,
+      rgba(255, 236, 203, 0.62) 100%
+    );
+}
+
+// -- the bar ---------------------------------------------------------------
+.hero__bar {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 26px;
+  gap: 16px;
+  padding-top: calc(16px + var(--safe-top));
+  padding-bottom: 16px;
+  @include bp.container(bp.$xl);
 }
 
-.home__brandmark {
+.hero__brandmark {
   font-family: var(--font-heading);
-  font-size: 15px;
-  color: var(--strawberry-ink);
+  font-size: clamp(15px, 1.6vw, 19px);
+  color: var(--color-bg);
+  text-shadow: 0 1px 6px rgba(43, 22, 18, 0.55);
 }
 
-.home__scene {
-  margin: 0 auto;
-  width: 240px;
-  height: 260px;
-  @include m.arched-window();
-  @include m.art-placeholder();
-}
-
-// -- opening ---------------------------------------------------------------
-.home__opening {
-  padding: 18px 28px 0;
+// -- the card --------------------------------------------------------------
+.hero__plate {
+  position: relative;
+  z-index: 2;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 0 44px;
+  @include bp.gutter;
 }
 
-.home__once {
-  font-size: 28px;
+.hero__card {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: clamp(26px, 4vw, 40px) clamp(22px, 3.4vw, 40px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__once {
+  font-size: clamp(26px, 5vw, 34px);
   color: var(--strawberry-deep);
   transform: rotate(-3deg);
 }
 
-.home__when {
-  font: 500 15px var(--font-body);
+.hero__title {
+  margin: 0;
+  // The one line on the site in a script face.
+  font-family: var(--font-script);
+  // Two heading defaults undo a script: negative tracking pulls the joins
+  // apart, and 1.12 lets one line's descenders sit on the next line's caps.
+  letter-spacing: 0;
+  line-height: 1.2;
+  // Dancing Script is a light face with a small x-height, so it needs both
+  // its bold weight (h1 defaults to 400) and a step up in size to carry the
+  // same weight on the card as the rest of the page's titles.
+  font-weight: 700;
+  font-size: clamp(35px, 9vw, 62px);
+  color: var(--color-text);
+}
+
+.hero__note {
+  margin: 0;
+  max-width: 44ch;
+  font: 500 clamp(15px, 1.7vw, 17px)/1.5 var(--font-body);
   color: var(--color-neutral-700);
 }
 
-.home__turn {
+.hero__when {
+  margin-top: 4px;
+  font: 700 clamp(14px, 1.5vw, 16px) var(--font-body);
+  color: var(--strawberry-ink);
+}
+
+.hero__turn {
   font-weight: 600;
   font-size: 18px;
-  color: var(--color-neutral-600);
-  margin-top: 22px;
+  color: var(--color-neutral-800);
+  // It sits on a photograph now, and which photograph depends on the screen,
+  // so it carries its own scrap of page ground rather than trusting whatever
+  // happens to be behind it.
+  padding: 5px 18px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
 }
 
 // -- countdown -------------------------------------------------------------
 .countdown {
   display: flex;
   align-items: baseline;
-  gap: 18px;
-  padding: 14px 22px;
+  gap: clamp(14px, 3vw, 26px);
+  padding: 12px clamp(18px, 3vw, 28px);
   margin-top: 6px;
   border-radius: var(--radius-pill);
-  background: var(--color-card);
-  box-shadow: var(--shadow-sm);
+  background: var(--strawberry-pink);
+  box-shadow: inset 0 0 0 2px var(--strawberry-pink-deep);
 }
 
 .countdown__part {
@@ -81,7 +222,7 @@
 }
 
 .countdown__value {
-  font: 400 30px var(--font-heading);
+  font: 400 clamp(26px, 3.4vw, 38px) var(--font-heading);
   color: var(--strawberry);
   // the seconds change every tick; a fixed advance stops the row jittering
   font-variant-numeric: tabular-nums;
@@ -89,122 +230,371 @@
 
 .countdown__unit {
   font-weight: 500;
-  font-size: 17px;
+  font-size: clamp(15px, 1.6vw, 17px);
+  color: var(--strawberry-ink);
+}
+
+// ===========================================================================
+// shared band furniture
+// ===========================================================================
+.band {
+  @include bp.container(bp.$xl);
+  padding-block: clamp(40px, 6vw, 76px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  align-items: center;
+
+  h2 { margin: 0; }
+}
+
+.section-head__kicker {
+  font-size: clamp(20px, 2.4vw, 26px);
+  color: var(--strawberry-deep);
+  transform: rotate(-2deg);
+}
+
+.section-head__note {
+  margin: 0;
+  max-width: 56ch;
+  font: 500 clamp(15px, 1.7vw, 17px)/1.5 var(--font-body);
   color: var(--color-neutral-700);
 }
 
-// -- chapters --------------------------------------------------------------
-.home__chapters {
-  padding: 28px 20px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+// ===========================================================================
+// 2 · the day itself
+// ===========================================================================
+.details__grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  align-items: start;
 }
 
-.chapter {
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  // The four cards are a list of facts, not keepsakes, so they sit straight.
+  border-top: 5px solid var(--strawberry-pink-deep);
+}
+
+.detail__label {
+  font: 700 12.5px var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+}
+
+.detail__value {
+  margin: 0;
+  font: 400 clamp(19px, 2vw, 23px)/1.25 var(--font-heading);
+  color: var(--color-text);
+}
+
+.detail__text {
+  margin: 0;
+  font: 500 15px/1.45 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.detail__extra { margin: 4px 0 0; }
+
+.details__cta { align-self: center; }
+
+// ===========================================================================
+// 3 · things to do
+// ===========================================================================
+.activities__grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+}
+
+// -- the games card (the page's one dark surface) --------------------------
+.games {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 22px 22px 20px;
+  height: 100%;
+  padding: clamp(22px, 2.6vw, 30px);
+
+  h3 { margin: 0; }
 }
 
-.chapter__head {
+.games__kicker {
+  font-size: 20px;
+  color: var(--strawberry-accent);
+}
+
+.games__desc {
+  margin: 0;
+  font: 500 15px/1.45 var(--font-body);
+  opacity: 0.85;
+}
+
+.games__list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-auto-rows: minmax(86px, 1fr);
+  gap: 8px;
+}
+
+// A tile is a drawing over a name: the icon says what kind of game it is
+// before the name is read, which is the whole point of putting it there.
+.games__tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 106px;
+  border-radius: 20px;
+  background: var(--ink-raised);
+  padding: 12px;
+}
+
+.games__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 13px;
+  // A well a shade lighter than the tile, so the drawing sits in something
+  // rather than floating in the corner.
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: var(--color-bg);
+}
+
+// The tint says what kind of game it is, and says it in the same colours the
+// arcade's own list uses for its type pills: pink for the ones the host runs
+// on the TV, green for the two a guest plays alone, peach for the two that
+// send a group round the party.
+.games__tile--party .games__icon { color: var(--strawberry-accent); }
+.games__tile--solo  .games__icon { color: var(--color-accent-2-400); }
+.games__tile--hunt  .games__icon { color: var(--color-accent-400); }
+.games__tile--group .games__icon { color: var(--color-accent-400); }
+
+.games__name {
+  font: 600 12.5px/1.25 var(--font-body);
+}
+
+.games__cta {
+  margin-top: 6px;
+  align-self: flex-start;
+  padding-inline: 40px;
+}
+
+// -- the keepsake shelf ----------------------------------------------------
+.keepsake {
+  height: 100%;
+  padding: clamp(22px, 2.6vw, 30px);
+
+  h3 { margin: 0 0 var(--space-3); }
+}
+
+.keepsake__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.keepsake__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 16px;
+
+  & + & { border-top: 1px dashed var(--border-dashed); }
+  &:last-child { padding-bottom: 0; }
+}
+
+.keepsake__head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
 }
 
-.chapter__heading {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.keepsake__art {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 13px;
+  background: var(--strawberry-pink);
+  color: var(--strawberry-ink);
 }
 
-.chapter__kicker {
-  font-size: 20px;
+.keepsake__kicker {
+  font-size: 18px;
   color: var(--strawberry-deep);
 }
 
-.chapter__art {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  white-space: pre-line;
-  font-size: 8px;
-  @include m.art-placeholder(#f6e2de, #efd5d0);
-  color: #8a5a55;
+.keepsake__title {
+  font: 400 clamp(19px, 2vw, 22px) var(--font-heading);
+  color: var(--color-text);
 }
 
-.chapter__desc {
+.keepsake__desc {
   margin: 0;
-  font: 500 15px/1.45 var(--font-body);
+  font: 500 14.5px/1.45 var(--font-body);
   color: var(--color-neutral-700);
 }
 
-.chapter__links {
+.keepsake__links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
-// -- the arcade card -------------------------------------------------------
-.arcade {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.arcade__kicker {
-  font-size: 20px;
-  color: var(--strawberry-accent);
-}
-
-.arcade__desc {
-  margin: 0;
-  font: 500 15px/1.45 var(--font-body);
-  opacity: 0.85;
-}
-
-// The strip runs off the right edge on purpose: it reads as "there is more".
-.arcade__strip {
-  display: flex;
-  gap: 8px;
-  overflow: hidden;
-  margin: 4px -22px 0 0;
-}
-
-.arcade__tile {
-  flex: none;
-  width: 96px;
-  height: 96px;
-  border-radius: 24px;
-  background: var(--ink-raised);
-  padding: 10px;
-  display: flex;
-  align-items: flex-end;
-  font: 600 12px/1.2 var(--font-body);
-}
-
-// -- footer ----------------------------------------------------------------
-.home__footer {
-  padding: 30px 28px 40px;
+// ===========================================================================
+// 4 · the last page
+// ===========================================================================
+.closing {
+  position: relative;
+  @include m.gingham(30px);
+  padding: clamp(44px, 6vw, 80px) 0 calc(36px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: clamp(24px, 3vw, 36px);
+  @include bp.gutter;
+
+  // the scallop again, this time biting the cream above out of the gingham
+  &::before {
+    content: '';
+    @include m.scalloped-edge();
+    top: -1px;
+    bottom: auto;
+    transform: scaleY(-1);
+  }
+}
+
+.closing__note {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+  padding: clamp(26px, 3.4vw, 40px);
+  box-shadow: var(--shadow-md);
+  @include m.keepsake(3);
+
+  h2 { margin: 6px 0 var(--space-3); }
+}
+
+.closing__kicker {
+  font-size: clamp(20px, 2.4vw, 25px);
+  color: var(--strawberry-deep);
+}
+
+.closing__body {
+  margin: 0;
+  font: 500 clamp(15px, 1.7vw, 17px)/1.6 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.closing__signoff {
+  display: block;
+  margin-top: var(--space-4);
+  font-size: clamp(21px, 2.4vw, 26px);
+  color: var(--strawberry-ink);
+}
+
+.closing__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   text-align: center;
 }
 
 .home__brand {
-  font: 400 18px var(--font-heading);
-  color: var(--strawberry-deep);
+  font: 400 clamp(18px, 2vw, 22px) var(--font-heading);
+  color: var(--strawberry-ink);
 }
 
 .home__footnote {
   font-weight: 600;
-  font-size: 18px;
-  color: var(--color-neutral-700);
+  font-size: clamp(17px, 1.8vw, 20px);
+  color: var(--color-neutral-800);
+}
+
+// ===========================================================================
+// A tablet and up: the mosaic turns, the details fan out
+// ===========================================================================
+@include bp.up(bp.$md) {
+  .hero__photos {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .section-head {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .details__cta { align-self: flex-start; }
+}
+
+// ===========================================================================
+// A laptop: the games beside the keepsake
+//
+// The two cards are a pair — "play something" and "read something" — so they
+// sit side by side rather than stacking into two more screens of scrolling.
+// ===========================================================================
+@include bp.up(bp.$lg) {
+  .hero__card { max-width: 660px; }
+
+  .activities__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+@include bp.up(bp.$xl) {
+  .hero__photos {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+}
+
+// ===========================================================================
+// A phone on its side
+//
+// A few hundred pixels of height. The hero stops reserving a screenful and
+// simply takes what the card needs; the page scrolls, which is the right
+// answer here — a birthday invitation is read, not operated.
+// ===========================================================================
+@include bp.short {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero__plate {
+    padding-block: 20px 36px;
+    gap: 12px;
+  }
+
+  .hero__card { max-width: 620px; }
+
+  .hero__photos {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
 }

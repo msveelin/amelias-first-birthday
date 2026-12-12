@@ -1,0 +1,105 @@
+// AD4 — game configuration. One table, six tabs, driven by the column spec
+// in the component.
+.cfg {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cfg__tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cfg__tab {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  color: var(--color-text);
+  font: 700 13px var(--font-body);
+  cursor: pointer;
+
+  &--on {
+    background: var(--color-text);
+    color: #fff;
+  }
+}
+
+.cfg__error {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--strawberry-pink);
+  color: var(--strawberry-ink);
+  font: 600 13px var(--font-body);
+}
+
+.cfg__table {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 8px 24px 18px;
+  box-shadow: var(--shadow-sm);
+  // The six tabs have different column counts and the widest needs more
+  // than a laptop gives it, so the table scrolls sideways rather than
+  // squeezing every cell to nothing.
+  overflow-x: auto;
+}
+
+.cfg__head,
+.cfg__row {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  min-width: 760px;
+}
+
+.cfg__head {
+  padding: 14px 0;
+  font: 700 12px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-neutral-700);
+  border-bottom: 2px solid var(--color-divider);
+}
+
+.cfg__row {
+  padding: 10px 0;
+  font: 500 14.5px var(--font-body);
+  border-bottom: var(--border-dashed);
+
+  &:last-of-type { border-bottom: 0; }
+}
+
+.cfg__row--edit { background: rgba(255, 255, 255, 0.5); }
+
+.cfg__cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cfg__acts {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cfg__empty {
+  margin: 0;
+  padding: 18px 0;
+  font: 500 14px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.cfg__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+}
+
+.cfg__count {
+  font: 600 13.5px var(--font-body);
+  color: var(--color-neutral-700);
+}

@@ -1,0 +1,66 @@
+<article class="gb">
+  <olb-guest-header
+    [chapter]="t().keepsakes.guestbookChapter"
+    [heading]="t().keepsakes.guestbookTitle" />
+
+  <section class="gb__body">
+    <div class="card gb__form">
+      <input
+        class="field__input"
+        type="text"
+        autocomplete="name"
+        maxlength="80"
+        [attr.aria-label]="t().keepsakes.signName"
+        [placeholder]="t().keepsakes.signName"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)" />
+
+      <textarea
+        class="field__input gb__text"
+        maxlength="600"
+        [attr.aria-label]="t().keepsakes.guestbookTitle"
+        [placeholder]="t().keepsakes.signMessage"
+        [ngModel]="message()"
+        (ngModelChange)="message.set($event)"></textarea>
+
+      <button
+        type="button"
+        class="btn btn--primary btn--block"
+        [disabled]="!canSign()"
+        (click)="sign()">
+        {{ sending() ? t().keepsakes.loading : t().keepsakes.sign }}
+      </button>
+
+      @if (error()) {
+        <span class="field__error">{{ error() }}</span>
+      }
+
+      <!--
+        Said plainly, because the note is not going to appear below: it goes
+        to the approval queue first. A note that simply vanished would read
+        as a failure and get written again.
+      -->
+      @if (sent()) {
+        <p class="gb__sent">
+          {{ t().keepsakes.signed }}<br />{{ t().keepsakes.waitingForApproval }}
+        </p>
+      }
+    </div>
+
+    <!--
+      Not shown to somebody who has just signed: their note is real, it is
+      simply waiting, and "be the first to sign it" directly under "thank
+      you" reads as though the note went nowhere.
+    -->
+    @if (loaded() && notes().length === 0 && !sent()) {
+      <p class="gb__empty">{{ t().keepsakes.guestbookEmpty }}</p>
+    }
+
+    @for (note of notes(); track note.id; let i = $index) {
+      <div class="gbnote" [style.transform]="'rotate(' + tiltFor(i) + 'deg)'">
+        <span class="gbnote__msg">{{ note.message }}</span>
+        <span class="gbnote__by">&mdash; {{ note.author_name }}</span>
+      </div>
+    }
+  </section>
+</article>

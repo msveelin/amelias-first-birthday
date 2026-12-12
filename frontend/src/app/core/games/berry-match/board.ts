@@ -8,6 +8,7 @@ import {
   GameStatus,
   LevelRules,
   Made,
+  PIECE_KINDS,
   Piece,
   ROWS,
   Step,
@@ -42,25 +43,53 @@ const TILE_RADIUS = 16;
 export const BOARD_WIDTH = PAD * 2 + COLS * CELL + (COLS - 1) * GAP;
 export const BOARD_HEIGHT = PAD * 2 + ROWS * CELL + (ROWS - 1) * GAP;
 
-const TRAY = 0xfffaf3;
+const TRAY = 0xfffaf0;
 const TILE = 0xffffff;
-const INK = 0x201e1d;
-const GOLD = 0xf0c419;
+const INK = 0x2b1612;
+const GOLD = 0xffa97b; // --color-accent-400, the palette's "golden"
 
 /** The design's palette, in `PIECE_KINDS` order. */
-const COLOURS = [0xc8434f, 0xf3f0e6, 0xe9b98f, 0x7d222b, 0xb5824f, 0xf2a7b8];
+// berry, daisy, cake, cherry, basket, bow — all drawn from the four-colour
+// palette, kept far enough apart that two pieces are never told apart by art
+// alone: a player sorting six things at a glance sorts them by colour first.
+const COLOURS = [0xe00000, 0x9fed72, 0xffdbd2, 0x8f0000, 0xa74c1b, 0xf5dbad];
 
 /**
- * The tiny label inside every berry.
+ * The disc an ordinary piece sits on, in `PIECE_KINDS` order.
  *
- * It is in the design, and it is there for the design's reason: these circles
- * stand in for sprites nobody has licensed yet (NFR-7), and two of the six
- * placeholder colours are close enough that a label is the only thing telling
- * them apart. It goes when the artwork arrives.
+ * Not a wash of `COLOURS`: a disc the colour of the thing drawn on it hides
+ * the thing drawn on it, which is what happened to the brown basket on brown
+ * and the dark cherries on rose. Each ground is picked to throw its own art
+ * forward — the red berry and the red bow on pale ground, the brown basket on
+ * the palette's leaf green — while staying far enough from the other five
+ * that a kind is still findable by colour across the tray.
+ *
+ * A special keeps the full-strength `COLOURS` instead, which is part of how a
+ * special announces itself.
  */
-const LABELS = ['berry', 'daisy', 'cake', 'cherry', 'basket', 'bow'];
+const TINTS = [0xffd4ce, 0xd7f5bc, 0xfff0d2, 0xf6b9cb, 0x9fed72, 0xefc98f];
 
-/** A special has no art either, so it carries a mark instead. */
+/**
+ * The art for the six kinds (NFR-7, now met).
+ *
+ * The flat style of Microsoft's Fluent Emoji, MIT-licensed and vendored into
+ * `public/match` — see the README beside the files. They are emoji rather than
+ * a match-3 asset pack on purpose: the free packs are all Candy Crush gloss or
+ * generic gems, and neither sits next to the gingham and the baby photographs.
+ * These are the six things the game is actually about, and emoji are drawn to
+ * be told apart at the size of a fingertip, which is exactly this problem.
+ *
+ * Keyed by the engine's own `PIECE_KINDS` names, so a new kind is a name in
+ * that list and a file of the same name in `public/match`.
+ */
+const ART_FILE = (kind: string): string => `/match/${kind}.svg`;
+const artKey = (kind: number): string => `art-${PIECE_KINDS[kind % PIECE_KINDS.length]}`;
+
+/** Rasterised well above its drawn size, so the tray stays crisp on a retina phone. */
+const ART_TEXTURE = 128;
+const ART_SIZE = 34;
+
+/** A special covers its art with a mark instead, so the legend can name it. */
 const MARKS: Record<string, string> = { splash: '+', burst: '*', golden: 'G' };
 
 // -- how long each thing takes ---------------------------------------------
@@ -109,6 +138,20 @@ class BoardScene extends Phaser.Scene {
     private readonly hooks: BoardHooks,
   ) {
     super({ key: 'board' });
+  }
+
+  /**
+   * Phaser runs this before `create`, so every piece hatched below can count
+   * on its texture being there. `load.svg` rasterises at the size it is given
+   * rather than the file's own 32px, which is why the art is sharp.
+   */
+  preload(): void {
+    PIECE_KINDS.forEach((kind) => {
+      this.load.svg(`art-${kind}`, ART_FILE(kind), {
+        width: ART_TEXTURE,
+        height: ART_TEXTURE,
+      });
+    });
   }
 
   create(): void {
@@ -166,7 +209,8 @@ class BoardScene extends Phaser.Scene {
 
   private hatch(piece: Piece, index: number, atRow = rowOf(index)): Phaser.GameObjects.Container {
     const radius = (CELL * 0.7) / 2;
-    const colour = piece.power === 'golden' ? GOLD : COLOURS[piece.kind % COLOURS.length];
+    const palette = piece.power === 'none' ? TINTS : COLOURS;
+    const colour = piece.power === 'golden' ? GOLD : palette[piece.kind % palette.length];
 
     // A darker circle two pixels lower, peeking out at the bottom: the
     // design's `inset 0 -3px 0 rgba(0,0,0,.12)`, with no shadow to draw.
@@ -176,15 +220,7 @@ class BoardScene extends Phaser.Scene {
     ];
 
     if (piece.power === 'none') {
-      parts.push(
-        this.add
-          .text(0, 0, LABELS[piece.kind % LABELS.length], {
-            fontFamily: 'ui-monospace, Menlo, monospace',
-            fontSize: '8px',
-            color: 'rgba(0,0,0,0.55)',
-          })
-          .setOrigin(0.5),
-      );
+      parts.push(this.add.image(0, 0, artKey(piece.kind)).setDisplaySize(ART_SIZE, ART_SIZE));
     } else {
       parts.push(
         this.add.circle(0, 0, radius - 2).setStrokeStyle(3, 0xffffff, 0.95),

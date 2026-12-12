@@ -1,0 +1,84 @@
+// W7 — predictions: a question card each, a free-text answer pill, and one
+// button that sends them all.
+.prd {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.prd__body {
+  flex: 1;
+  padding: 6px 20px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qcard {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.qcard__q {
+  font: 700 14px var(--font-body);
+}
+
+// The design draws the answer as a pill with an inset border. It is an
+// input, so it also needs a focus ring a keyboard can see.
+.qcard__a {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--border-input);
+  font: 500 14.5px var(--font-body);
+  color: var(--color-text);
+  outline: none;
+
+  &::placeholder { color: var(--color-neutral-600); }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--strawberry);
+    outline: 2px solid var(--color-accent-2-600);
+    outline-offset: 2px;
+  }
+}
+
+.prd__done {
+  background: var(--color-accent-2-200);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prd__donetitle {
+  font: 400 18px var(--font-heading);
+  color: var(--color-accent-2-900);
+}
+
+.prd__donebody {
+  font: 500 13.5px/1.4 var(--font-body);
+  color: var(--color-accent-2-800);
+}
+
+.prd__empty {
+  margin: 0 4px;
+  font: 500 13.5px/1.5 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.prd__error { text-align: center; }
+
+.prd__later {
+  text-align: center;
+  font: 600 17px var(--font-hand);
+  color: var(--color-neutral-700);
+}

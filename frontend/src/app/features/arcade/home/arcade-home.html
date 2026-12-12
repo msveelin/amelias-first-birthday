@@ -29,7 +29,9 @@
   @for (row of rows(); track row.name) {
     @if (row.open) {
       <a class="agame" [routerLink]="row.path">
-        <span class="agame__art" aria-hidden="true"></span>
+        <span class="agame__art" [class]="'agame__art agame__art--' + row.type">
+          <olb-icon [name]="row.icon" />
+        </span>
         <span class="agame__words">
           <span class="agame__name">{{ row.name }}</span>
           <span class="agame__desc">{{ row.blurb }}</span>
@@ -38,7 +40,9 @@
       </a>
     } @else {
       <div class="agame agame__closed">
-        <span class="agame__art" aria-hidden="true"></span>
+        <span class="agame__art" [class]="'agame__art agame__art--' + row.type">
+          <olb-icon [name]="row.icon" />
+        </span>
         <span class="agame__words">
           <span class="agame__name">{{ row.name }}</span>
           <span class="agame__desc">{{ row.blurb }}</span>

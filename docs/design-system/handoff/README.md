@@ -24,6 +24,11 @@ The `.dc.html` files are **design references built in HTML**. They are prototype
   4. Strawberry Arcade
 
 ## Design tokens
+> **Superseded.** The live palette is now the four-colour party palette — `#E00000` strawberry red,
+> `#FFA97B` peach, `#FFECCB` cream, `#9FED72` leaf green — with every ramp derived from those four.
+> `frontend/src/styles/_tokens.scss` is the source of truth; the table below records the original
+> Organic-based handoff, which the `.dc.html` design files still show.
+
 These are based on the **Organic** design system (`_ds/.../styles.css`). Port its `:root` variables into SCSS. Strawberry red is the one added accent.
 
 | Token | Value | Use |

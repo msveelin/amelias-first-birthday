@@ -3,11 +3,12 @@ import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core'
 import { EventConfig } from './event-config';
 
 /**
- * The party as the SRS states it: 10:00 am East Africa Time, Sunday 13
- * December 2026 (FR-W4). An admin can move it (FR-A5); this is the fallback
- * for a phone that cannot reach the API.
+ * The party as the owner moved it: Saturday 12 December 2026, 1:00 pm to
+ * 4:00 pm East Africa Time. The SRS said 10:00 am on Sunday the 13th
+ * (FR-W4). An admin can move it again (FR-A5); this is only the fallback
+ * for a phone that cannot reach the API, and it counts to the start.
  */
-export const PARTY_STARTS_AT = Date.parse('2026-12-13T10:00:00+03:00');
+export const PARTY_STARTS_AT = Date.parse('2026-12-12T13:00:00+03:00');
 
 export interface CountdownPart {
   value: string;

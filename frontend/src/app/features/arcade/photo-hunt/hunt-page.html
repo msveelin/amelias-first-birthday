@@ -1,0 +1,167 @@
+<article class="hunt">
+  <!-- The gingham header, with the hunt's own card in it: the design's A6. -->
+  <header class="gingham-header hunt__head">
+    <div class="hunt__bar">
+      <a class="hunt__exit" routerLink="/arcade">&#10005; {{ t().arcade.exit }}</a>
+      <div class="langswitch" role="group" aria-label="Language">
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'en'"
+          (click)="toggleLang()">EN</button>
+        <button
+          type="button"
+          class="langswitch__opt"
+          [class.langswitch__opt--on]="lang() === 'sw'"
+          (click)="toggleLang()">SW</button>
+      </div>
+    </div>
+
+    <div class="card hunt__card">
+      @if (asking()) {
+        <h1 class="hunt__title">{{ t().hunt.title }}</h1>
+        <p class="hunt__intro">{{ t().hunt.intro }}</p>
+
+        <div class="field">
+          <label class="field__label" for="hunt-name">{{ t().hunt.yourName }}</label>
+          <input
+            id="hunt-name"
+            class="field__input"
+            type="text"
+            autocomplete="name"
+            maxlength="80"
+            [ngModel]="playerName()"
+            (ngModelChange)="playerName.set($event)" />
+        </div>
+
+        <span class="hunt__teamlabel">{{ t().hunt.chooseTeam }}</span>
+        <div class="hunt__teams">
+          <button
+            type="button"
+            class="chip"
+            [class.chip--on]="teamId() === 0"
+            (click)="pickTeam(0)">
+            {{ t().hunt.onMyOwn }}
+          </button>
+          @for (team of teams(); track team.id) {
+            <button
+              type="button"
+              class="chip"
+              [class.chip--on]="teamId() === team.id"
+              (click)="pickTeam(team.id)">
+              {{ team.name }}
+            </button>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="btn btn--primary btn--block"
+          [disabled]="!canStart()"
+          (click)="start()">
+          {{ t().hunt.start }}
+        </button>
+      } @else {
+        <div class="hunt__who">
+          <span class="hunt__playing">{{ playingLine() }}</span>
+          <span class="hunt__points">{{ pointsLine() }}</span>
+        </div>
+
+        <h1 class="hunt__title">{{ t().hunt.title }}</h1>
+
+        <div class="hunt__bars" aria-hidden="true">
+          @for (status of segments(); track $index) {
+            <span class="hunt__seg" [class]="'hunt__seg--' + status"></span>
+          }
+        </div>
+
+        <span class="hunt__progress">{{ progressLine() }}</span>
+        <button type="button" class="linkbtn hunt__change" (click)="changeName()">
+          {{ t().hunt.notYou }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (!asking()) {
+    <section class="hunt__list">
+      @if (loadFailed()) {
+        <p class="hunt__note">{{ t().hunt.trouble }}</p>
+      } @else if (!hunt()) {
+        <p class="hunt__note">{{ t().hunt.loading }}</p>
+      } @else if (rows().length === 0) {
+        <p class="hunt__note">{{ t().hunt.noMissions }}</p>
+      }
+
+      @for (row of rows(); track row.id) {
+        <div class="mrow">
+          <div class="mrow__art" aria-hidden="true">
+            @if (row.thumbnail) {
+              <img class="mrow__thumb" [src]="row.thumbnail" alt="" />
+            }
+          </div>
+
+          <div class="mrow__body">
+            <span class="mrow__title">{{ row.title }}</span>
+            <span class="mrow__desc">{{ row.description }}</span>
+
+            @if (row.status === 'waiting') {
+              <span class="mrow__hint">{{ t().hunt.waitingNote }}</span>
+            } @else if (row.status === 'rejected') {
+              <span class="mrow__hint">{{ t().hunt.rejectedNote }}</span>
+            }
+            @if (row.error) {
+              <span class="field__error">{{ row.error }}</span>
+            }
+          </div>
+
+          <!--
+            The pill is the control, as the design draws it: "Take photo" in
+            ink is both what the row's state is and what to tap. A pill saying
+            "Take photo" next to a button saying "Take photo" is the same
+            instruction twice, and the second one tells a guest nothing.
+
+            A waiting or approved row has nothing to tap, so there it is a
+            span — not a disabled button, which would read to a screen reader
+            as a control that has been taken away.
+          -->
+          <div class="mrow__end">
+            @if (row.status === 'todo' || row.status === 'rejected') {
+              <button
+                type="button"
+                class="pill mrow__tap"
+                [class.pill--retry]="row.status === 'rejected'"
+                [class.pill--todo]="row.status === 'todo'"
+                [disabled]="row.sending"
+                (click)="takePhoto(row.id)">
+                {{ row.sending ? t().hunt.sending : buttonLabel(row.status) }}
+              </button>
+            } @else {
+              <span
+                class="pill"
+                [class.pill--approved]="row.status === 'approved'"
+                [class.pill--waiting]="row.status === 'waiting'">
+                {{ statusLabel(row.status) }}
+              </span>
+            }
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  <!--
+    One picker for the whole screen. `capture="environment"` asks a phone for
+    the back camera; a browser that does not know it offers the photo library,
+    which is the right fallback rather than a failure.
+  -->
+  <input
+    #picker
+    class="hunt__picker"
+    type="file"
+    accept="image/*"
+    capture="environment"
+    tabindex="-1"
+    aria-hidden="true"
+    (change)="onPicked($event)" />
+</article>

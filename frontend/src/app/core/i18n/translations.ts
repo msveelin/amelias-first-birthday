@@ -1,3 +1,5 @@
+import { IconName } from '../../shared/icon/icon';
+
 /**
  * Every user-facing string, in both languages (NFR-15).
  *
@@ -14,7 +16,6 @@ export interface Chapter {
   kicker: string;
   title: string;
   description: string;
-  art: string;
   links: { label: string; path: string }[];
 }
 
@@ -311,6 +312,279 @@ export interface AdminStrings {
   };
 }
 
+export interface HuntStrings {
+  /** Screen A6, on a guest's own phone. */
+  title: string;
+  chapter: string;
+  intro: string;
+  playingAs: string;
+  playingFor: string;
+  onMyOwn: string;
+  chooseTeam: string;
+  notYou: string;
+  yourName: string;
+  start: string;
+  points: string;
+  progress: string;
+  statusTodo: string;
+  statusWaiting: string;
+  statusApproved: string;
+  statusRejected: string;
+  takePhoto: string;
+  retake: string;
+  sending: string;
+  sent: string;
+  waitingNote: string;
+  rejectedNote: string;
+  noMissions: string;
+  loading: string;
+  trouble: string;
+  /** The upload refusals the server answers with, by its own code. */
+  tooBig: string;
+  notAnImage: string;
+  imageTooLarge: string;
+  nameMissing: string;
+
+  /** Screen H4, the host's review grid. */
+  reviewTitle: string;
+  waitingPill: string;
+  approvedPill: string;
+  rejectedPill: string;
+  approve: string;
+  reject: string;
+  remove: string;
+  confirmRemove: string;
+  queueClear: string;
+  submittedBy: string;
+  announceWinner: string;
+  stopAnnouncing: string;
+  nobodyYet: string;
+
+  /** Screen T4, the television. */
+  tvTitle: string;
+  leaderboard: string;
+  joinLine: string;
+  noPhotosYet: string;
+  winnerIs: string;
+}
+
+/**
+ * The homepage's "the day itself" band (FR-W1).
+ *
+ * Labels only. Every value a guest reads here — the date line, the venue, the
+ * map — comes from the event row an admin edits (FR-A5), so the copy below
+ * never states a time or a place except as the last-resort fallback.
+ */
+export interface DetailsStrings {
+  kicker: string;
+  title: string;
+  note: string;
+  whenLabel: string;
+  whereLabel: string;
+  dressLabel: string;
+  bringLabel: string;
+  dress: string;
+  bring: string;
+  openMap: string;
+  /** Shown only when the event row has no venue yet. */
+  placeFallback: string;
+  scheduleLink: string;
+}
+
+/** The homepage's "things to do" band: the party's games and the keepsake. */
+export interface ActivitiesStrings {
+  kicker: string;
+  title: string;
+  description: string;
+  keepsakeHeading: string;
+}
+
+/** The last page: the note that thanks a guest for coming. */
+export interface ThanksStrings {
+  kicker: string;
+  title: string;
+  body: string;
+  signoff: string;
+}
+
+export interface HeadsUpStrings {
+  /** The ten chips on screen A4, keyed by the code the API uses. */
+  categories: {
+    baby_things: string;
+    animals: string;
+    food: string;
+    cartoons: string;
+    tanzania: string;
+    family: string;
+    everyday: string;
+    funny: string;
+    music: string;
+    birthday: string;
+  };
+  difficulties: { easy: string; medium: string; hard: string };
+  kicker: string;
+  title: string;
+  category: string;
+  level: string;
+  round: string;
+  seconds: string;
+  tiltDown: string;
+  tiltDownWhat: string;
+  tiltUp: string;
+  tiltUpWhat: string;
+  allowAndStart: string;
+  startWithButtons: string;
+  noSensor: string;
+  motionRefused: string;
+  getReady: string;
+  turnSideways: string;
+  pass: string;
+  gotIt: string;
+  stop: string;
+  timesUp: string;
+  /** When the player ended the round themselves, which is not the clock. */
+  roundOver: string;
+  /** The two halves of "5 correct − 2 passes", each with its own singular. */
+  correctOne: string;
+  correctMany: string;
+  passOne: string;
+  passMany: string;
+  gotItList: string;
+  passedList: string;
+  nextPlayer: string;
+  leaderboard: string;
+  backToSetup: string;
+  yourName: string;
+  save: string;
+  savedAs: string;
+  notYou: string;
+  noWords: string;
+  emptyCategory: string;
+  loading: string;
+  trouble: string;
+  noRounds: string;
+}
+
+export interface KeepsakeStrings {
+  /** W3 — the memory timeline. */
+  memoriesChapter: string;
+  memoriesTitle: string;
+  memoriesEmpty: string;
+
+  /** W4 — the gallery name check, and W5 — the gallery. */
+  galleryChapter: string;
+  galleryTitle: string;
+  galleryGateTitle: string;
+  galleryGateBody: string;
+  yourName: string;
+  namePlaceholder: string;
+  openGallery: string;
+  nameNotFound: string;
+  greeting: string;
+  albumAll: string;
+  albumFirstYear: string;
+  albumPartyDay: string;
+  albumPhotoHunt: string;
+  addPhotos: string;
+  sending: string;
+  waitingOne: string;
+  waitingMany: string;
+  galleryEmpty: string;
+  notYou: string;
+  /** Upload refusals, by the server's own code. */
+  tooBig: string;
+  notAnImage: string;
+  imageTooLarge: string;
+
+  /** W6 — the guestbook. */
+  guestbookChapter: string;
+  guestbookTitle: string;
+  signName: string;
+  signMessage: string;
+  sign: string;
+  signed: string;
+  guestbookEmpty: string;
+
+  /** W7 — predictions. */
+  predictionsChapter: string;
+  predictionsTitle: string;
+  predictionsIntro: string;
+  seal: string;
+  sealed: string;
+  openedAt18: string;
+  predictionsEmpty: string;
+  nothingAnswered: string;
+
+  /** W8 — birthday wishes. */
+  wishesChapter: string;
+  wishesTitle: string;
+  wishPlaceholder: string;
+  sendWish: string;
+  wishSent: string;
+  wishSentBody: string;
+  theWall: string;
+  wishesEmpty: string;
+
+  /** Shared. */
+  waitingForApproval: string;
+  loading: string;
+  trouble: string;
+  nameMissing: string;
+  messageMissing: string;
+}
+
+export interface ApprovalStrings {
+  kicker: string;
+  title: string;
+  all: string;
+  guestbook: string;
+  wishes: string;
+  predictions: string;
+  photos: string;
+  approve: string;
+  reject: string;
+  queueClear: string;
+  showRejected: string;
+  showWaiting: string;
+  kinds: { guestbook: string; wish: string; prediction: string; photo: string };
+}
+
+export interface GamesConfigStrings {
+  title: string;
+  tabs: {
+    songs: string;
+    charades: string;
+    headsUp: string;
+    missions: string;
+    levels: string;
+    teams: string;
+  };
+  manageIn: string;
+  openAdmin: string;
+  count: string;
+  colText: string;
+  colTextSw: string;
+  colCategory: string;
+  colDifficulty: string;
+  colPoints: string;
+  colActive: string;
+  colName: string;
+  colOrder: string;
+  colGoal: string;
+  colMoves: string;
+  colKinds: string;
+  colLevel: string;
+  colYoutube: string;
+  colStart: string;
+  colClip: string;
+  add: string;
+  save: string;
+  cancel: string;
+  remove: string;
+  confirmRemove: string;
+  empty: string;
+}
+
 export interface Strings {
   langName: string;
   /** `title` carries a `{name}` token, filled from the event row (FR-A5). */
@@ -318,7 +592,17 @@ export interface Strings {
   title: string;
   when: string;
   turn: string;
+  /** The cute note under the title, inside the hero card. */
+  heroNote: string;
+  /**
+   * What a screen reader hears in place of the hero mosaic. The tiles
+   * themselves are decoration and are hidden from it.
+   */
+  heroPhotosLabel: string;
   countdownUnits: [string, string, string, string];
+  details: DetailsStrings;
+  activities: ActivitiesStrings;
+  thanks: ThanksStrings;
   chapters: Chapter[];
   arcadeKicker: string;
   arcadeTitle: string;
@@ -331,6 +615,11 @@ export interface Strings {
   charades: CharadesStrings;
   songs: SongsStrings;
   arcade: ArcadeStrings;
+  hunt: HuntStrings;
+  headsUp: HeadsUpStrings;
+  keepsakes: KeepsakeStrings;
+  approvals: ApprovalStrings;
+  gamesConfig: GamesConfigStrings;
   admin: AdminStrings;
 }
 
@@ -338,23 +627,59 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
   en: {
     langName: 'English',
     once: 'Once upon a time…',
-    title: '{name} is turning one',
-    when: 'Sunday 13 December · 10:00 am · Arusha',
+    title: "{name}'s Berry First Birthday",
+    when: 'Saturday 12 December · 1:00 pm – 4:00 pm · Arusha',
     turn: 'Turn the page',
+    heroNote:
+      'One whole year of tiny socks, sticky fingers and the loudest laugh in the house. ' +
+      'Come and eat cake with us.',
+    heroPhotosLabel: "Photographs from Amelia's first year",
     countdownUnits: ['days', 'hrs', 'min', 'sec'],
+    details: {
+      kicker: 'Before you come',
+      title: 'The day itself',
+      note: 'Everything you need to find us.',
+      whenLabel: 'When',
+      whereLabel: 'Where',
+      dressLabel: 'What to wear',
+      bringLabel: 'What to bring',
+      dress: 'Berry red, soft pink, or whatever your little one will sit still in.',
+      bring:
+        'Just yourselves. If you would like to leave something, a note in the guestbook ' +
+        'is the gift we will keep.',
+      openMap: 'Open the map',
+      placeFallback: 'Arusha',
+      scheduleLink: 'See the day hour by hour',
+    },
+    activities: {
+      kicker: 'At the party',
+      title: 'Things to do',
+      description:
+        'There is a game for every age at this party, and a quieter corner of the site ' +
+        'for whoever would rather sit down with a slice of cake.',
+      keepsakeHeading: 'For the keepsake book',
+    },
+    thanks: {
+      kicker: 'The last page',
+      title: 'Thank you for coming',
+      body:
+        'Amelia will not remember this day — but we will, and one day she will see these ' +
+        'photographs and know how many people showed up for her. Thank you for giving us ' +
+        'your Sunday, finding the place and filling the garden with noise. It means ' +
+        'everything to us that you said yes.',
+      signoff: "With all our love, Amelia's family",
+    },
     chapters: [
       {
         kicker: 'Chapter one',
         title: 'The big day',
         description: "What's happening at the party, hour by hour.",
-        art: 'party\ntent',
         links: [{ label: 'Schedule', path: '/schedule' }],
       },
       {
         kicker: 'Chapter two',
         title: 'Her first year',
         description: 'A year of little moments, in photos.',
-        art: 'baby\nsteps',
         links: [
           { label: 'Memory timeline', path: '/memories' },
           { label: 'Gallery', path: '/gallery' },
@@ -364,7 +689,6 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
         kicker: 'Chapter three',
         title: 'Words for Amelia',
         description: 'Leave a note, a wish or a guess about her future.',
-        art: 'letter',
         links: [
           { label: 'Guestbook', path: '/guestbook' },
           { label: 'Wishes', path: '/wishes' },
@@ -584,6 +908,227 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
         trouble: 'The garden could not be reached. Try again in a moment.',
       },
     },
+    hunt: {
+      title: 'Photo hunt',
+      chapter: 'Berry photo hunt',
+      intro: 'Five things to photograph. The host checks each one.',
+      playingAs: 'Playing as {name}',
+      playingFor: 'Playing for {team}',
+      onMyOwn: 'On my own',
+      chooseTeam: 'Who are you playing for?',
+      notYou: 'Not you?',
+      yourName: 'Your name',
+      start: 'Start hunting',
+      points: '{n} pts',
+      progress: '{approved} approved · {waiting} waiting for the host · {togo} to go',
+      statusTodo: 'Take photo',
+      statusWaiting: 'Waiting',
+      statusApproved: 'Approved',
+      statusRejected: 'Try again',
+      takePhoto: 'Take photo',
+      retake: 'Try again',
+      sending: 'Sending…',
+      sent: 'Sent to the host',
+      waitingNote: 'The host will check it and put it on the big screen.',
+      rejectedNote: 'Not quite — have another go at this one.',
+      noMissions: 'The hunt has not been set up yet.',
+      loading: 'Loading the hunt…',
+      trouble: 'The hunt cannot be reached. Try again in a moment.',
+      tooBig: 'That photo is too large. Try again with a smaller one.',
+      notAnImage: 'That file is not a photo.',
+      imageTooLarge: 'That photo has too many pixels to use.',
+      nameMissing: 'Type your name so the host knows whose photo it is.',
+
+      reviewTitle: 'Photo hunt',
+      waitingPill: 'Waiting · {n}',
+      approvedPill: 'Approved · {n}',
+      rejectedPill: 'Rejected · {n}',
+      approve: 'Approve',
+      reject: 'Reject',
+      remove: 'Delete',
+      confirmRemove: 'Delete this photo for good?',
+      queueClear: 'Nothing waiting. Approved photos are on the TV.',
+      submittedBy: '{name} · {time}',
+      announceWinner: 'Announce winner',
+      stopAnnouncing: 'Stop announcing',
+      nobodyYet: 'No photos approved yet.',
+
+      tvTitle: 'Berry Photo Hunt',
+      leaderboard: 'Leaderboard',
+      joinLine: 'Scan the QR code by the cake table to join',
+      noPhotosYet: 'The first approved photo goes here',
+      winnerIs: '{name} wins the photo hunt!',
+    },
+    headsUp: {
+      categories: {
+        baby_things: 'Baby things',
+        animals: 'Animals',
+        food: 'Food',
+        cartoons: 'Disney & cartoons',
+        tanzania: 'Tanzania',
+        family: 'Family',
+        everyday: 'Everyday life',
+        funny: 'Funny situations',
+        music: 'Music',
+        birthday: 'Birthday theme',
+      },
+      difficulties: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
+      kicker: 'Phone on your forehead',
+      title: 'Berry Heads Up',
+      category: 'Category',
+      level: 'Level',
+      round: 'Round',
+      seconds: '{n} s',
+      tiltDown: 'Tilt down',
+      tiltDownWhat: 'got it, +1',
+      tiltUp: 'Tilt up',
+      tiltUpWhat: 'pass, −1',
+      allowAndStart: 'Allow motion & start',
+      startWithButtons: 'Start with buttons',
+      noSensor: "No motion sensor? You'll get on-screen buttons.",
+      motionRefused: 'No motion on this phone — use the buttons instead.',
+      getReady: 'On your forehead!',
+      turnSideways: 'Turn the phone sideways',
+      pass: 'Pass',
+      gotIt: 'Got it',
+      stop: 'End round',
+      timesUp: "Time's up!",
+      roundOver: 'Round over',
+      correctOne: '1 correct',
+      correctMany: '{n} correct',
+      passOne: '1 pass',
+      passMany: '{n} passes',
+      gotItList: 'Got it',
+      passedList: 'Passed',
+      nextPlayer: 'Next player',
+      leaderboard: 'Leaderboard',
+      backToSetup: 'Back',
+      yourName: 'Your name',
+      save: 'Save my round',
+      savedAs: 'Saved as {name}',
+      notYou: 'Not you?',
+      noWords: 'There are no words to play with yet.',
+      emptyCategory: 'Nothing in this one yet',
+      loading: 'Getting the words…',
+      trouble: 'The game cannot be reached. Try again in a moment.',
+      noRounds: 'Nobody has played yet.',
+    },
+    keepsakes: {
+      memoriesChapter: 'Chapter two',
+      memoriesTitle: 'Her first year',
+      memoriesEmpty: 'The timeline is still being written.',
+
+      galleryChapter: 'Chapter two',
+      galleryTitle: 'Gallery',
+      galleryGateTitle: "These photos are for Amelia's guests",
+      galleryGateBody: 'Type your name as it is on the guest list to open the gallery.',
+      yourName: 'Your name',
+      namePlaceholder: 'e.g. Neema Mushi',
+      openGallery: 'Open the gallery',
+      nameNotFound:
+        "We couldn't find that name. Try your full name, or ask Amelia's parents to add you.",
+      greeting: 'Hi, {name}',
+      albumAll: 'All',
+      albumFirstYear: 'First year',
+      albumPartyDay: 'Party day',
+      albumPhotoHunt: 'Photo hunt',
+      addPhotos: '+ Add your photos',
+      sending: 'Sending…',
+      waitingOne: '1 of your photos is waiting for approval',
+      waitingMany: '{n} of your photos are waiting for approval',
+      galleryEmpty: 'No photos here yet. Add the first one.',
+      notYou: 'Not you?',
+      tooBig: 'That photo is too large. Try again with a smaller one.',
+      notAnImage: 'That file is not a photo.',
+      imageTooLarge: 'That photo has too many pixels to use.',
+
+      guestbookChapter: 'Chapter three',
+      guestbookTitle: 'Guestbook',
+      signName: 'Your name',
+      signMessage: 'Write a note for Amelia to read one day…',
+      sign: 'Sign the guestbook',
+      signed: 'Signed. Thank you!',
+      guestbookEmpty: 'Be the first to sign it.',
+
+      predictionsChapter: 'Chapter three',
+      predictionsTitle: 'Predictions',
+      predictionsIntro: 'Guess who Amelia will grow up to be.',
+      seal: 'Seal my predictions',
+      sealed: 'Sealed. Thank you!',
+      openedAt18: "We'll open them on her 18th birthday",
+      predictionsEmpty: 'No questions yet.',
+      nothingAnswered: 'Answer at least one question first.',
+
+      wishesChapter: 'Chapter three',
+      wishesTitle: 'Birthday wishes',
+      wishPlaceholder: 'A line for Amelia…',
+      sendWish: 'Send my wish',
+      wishSent: 'Wish sent!',
+      wishSentBody: "It will appear on the wall once it's approved.",
+      theWall: 'The wishing wall',
+      wishesEmpty: 'The wall is waiting for its first wish.',
+
+      waitingForApproval: 'Waiting for approval',
+      loading: 'Loading…',
+      trouble: 'That could not be reached. Try again in a moment.',
+      nameMissing: 'Type your name.',
+      messageMissing: 'Write something first.',
+    },
+    approvals: {
+      kicker: 'Nothing shows until you approve it',
+      title: 'Approvals',
+      all: 'All · {n}',
+      guestbook: 'Guestbook',
+      wishes: 'Wishes',
+      predictions: 'Predictions',
+      photos: 'Photos',
+      approve: 'Approve',
+      reject: 'Reject',
+      queueClear: 'Nothing waiting. Everything guests have sent is decided.',
+      showRejected: 'Show rejected',
+      showWaiting: 'Show waiting',
+      kinds: {
+        guestbook: 'Guestbook',
+        wish: 'Wish',
+        prediction: 'Prediction',
+        photo: 'Photo',
+      },
+    },
+    gamesConfig: {
+      title: 'Games',
+      tabs: {
+        songs: 'Songs',
+        charades: 'Charades prompts',
+        headsUp: 'Heads Up words',
+        missions: 'Hunt missions',
+        levels: 'Berry Match levels',
+        teams: 'Teams',
+      },
+      manageIn: 'This list is edited in the Django admin for now.',
+      openAdmin: 'Open in Django admin',
+      count: '{n} rows',
+      colText: 'English',
+      colTextSw: 'Swahili',
+      colCategory: 'Category',
+      colDifficulty: 'Level',
+      colPoints: 'Points',
+      colActive: 'On',
+      colName: 'Name',
+      colOrder: 'Order',
+      colGoal: 'Goal',
+      colMoves: 'Moves',
+      colKinds: 'Berry kinds',
+      colLevel: 'Level',
+      colYoutube: 'YouTube id',
+      colStart: 'Start',
+      colClip: 'Clip',
+      add: '+ Add',
+      save: 'Save',
+      cancel: 'Cancel',
+      remove: 'Remove',
+      confirmRemove: 'Remove this row?',
+      empty: 'Nothing here yet.',
+    },
     admin: {
       signInTitle: 'Admin sign-in',
       email: 'Email',
@@ -639,7 +1184,7 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       dateLineEn: 'Date line (English)',
       dateLineSw: 'Date line (Kiswahili)',
       dateLineHelp:
-        'Shown under the title on the homepage. Written by hand, so change it yourself whenever you move the start time — nothing rewrites it. Swahili counts the hours from dawn, where 10:00 am is "saa nne asubuhi", which no date formatter will produce.',
+        'Shown under the title on the homepage. Written by hand, so change it yourself whenever you move the start time — nothing rewrites it. Swahili counts the hours from dawn, where 1:00 pm is "saa saba mchana", which no date formatter will produce.',
       saved: 'Saved',
       siteBaseUrl: 'Site address',
       siteBaseUrlHelp:
@@ -673,23 +1218,59 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
   sw: {
     langName: 'Kiswahili',
     once: 'Hapo zamani za kale…',
-    title: '{name} anatimiza mwaka mmoja',
-    when: 'Jumapili 13 Desemba · Saa 4:00 asubuhi · Arusha',
+    title: 'Sikukuu ya Kwanza ya {name}',
+    when: 'Jumamosi 12 Desemba · Saa 7:00 mchana – 10:00 jioni · Arusha',
     turn: 'Fungua ukurasa',
+    heroNote:
+      'Mwaka mzima wa soksi ndogo, vidole vya kunata na kicheko kikubwa zaidi nyumbani. ' +
+      'Njoo tule keki pamoja.',
+    heroPhotosLabel: 'Picha za mwaka wa kwanza wa Amelia',
     countdownUnits: ['siku', 'saa', 'dakika', 'sekunde'],
+    details: {
+      kicker: 'Kabla ya kuja',
+      title: 'Siku ya sherehe',
+      note: 'Kila kitu unachohitaji kutufikia.',
+      whenLabel: 'Lini',
+      whereLabel: 'Wapi',
+      dressLabel: 'Mavazi',
+      bringLabel: 'Ulete nini',
+      dress: 'Rangi nyekundu ya stroberi, pinki laini, au chochote mtoto wako atakalotulia nacho.',
+      bring:
+        'Njoo wewe mwenyewe. Ukipenda kuacha kitu, ujumbe kwenye kitabu cha wageni ni ' +
+        'zawadi tutakayoitunza.',
+      openMap: 'Fungua ramani',
+      placeFallback: 'Arusha',
+      scheduleLink: 'Tazama siku saa kwa saa',
+    },
+    activities: {
+      kicker: 'Kwenye sherehe',
+      title: 'Mambo ya kufanya',
+      description:
+        'Kuna mchezo kwa kila rika kwenye sherehe hii, na kona tulivu ya tovuti kwa ' +
+        'yeyote anayependa kukaa chini na kipande cha keki.',
+      keepsakeHeading: 'Kwa kitabu cha kumbukumbu',
+    },
+    thanks: {
+      kicker: 'Ukurasa wa mwisho',
+      title: 'Asante kwa kuja',
+      body:
+        'Amelia hataikumbuka siku hii — lakini sisi tutaikumbuka, na siku moja ataona ' +
+        'picha hizi na kujua watu wangapi walifika kwa ajili yake. Asante kwa kutupa ' +
+        'Jumapili yako, kwa kutufikia na kwa kuijaza bustani kelele. Ni jambo kubwa ' +
+        'kwetu kwamba ulikubali kuja.',
+      signoff: 'Kwa upendo wote, familia ya Amelia',
+    },
     chapters: [
       {
         kicker: 'Sura ya kwanza',
         title: 'Siku yenyewe',
         description: 'Kinachoendelea kwenye sherehe, saa kwa saa.',
-        art: 'party\ntent',
         links: [{ label: 'Ratiba', path: '/schedule' }],
       },
       {
         kicker: 'Sura ya pili',
         title: 'Mwaka wake wa kwanza',
         description: 'Mwaka wa matukio madogo, kwa picha.',
-        art: 'baby\nsteps',
         links: [
           { label: 'Kumbukumbu', path: '/memories' },
           { label: 'Picha', path: '/gallery' },
@@ -699,7 +1280,6 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
         kicker: 'Sura ya tatu',
         title: 'Maneno kwa Amelia',
         description: 'Acha ujumbe, salamu ya heri au utabiri kuhusu maisha yake ya baadaye.',
-        art: 'letter',
         links: [
           { label: 'Kitabu cha wageni', path: '/guestbook' },
           { label: 'Salamu za heri', path: '/wishes' },
@@ -919,6 +1499,227 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
         trouble: 'Bustani haikupatikana. Jaribu tena baada ya muda.',
       },
     },
+    hunt: {
+      title: 'Msako wa picha',
+      chapter: 'Msako wa picha za stroberi',
+      intro: 'Vitu vitano vya kupiga picha. Mwenyeji atapitia kila moja.',
+      playingAs: 'Unacheza kama {name}',
+      playingFor: 'Unachezea {team}',
+      onMyOwn: 'Peke yangu',
+      chooseTeam: 'Unachezea nani?',
+      notYou: 'Si wewe?',
+      yourName: 'Jina lako',
+      start: 'Anza msako',
+      points: 'pointi {n}',
+      progress: '{approved} zimekubaliwa · {waiting} zinasubiri mwenyeji · {togo} zimebaki',
+      statusTodo: 'Piga picha',
+      statusWaiting: 'Inasubiri',
+      statusApproved: 'Imekubaliwa',
+      statusRejected: 'Jaribu tena',
+      takePhoto: 'Piga picha',
+      retake: 'Jaribu tena',
+      sending: 'Inatuma…',
+      sent: 'Imetumwa kwa mwenyeji',
+      waitingNote: 'Mwenyeji ataipitia na kuiweka kwenye skrini kubwa.',
+      rejectedNote: 'Bado kidogo — jaribu hii tena.',
+      noMissions: 'Msako haujapangwa bado.',
+      loading: 'Inapakia msako…',
+      trouble: 'Msako haupatikani. Jaribu tena baada ya muda mfupi.',
+      tooBig: 'Picha hiyo ni kubwa mno. Jaribu nyingine ndogo.',
+      notAnImage: 'Faili hiyo si picha.',
+      imageTooLarge: 'Picha hiyo ina pikseli nyingi mno.',
+      nameMissing: 'Andika jina lako ili mwenyeji ajue picha ni ya nani.',
+
+      reviewTitle: 'Msako wa picha',
+      waitingPill: 'Zinasubiri · {n}',
+      approvedPill: 'Zimekubaliwa · {n}',
+      rejectedPill: 'Zimekataliwa · {n}',
+      approve: 'Kubali',
+      reject: 'Kataa',
+      remove: 'Ondoa',
+      confirmRemove: 'Ondoa picha hii kabisa?',
+      queueClear: 'Hakuna inayosubiri. Picha zilizokubaliwa zipo kwenye TV.',
+      submittedBy: '{name} · {time}',
+      announceWinner: 'Tangaza mshindi',
+      stopAnnouncing: 'Acha kutangaza',
+      nobodyYet: 'Hakuna picha iliyokubaliwa bado.',
+
+      tvTitle: 'Msako wa Picha za Stroberi',
+      leaderboard: 'Jedwali la washindi',
+      joinLine: 'Skani msimbo wa QR ulio kwenye meza ya keki ujiunge',
+      noPhotosYet: 'Picha ya kwanza iliyokubaliwa itakuja hapa',
+      winnerIs: '{name} ameshinda msako wa picha!',
+    },
+    headsUp: {
+      categories: {
+        baby_things: 'Vitu vya mtoto',
+        animals: 'Wanyama',
+        food: 'Chakula',
+        cartoons: 'Katuni',
+        tanzania: 'Tanzania',
+        family: 'Familia',
+        everyday: 'Maisha ya kila siku',
+        funny: 'Mambo ya kuchekesha',
+        music: 'Muziki',
+        birthday: 'Sherehe ya kuzaliwa',
+      },
+      difficulties: { easy: 'Rahisi', medium: 'Wastani', hard: 'Ngumu' },
+      kicker: 'Simu kwenye paji la uso',
+      title: 'Berry Heads Up',
+      category: 'Aina',
+      level: 'Kiwango',
+      round: 'Raundi',
+      seconds: 'sekunde {n}',
+      tiltDown: 'Inamisha chini',
+      tiltDownWhat: 'umepata, +1',
+      tiltUp: 'Inamisha juu',
+      tiltUpWhat: 'ruka, −1',
+      allowAndStart: 'Ruhusu mwendo na uanze',
+      startWithButtons: 'Anza na vitufe',
+      noSensor: 'Hakuna kitambua mwendo? Utapata vitufe kwenye skrini.',
+      motionRefused: 'Simu hii haitumii mwendo — tumia vitufe.',
+      getReady: 'Weka kwenye paji la uso!',
+      turnSideways: 'Geuza simu ulalo',
+      pass: 'Ruka',
+      gotIt: 'Nimepata',
+      stop: 'Maliza raundi',
+      timesUp: 'Muda umeisha!',
+      roundOver: 'Raundi imeisha',
+      correctOne: 'sahihi 1',
+      correctMany: 'sahihi {n}',
+      passOne: 'iliyorukwa 1',
+      passMany: 'zilizorukwa {n}',
+      gotItList: 'Nimepata',
+      passedList: 'Zilizorukwa',
+      nextPlayer: 'Mchezaji mwingine',
+      leaderboard: 'Jedwali la washindi',
+      backToSetup: 'Rudi',
+      yourName: 'Jina lako',
+      save: 'Hifadhi raundi yangu',
+      savedAs: 'Imehifadhiwa kama {name}',
+      notYou: 'Si wewe?',
+      noWords: 'Hakuna maneno ya kuchezea bado.',
+      emptyCategory: 'Hakuna kitu hapa bado',
+      loading: 'Inaleta maneno…',
+      trouble: 'Mchezo haupatikani. Jaribu tena baada ya muda mfupi.',
+      noRounds: 'Hakuna aliyecheza bado.',
+    },
+    keepsakes: {
+      memoriesChapter: 'Sura ya pili',
+      memoriesTitle: 'Mwaka wake wa kwanza',
+      memoriesEmpty: 'Ratiba ya kumbukumbu bado inaandikwa.',
+
+      galleryChapter: 'Sura ya pili',
+      galleryTitle: 'Picha',
+      galleryGateTitle: 'Picha hizi ni za wageni wa Amelia',
+      galleryGateBody: 'Andika jina lako kama lilivyo kwenye orodha ya wageni ili ufungue.',
+      yourName: 'Jina lako',
+      namePlaceholder: 'mf. Neema Mushi',
+      openGallery: 'Fungua picha',
+      nameNotFound:
+        'Hatukulipata jina hilo. Jaribu jina lako kamili, au waombe wazazi wa Amelia wakuongeze.',
+      greeting: 'Habari, {name}',
+      albumAll: 'Zote',
+      albumFirstYear: 'Mwaka wa kwanza',
+      albumPartyDay: 'Siku ya sherehe',
+      albumPhotoHunt: 'Msako wa picha',
+      addPhotos: '+ Ongeza picha zako',
+      sending: 'Inatuma…',
+      waitingOne: 'Picha yako 1 inasubiri idhini',
+      waitingMany: 'Picha zako {n} zinasubiri idhini',
+      galleryEmpty: 'Hakuna picha bado. Ongeza ya kwanza.',
+      notYou: 'Si wewe?',
+      tooBig: 'Picha hiyo ni kubwa mno. Jaribu nyingine ndogo.',
+      notAnImage: 'Faili hiyo si picha.',
+      imageTooLarge: 'Picha hiyo ina pikseli nyingi mno.',
+
+      guestbookChapter: 'Sura ya tatu',
+      guestbookTitle: 'Kitabu cha wageni',
+      signName: 'Jina lako',
+      signMessage: 'Andika ujumbe Amelia atakaosoma siku moja…',
+      sign: 'Saini kitabu',
+      signed: 'Imesainiwa. Asante!',
+      guestbookEmpty: 'Kuwa wa kwanza kusaini.',
+
+      predictionsChapter: 'Sura ya tatu',
+      predictionsTitle: 'Utabiri',
+      predictionsIntro: 'Bashiri Amelia atakuwa nani akikua.',
+      seal: 'Funga utabiri wangu',
+      sealed: 'Umefungwa. Asante!',
+      openedAt18: 'Tutaufungua siku yake ya kuzaliwa ya 18',
+      predictionsEmpty: 'Hakuna maswali bado.',
+      nothingAnswered: 'Jibu angalau swali moja kwanza.',
+
+      wishesChapter: 'Sura ya tatu',
+      wishesTitle: 'Salamu za heri',
+      wishPlaceholder: 'Mstari mmoja kwa Amelia…',
+      sendWish: 'Tuma salamu yangu',
+      wishSent: 'Salamu imetumwa!',
+      wishSentBody: 'Itaonekana ukutani baada ya kupitishwa.',
+      theWall: 'Ukuta wa salamu',
+      wishesEmpty: 'Ukuta unasubiri salamu ya kwanza.',
+
+      waitingForApproval: 'Inasubiri idhini',
+      loading: 'Inapakia…',
+      trouble: 'Haikupatikana. Jaribu tena baada ya muda mfupi.',
+      nameMissing: 'Andika jina lako.',
+      messageMissing: 'Andika kitu kwanza.',
+    },
+    approvals: {
+      kicker: 'Hakuna kinachoonekana hadi ukubali',
+      title: 'Idhini',
+      all: 'Zote · {n}',
+      guestbook: 'Kitabu cha wageni',
+      wishes: 'Salamu',
+      predictions: 'Utabiri',
+      photos: 'Picha',
+      approve: 'Kubali',
+      reject: 'Kataa',
+      queueClear: 'Hakuna inayosubiri. Kila kitu kimeamuliwa.',
+      showRejected: 'Onyesha zilizokataliwa',
+      showWaiting: 'Onyesha zinazosubiri',
+      kinds: {
+        guestbook: 'Kitabu',
+        wish: 'Salamu',
+        prediction: 'Utabiri',
+        photo: 'Picha',
+      },
+    },
+    gamesConfig: {
+      title: 'Michezo',
+      tabs: {
+        songs: 'Nyimbo',
+        charades: 'Vidokezo vya charades',
+        headsUp: 'Maneno ya Heads Up',
+        missions: 'Kazi za msako',
+        levels: 'Viwango vya Berry Match',
+        teams: 'Timu',
+      },
+      manageIn: 'Orodha hii inahaririwa kwenye Django admin kwa sasa.',
+      openAdmin: 'Fungua kwenye Django admin',
+      count: 'safu {n}',
+      colText: 'Kiingereza',
+      colTextSw: 'Kiswahili',
+      colCategory: 'Aina',
+      colDifficulty: 'Kiwango',
+      colPoints: 'Pointi',
+      colActive: 'Imewashwa',
+      colName: 'Jina',
+      colOrder: 'Mpangilio',
+      colGoal: 'Lengo',
+      colMoves: 'Hatua',
+      colKinds: 'Aina za matunda',
+      colLevel: 'Kiwango',
+      colYoutube: 'Kitambulisho cha YouTube',
+      colStart: 'Anza',
+      colClip: 'Urefu',
+      add: '+ Ongeza',
+      save: 'Hifadhi',
+      cancel: 'Ghairi',
+      remove: 'Ondoa',
+      confirmRemove: 'Ondoa safu hii?',
+      empty: 'Hakuna kitu hapa bado.',
+    },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',
       email: 'Barua pepe',
@@ -974,7 +1775,7 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       dateLineEn: 'Mstari wa tarehe (Kiingereza)',
       dateLineSw: 'Mstari wa tarehe (Kiswahili)',
       dateLineHelp:
-        'Unaonekana chini ya kichwa kwenye ukurasa wa kwanza. Umeandikwa kwa mkono, kwa hiyo ubadilishe mwenyewe kila unapobadilisha saa ya kuanza — hakuna kinachoubadilisha kiotomatiki. Kiswahili huhesabu saa kuanzia asubuhi, ambapo 10:00 am ni "saa nne asubuhi".',
+        'Unaonekana chini ya kichwa kwenye ukurasa wa kwanza. Umeandikwa kwa mkono, kwa hiyo ubadilishe mwenyewe kila unapobadilisha saa ya kuanza — hakuna kinachoubadilisha kiotomatiki. Kiswahili huhesabu saa kuanzia asubuhi, ambapo 1:00 pm ni "saa saba mchana".',
       saved: 'Imehifadhiwa',
       siteBaseUrl: 'Anwani ya tovuti',
       siteBaseUrlHelp:
@@ -1007,11 +1808,38 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
   },
 };
 
-/** The five game names shown on the arcade strip. Titles are not translated. */
-export const ARCADE_STRIP = [
-  'Nappy Dash',
-  'Charades',
-  'Guess That Song',
-  'Berry Match',
-  'Dino Run',
+/**
+ * One drawing per keepsake chapter, read by position, the way the arcade's
+ * blurbs are. Not copy — which is why it is a const here and no longer an
+ * `art` string sitting in both languages saying the same thing.
+ */
+export const CHAPTER_ICONS: IconName[] = ['tent', 'photos', 'letter'];
+
+/**
+ * The twelve tiles of the homepage mosaic, in the order they are laid out.
+ *
+ * Not copy, which is why it is a const and not a string table: the grid is
+ * decoration behind the title card and is hidden from assistive technology
+ * (`heroPhotosLabel` is what a screen reader hears instead). Each name is the
+ * file under `public/photos/`, matched by a rule in `features/home/home.scss`.
+ *
+ * Twelve rather than nine or ten: it divides by 3, 4 and 6, which is exactly
+ * the column count the grid uses on a phone, a tablet and a laptop, so no
+ * screen is ever left with a hole in the mosaic. The order runs roughly
+ * oldest to newest, and puts the birthday-ish tiles on the bottom row, which
+ * is the row a phone still shows under the card.
+ */
+export const HERO_PHOTOS = [
+  'newborn',
+  'first-sips',
+  'first-smile',
+  'at-the-beach',
+  'with-mum',
+  'sunday-best',
+  'with-dad',
+  'little-crown',
+  'giggles',
+  'candles',
+  'family',
+  'bunny-ears',
 ];

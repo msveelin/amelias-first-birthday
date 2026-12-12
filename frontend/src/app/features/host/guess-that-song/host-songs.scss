@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 // H3 — the design's three columns: playlist, the clip, the scores.
 .gts {
   display: grid;
@@ -157,12 +159,15 @@
 // 400x225, visible, nothing over it. YouTube requires an embedded player to
 // be at least 200x200 and unobscured, so this box is never collapsed, hidden
 // or covered, even when there is no song to play.
+// YouTube needs the player visible and unobscured, so it cannot be hidden on
+// a narrow screen — it shrinks instead, keeping 16:9 so the clip is never
+// letterboxed inside its own frame.
 .gts__playerframe {
-  width: 400px;
-  height: 225px;
+  width: min(100%, 400px);
+  aspect-ratio: 16 / 9;
   border-radius: 14px;
   overflow: hidden;
-  background: repeating-linear-gradient(45deg, var(--ink-raised) 0 10px, #332d29 10px 20px);
+  background: repeating-linear-gradient(45deg, var(--ink-raised) 0 10px, #35201c 10px 20px);
   flex: none;
 }
 
@@ -310,7 +315,7 @@
 }
 
 // A smaller laptop: the columns stack rather than squeezing a 400px player.
-@media (max-width: 1240px) {
+@include bp.down(bp.$xl) {
   .gts {
     grid-template-columns: minmax(0, 1fr) 320px;
   }
@@ -320,7 +325,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@include bp.down(bp.$lg) {
   .gts {
     grid-template-columns: minmax(0, 1fr);
   }

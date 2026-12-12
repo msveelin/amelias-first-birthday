@@ -39,20 +39,20 @@ const PX_PER_METRE = 40;
 const GROUND_HEIGHT = 118;
 
 // -- the palette, from the design's tokens ---------------------------------
-const HILLS = 0xccdbb2; // --color-accent-2-300
-const BUSHES = 0xaebf92; // --color-accent-2-400
-const GROUND = 0x728157; // --color-accent-2-600
-const GROUND_DEEP = 0x56633f; // --color-accent-2-700
-const GRASS = 0x8fa073; // --color-accent-2-500
+const HILLS = 0xbef59e; // --color-accent-2-300
+const BUSHES = 0x9fed72; // --color-accent-2-400
+const GROUND = 0x59b422; // --color-accent-2-600
+const GROUND_DEEP = 0x377016; // --color-accent-2-700
+const GRASS = 0x7fe147; // --color-accent-2-500
 const DINO = 0xffffff;
-const STRAWBERRY = 0xc8434f;
-const GOLDEN = 0xe8b631;
-const INK = 0x201e1d;
+const STRAWBERRY = 0xe00000;
+const GOLDEN = 0xffa97b; // --color-accent-400
+const INK = 0x2b1612;
 
 /** The two obstacles, as the design draws the one it draws. */
 const OBSTACLE_COLOURS: Record<Ending, number> = {
-  basket: 0xb5824f,
-  mushroom: 0xcdbfa6,
+  basket: 0xa74c1b, // --color-accent-700
+  mushroom: 0xe0cfbe, // --color-neutral-300
 };
 
 /**
@@ -256,7 +256,7 @@ class GardenScene extends Phaser.Scene {
       const radius = width / 2;
       const golden = thing.kind === 'golden';
       if (golden) {
-        // The design's `box-shadow: 0 0 0 5px rgba(232,182,49,.3)`.
+        // The design's `box-shadow: 0 0 0 5px rgba(255,169,123,.3)`.
         parts.push(this.add.circle(0, 0, radius + 5, GOLDEN, 0.3));
       }
       parts.push(this.add.circle(0, 0, golden ? radius : radius - 1, golden ? GOLDEN : STRAWBERRY));

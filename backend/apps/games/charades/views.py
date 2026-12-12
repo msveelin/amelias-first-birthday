@@ -96,6 +96,41 @@ class Draw(APIView):
         return response
 
 
+class Prompts(ListCreateAPIView):
+    """
+    `/api/games/charades/prompts/` — the prompt bank, for screen AD4.
+
+    **Admin only to read, unlike every other game's content.** Heads Up words
+    and hunt missions are public because the guest holding the phone is meant
+    to see them; a charades prompt is the one thing in this app that stops
+    being a game the moment the wrong person reads it. The drawing endpoint
+    above goes to lengths to keep it off every screen but the performer's,
+    and a public list of all 63 would make that pointless.
+    """
+
+    serializer_class = PromptSerializer
+    queryset = CharadesPrompt.objects.all()
+    #: Unpaginated. The whole bank is a few hundred rows at most, the
+    #: config screen (AD4) shows it as one editable table, and a client that
+    #: asked for page one of a word bank would quietly offer to edit the
+    #: first fifty words and hide the rest.
+    pagination_class = None
+
+    def get_queryset(self):
+        prompts = CharadesPrompt.objects.all()
+        category = self.request.query_params.get("category", "")
+        if category in Category.values:
+            prompts = prompts.filter(category=category)
+        return prompts
+
+
+class PromptDetail(RetrieveUpdateDestroyAPIView):
+    """Admin only, for the same reason."""
+
+    queryset = CharadesPrompt.objects.all()
+    serializer_class = PromptSerializer
+
+
 class Rounds(ListCreateAPIView):
     """
     `/api/games/charades/rounds/` — the record of what happened.

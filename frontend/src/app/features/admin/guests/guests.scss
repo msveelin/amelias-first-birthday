@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 .guests {
   display: flex;
   flex-direction: column;
@@ -21,7 +23,7 @@
   gap: 14px;
   align-items: end;
 
-  @media (max-width: 900px) {
+  @include bp.down(bp.$lg) {
     grid-template-columns: 1fr;
   }
 }

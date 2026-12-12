@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 // T3 — dark, centred, read from across a garden.
 //
 // Sized in viewport fractions from the design's 1280x720 rather than pinned to
@@ -149,7 +151,7 @@
   color: var(--strawberry-accent);
 }
 
-@media (max-width: 760px) {
+@include bp.down(bp.$md) {
   .tvs__teams {
     flex-direction: column;
   }

@@ -1,4 +1,11 @@
-// H1-H4 frame. A laptop screen the host stands at, not a phone.
+@use '../../../../styles/breakpoints' as bp;
+
+// H1-H4 frame.
+//
+// A laptop screen the host stands at — but the host is a person at a party
+// with a phone in their pocket, and the bar used to run 1014px wide whatever
+// it was opened on, so a phone got a row of controls sliding off the right
+// edge. It wraps now, and the game switcher scrolls on its own.
 .host {
   min-height: 100dvh;
   display: flex;
@@ -9,9 +16,13 @@
 .hostbar {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
-  padding: 16px 28px;
+  gap: 12px clamp(10px, 1.6vw, 18px);
+  padding: 14px clamp(16px, 2.4vw, 28px);
+  padding-top: calc(14px + var(--safe-top));
+  padding-left: calc(clamp(16px, 2.4vw, 28px) + var(--safe-left));
+  padding-right: calc(clamp(16px, 2.4vw, 28px) + var(--safe-right));
   background: var(--color-text);
   color: var(--color-bg);
 }
@@ -28,6 +39,14 @@
   padding: 4px;
   border-radius: var(--radius-pill);
   background: var(--ink-raised);
+  // Four games will not fit across a phone, and they are not going to be
+  // dropped: the switcher scrolls inside its own pill.
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
 }
 
 .hostbar__game {
@@ -84,7 +103,18 @@
 
 .host__work {
   flex: 1;
-  padding: 28px;
   // The work area is plain: no gingham behind a 130px stopwatch.
   min-height: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  padding-bottom: calc(clamp(16px, 2.4vw, 28px) + var(--safe-bottom));
+  padding-left: calc(clamp(16px, 2.4vw, 28px) + var(--safe-left));
+  padding-right: calc(clamp(16px, 2.4vw, 28px) + var(--safe-right));
+}
+
+// Below a laptop the bar is two or three wrapped rows, and `margin-left: auto`
+// on the first status would shove it alone onto a line of its own.
+@include bp.down(bp.$lg) {
+  .hostbar__tv { margin-left: 0; }
+
+  .hostbar__open { margin-left: auto; }
 }

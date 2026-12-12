@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 // A1 — the arcade's front door. Phone first, like every guest screen.
 .ahead {
   position: relative;
@@ -99,9 +101,18 @@
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  // A striped placeholder, as everywhere else, until the art is licensed.
-  background: repeating-linear-gradient(45deg, #f6e2de 0 6px, #efd5d0 6px 12px);
+  display: grid;
+  place-items: center;
+  padding: 14px;
 }
+
+// The well is tinted by what kind of game it is, in the same pair of colours
+// the row's own type pill wears — so the drawing and the pill agree without
+// a guest having to read either.
+.agame__art--party { background: var(--strawberry-pink); color: var(--strawberry-ink); }
+.agame__art--solo  { background: var(--color-accent-2-200); color: var(--color-accent-2-800); }
+.agame__art--hunt,
+.agame__art--group { background: var(--color-accent-200); color: var(--color-accent-800); }
 
 .agame__words {
   flex: 1;
@@ -138,3 +149,61 @@
 .agame__type--solo  { background: var(--color-accent-2-200); color: var(--color-accent-2-800); }
 .agame__type--hunt  { background: var(--color-accent-200); color: var(--color-accent-800); }
 .agame__type--group { background: var(--color-accent-200); color: var(--color-accent-800); }
+
+
+// ===========================================================================
+// A tablet and up
+//
+// The dark header ran edge to edge while the list of games sat in a 560px
+// column, so the title and the first game started at different places on the
+// page. Both sit in the same column now, and the rows become a shelf of
+// cards — seven full-width bars across a laptop is a list of nothing.
+// ===========================================================================
+@include bp.up(bp.$md) {
+  .ahead__bar,
+  .ahead__words {
+    @include bp.container(1060px);
+  }
+
+  .ahead__bar { padding-block: 20px 12px; }
+
+  .ahead__words {
+    padding-top: 4px;
+    gap: 6px;
+  }
+
+  .ahead h1 { font-size: clamp(38px, 4.4vw, 56px); }
+
+  .ahead__intro {
+    max-width: 48ch;
+    font-size: 15px;
+  }
+
+  .agames {
+    max-width: 1060px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    padding: clamp(20px, 3vw, 32px) clamp(16px, 4vw, 40px)
+             calc(48px + var(--safe-bottom));
+  }
+
+  .agame {
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .agame__art {
+    width: 70px;
+    height: 70px;
+  }
+
+  .agame__name { font-size: 18px; }
+  .agame__desc { font-size: 13px; }
+}
+
+// The arcade is a list of things to tap, so the rows keep a finger's worth of
+// height even when the text in them is one short line.
+@include bp.touch {
+  .agame { min-height: 72px; }
+}

@@ -6,6 +6,10 @@ from .models import (
     CharadesPrompt,
     CharadesRound,
     DinoRunScore,
+    HeadsUpScore,
+    HeadsUpWord,
+    HuntEntry,
+    HuntMission,
     NappyAttempt,
     Song,
     SongGuess,
@@ -134,4 +138,73 @@ class DinoRunScoreAdmin(admin.ModelAdmin):
         "ran_for_ms",
         "ended_by",
         "recorded_at",
+    )
+
+
+@admin.register(HuntMission)
+class HuntMissionAdmin(admin.ModelAdmin):
+    """
+    Where the hunt's missions are written until the games config screen (AD4).
+
+    Both languages are editable side by side, as on the schedule screen: a
+    mission with no Swahili is then visible here rather than discovered by a
+    guest at the party.
+    """
+
+    list_display = ("position", "title_en", "title_sw", "points", "active")
+    list_display_links = ("title_en",)
+    list_editable = ("position", "points", "active")
+    ordering = ("position", "pk")
+
+
+@admin.register(HuntEntry)
+class HuntEntryAdmin(admin.ModelAdmin):
+    """
+    The submitted photographs. The host screen (H4) is the real tool.
+
+    `status` and `points` are editable here because this is also the place to
+    put right a photo approved by a mis-tap when the host's laptop has gone
+    home. Everything else is read-only: the hunter's folded name, the sizes and
+    the review stamp are all worked out on the way in.
+    """
+
+    list_display = ("mission", "hunter_name", "team", "status", "points", "submitted_at")
+    list_filter = ("status", "mission")
+    search_fields = ("hunter_name",)
+    readonly_fields = (
+        "hunter_key",
+        "photo",
+        "thumbnail",
+        "width",
+        "height",
+        "submitted_at",
+        "reviewed_at",
+        "reviewed_by",
+    )
+
+
+@admin.register(HeadsUpWord)
+class HeadsUpWordAdmin(admin.ModelAdmin):
+    """
+    The Heads Up word bank, until the games config screen (AD4) covers it.
+
+    Ninety words ship seeded and the owner is meant to add to them: a word
+    bank is the one part of this app that gets better the more somebody who
+    knows the family writes into it.
+    """
+
+    list_display = ("text_en", "text_sw", "category", "difficulty")
+    list_filter = ("category", "difficulty")
+    search_fields = ("text_en", "text_sw")
+
+
+@admin.register(HeadsUpScore)
+class HeadsUpScoreAdmin(admin.ModelAdmin):
+    """Read-only: the arithmetic is checked on the way in and not here."""
+
+    list_display = ("player_name", "score", "correct", "passed", "category", "recorded_at")
+    list_filter = ("category", "difficulty")
+    search_fields = ("player_name",)
+    readonly_fields = tuple(
+        field.name for field in HeadsUpScore._meta.fields if field.name != "id"
     )

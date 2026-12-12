@@ -1,0 +1,96 @@
+<section class="hhunt">
+  <header class="hhunt__top">
+    @for (pill of pills(); track pill.key) {
+      <button
+        type="button"
+        class="hhunt__pill"
+        [class.hhunt__pill--on]="queue() === pill.key"
+        [attr.aria-pressed]="queue() === pill.key"
+        (click)="show(pill.key)">
+        {{ pill.label }}
+      </button>
+    }
+
+    <button
+      type="button"
+      class="btn btn--outline hhunt__announce"
+      [class.hhunt__announce--on]="announced()"
+      [disabled]="!winner()"
+      (click)="toggleAnnounce()">
+      {{ announced() ? t().hunt.stopAnnouncing : t().hunt.announceWinner }}
+    </button>
+  </header>
+
+  @if (error()) {
+    <p class="hhunt__error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="hhunt__empty">{{ t().admin.loading }}</p>
+  } @else if (entries().length === 0) {
+    <p class="hhunt__empty">
+      {{ queue() === 'waiting' ? t().hunt.queueClear : t().hunt.nobodyYet }}
+    </p>
+  }
+
+  <div class="hhunt__grid">
+    @for (entry of entries(); track entry.id) {
+      <article class="shot">
+        <!--
+          The thumbnail, not the full photo: this grid shows six at a time and
+          the host is deciding yes or no, not inspecting grain. The full one is
+          a click away in a new tab for the cases where they need to.
+        -->
+        <a class="shot__frame" [href]="entry.photo_url" target="_blank" rel="noopener">
+          <img class="shot__img" [src]="entry.thumbnail_url" [alt]="entry.mission_title" />
+        </a>
+
+        <div class="shot__foot">
+          <div class="shot__who">
+            <span class="shot__mission">{{ entry.mission_title }}</span>
+            <span class="shot__by">{{ submittedLine(entry) }}</span>
+          </div>
+
+          @if (entry.status === 'waiting') {
+            <button
+              type="button"
+              class="btn btn--sage shot__act"
+              [disabled]="isBusy(entry.id)"
+              (click)="review(entry, 'approve')">
+              {{ t().hunt.approve }}
+            </button>
+            <button
+              type="button"
+              class="btn btn--pink shot__act"
+              [disabled]="isBusy(entry.id)"
+              (click)="review(entry, 'reject')">
+              {{ t().hunt.reject }}
+            </button>
+          } @else {
+            <span
+              class="pill"
+              [class.pill--approved]="entry.status === 'approved'"
+              [class.pill--retry]="entry.status === 'rejected'">
+              {{ statusLabel(entry.status) }}
+            </span>
+            <button
+              type="button"
+              class="btn btn--outline shot__act"
+              [disabled]="isBusy(entry.id)"
+              (click)="review(entry, entry.status === 'approved' ? 'reject' : 'approve')">
+              {{ entry.status === 'approved' ? t().hunt.reject : t().hunt.approve }}
+            </button>
+          }
+
+          <button
+            type="button"
+            class="linkbtn shot__remove"
+            [disabled]="isBusy(entry.id)"
+            (click)="remove(entry)">
+            {{ t().hunt.remove }}
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>

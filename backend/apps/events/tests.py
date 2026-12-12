@@ -59,8 +59,9 @@ class ScheduleTests(APITestCase):
         res = self.client.get(reverse("schedule-list"))
 
         self.assertEqual(res.status_code, status.HTTP_200_OK)
-        # The sample lines from the design ship as a starting point.
-        self.assertEqual(res.data[0]["at"], "10:00")
+        # The sample lines from the design ship as a starting point, moved
+        # to the afternoon the party actually runs (events 0005).
+        self.assertEqual(res.data[0]["at"], "13:00")
         self.assertEqual(res.data[0]["title_en"], "Welcome to the garden")
 
     def test_the_whole_schedule_comes_back_unpaginated(self):

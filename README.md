@@ -1,7 +1,7 @@
 # Our Little Berry
 
-A strawberry-themed web app for **Amelia's first birthday** — Sunday 13 December 2026,
-10:00 am East Africa Time, Arusha. A keepsake website guests visit before and after the
+A strawberry-themed web app for **Amelia's first birthday** — Saturday 12 December 2026,
+1:00 pm to 4:00 pm East Africa Time, Arusha. A keepsake website guests visit before and after the
 party, plus the **Strawberry Arcade**, seven games played during it.
 
 Angular 20 · SCSS · Django 6.1 + DRF · MySQL · Django Channels · Phaser
@@ -78,8 +78,8 @@ Then sign in at http://localhost:4200/admin.
 backend/.venv/Scripts/python.exe backend/manage.py test apps
 ```
 
-The frontend has tests too — the Berry Match and Dino Run rules, forty specs
-between them — but **`ng test` cannot run from this folder**. Angular's test builder writes the project's absolute
+The frontend has tests too — the Berry Match, Dino Run and Heads Up rules,
+sixty-five specs between them — but **`ng test` cannot run from this folder**. Angular's test builder writes the project's absolute
 path into a generated module without quoting it, and this path has an
 apostrophe in it (`amelia's first birthday`), so the bundle fails to parse
 before a single spec runs. Renaming the folder to something without one fixes
@@ -105,7 +105,9 @@ Delivery order is SRS section 10. Done so far:
 - [x] **6. Guess That Song** (FR-H4) — host with the YouTube clip, TV and team phones
 - [x] **7. Berry Match** (screens A1, A2) — the arcade's front door and the first Phaser game
 - [x] **8. Berry Dino Run** (screen A3) — the endless garden, and the keyboard path
-- [ ] 9–11. The remaining two games and the photo hunt, in SRS order
+- [x] **9. Berry Photo Hunt** (A6, H4, T4) — uploads, the host's review, the TV wall
+- [x] **10. Berry Heads Up** (A4, A5) — tilt to answer, with buttons that always work
+- [x] **11. The keepsake screens** (W3–W8) and the dashboard's approvals and game config (AD3, AD4)
 
 ### What 2d covers
 
@@ -144,7 +146,7 @@ would be worthless on the day. Set it before printing.
 The event row is the single source for the party's date, so the homepage
 countdown follows it rather than a constant in the Angular source. The date
 line under the title is two hand-written columns, one per language, because
-Swahili counts the hours from dawn — 10:00 am is "saa nne asubuhi", which no
+Swahili counts the hours from dawn — 1:00 pm is "saa saba mchana", which no
 date formatter produces. **It does not follow the start time: change it
 yourself if you move the party.**
 
@@ -216,7 +218,13 @@ A round will still run with no phone claimed. A phone can go flat, and a host
 who can see the prompt behind **Peek** can whisper it and carry on.
 
 **Teams and prompts ship seeded** — three teams and 63 prompts, two easy, three
-medium and two hard in each of the nine categories, in both languages. The team
+medium and two hard in each of the nine categories, in both languages. They live
+in `apps/games/charades/prompts.py`, and the rule for adding one is written at
+the top of it: **a prompt is a concrete, well-known thing one person can mime
+and a team can shout** — an elephant, a bicycle, a broom. Not a scene. The first
+bank was full of little scenes and they were unplayable; the performer could not
+find a place to start and the team had no word to shout even when they knew
+exactly what was being acted. The team
 names are from the design's mockup and are meant to be replaced: until the games
 config screen (AD4) exists, rename them in the Django admin at
 http://localhost:8000/admin/games/team/, where the prompts can be edited too.
@@ -341,6 +349,93 @@ about a run, the MariaDB date lookup that silently finds nothing, and why the
 language switch is in the top bar:
 [docs/architecture/0008-dino-run.md](docs/architecture/0008-dino-run.md).
 
+### What 9 covers
+
+| | |
+|---|---|
+| `GET /api/games/photo-hunt/missions/` | public — the list of things to photograph |
+| `GET /api/games/photo-hunt/mine/?name=&team=` | public — one hunter's own progress |
+| `GET /api/games/photo-hunt/board/` | public — the leaderboard and the approved photos |
+| `POST /api/games/photo-hunt/entries/` | **public** — a guest sends a photograph in |
+| `GET /api/games/photo-hunt/entries/?status=` | **admin** — the review queue |
+| `POST /api/games/photo-hunt/entries/<id>/review/` | admin — Approve or Reject |
+| `/arcade/photo-hunt` | screen A6, a guest's phone |
+| `/host/photo-hunt` | screen H4, the review grid |
+| `/tv/photo-hunt` | screen T4, the polaroid wall |
+
+**The permissions run backwards here.** A guest with no sign-in has to be able
+to *send* a photograph, and nobody but the host may *read* the ones waiting —
+a list of unapproved photos is exactly what "nothing shows until you approve
+it" is about.
+
+**No photograph is stored as it arrived.** Every upload is re-encoded, which
+is what removes the EXIF a phone attaches — including the GPS coordinates of
+the house. The orientation is applied first, because it lives in the tag being
+thrown away, and the file is saved under a random name, because Django serves
+`media/` as plain files and an API that refuses to name a file cannot protect
+one whose name can be guessed.
+
+A mission pays once however many of its photos are approved, and the hunt's
+board is its own: it includes guests who never joined a team.
+[docs/architecture/0009-photo-hunt.md](docs/architecture/0009-photo-hunt.md).
+
+### What 10 covers
+
+| | |
+|---|---|
+| `GET /api/games/heads-up/rules/` | public — what a pass costs, and the round lengths |
+| `GET /api/games/heads-up/categories/` | public — the ten chips and what is in them |
+| `GET /api/games/heads-up/deck/?category=&difficulty=` | public, `no-store` — a round's words |
+| `GET`/`POST` `/api/games/heads-up/scores/` | public — the board, and saving a round |
+| `GET`/`POST` `/api/games/heads-up/words/` | the word bank; **admin to write** |
+| `/arcade/heads-up` | screens A4 and A5 |
+
+**The tilt has never been tested on a real forehead**, and cannot be from a
+laptop. The reading it acts on is derived and unit-tested — it uses
+`cos(beta)·cos(gamma)`, which is independent of the compass and of which way
+the phone was turned into landscape — but down meaning "got it" is unverified.
+So the on-screen buttons are not a fallback: they are always there, and screen
+A4 offers "Start with buttons" beside "Allow motion & start".
+
+Ninety words ship seeded across ten categories, in
+`apps/games/heads_up/words.py`. **Every one is a thing a room full of people can
+describe out loud** — animals they have seen, food they have eaten, things in the
+house. Difficulty is how long a word takes to describe, not how obscure it is.
+A round is dealt a whole deck rather than a word at a time, and a thin difficulty
+widens to its category so a round cannot end by running out.
+[docs/architecture/0010-heads-up.md](docs/architecture/0010-heads-up.md).
+
+### What 11 covers
+
+| | |
+|---|---|
+| `GET`/`POST` `/api/memories/` | the timeline; public to read, admin to write |
+| `POST /api/gallery/open/` | the name check (FR-W7) |
+| `GET`/`POST` `/api/gallery/photos/?name=&album=` | the grid, and adding to it |
+| `GET`/`POST` `/api/guestbook/`, `/api/wishes/` | approved rows; anyone may write |
+| `GET`/`POST` `/api/predictions/`, `/api/predictions/questions/` | the four questions and the answers |
+| `GET /api/approvals/`, `POST /api/approvals/<kind>/<id>/` | **admin** — the one queue |
+| `GET`/`POST` `/api/games/charades/prompts/` | **admin in both directions** |
+| `/memories`, `/gallery`, `/guestbook`, `/predictions`, `/wishes` | screens W3 to W8 |
+| `/admin/approvals`, `/admin/games` | screens AD3 and AD4 |
+
+**Nothing a guest writes is visible to anybody until an admin approves it** —
+not to other guests, and not on the page the guest wrote it on. The four kinds
+share one shape (`apps/moderation.py`) and one queue (`apps/approvals.py`), so
+screen AD3 is a list with two buttons per row rather than four screens.
+
+**The gallery's name check is a soft gate and the code says so.** Anybody who
+knows a guest's name can type it and get in; there is no password, because the
+design does not ask for one. What it buys is that the gallery is not simply
+open, and the check is enforced on every endpoint rather than only on the way
+in. There is a test asserting the gate's openness as a property, so nobody
+later mistakes it for security.
+
+The admin's game config screen is one table used six times, driven by a column
+spec per tab. Charades prompts are the one game's content that is admin-only
+to *read*: a prompt stops being a game the moment the wrong person sees it.
+[docs/architecture/0011-keepsakes.md](docs/architecture/0011-keepsakes.md).
+
 ## Notes carried over from the design
 
 The design handoff overrides three things in the SRS:
@@ -358,8 +453,9 @@ from the design handoff; the dashboard, schedule, host and arcade copy in
 `core/i18n/translations.ts` was written for this build and has had no review at
 all. The host and game strings matter more than most: the TV takes its language
 from the host and guests read it across the garden, and **the 63 charades
-prompts are read off a phone by a guest, mid-party, with their team watching**.
-Song titles and artists are not translated at all — a song's name is its name.
+prompts and the 90 Heads Up words are read off a phone by a guest, mid-party,
+with their team watching**. Song titles and artists are not translated at all —
+a song's name is its name.
 
 ## Before this leaves the laptop
 
@@ -369,6 +465,16 @@ Song titles and artists are not translated at all — a song's name is its name.
   one, not the placeholder in `.env.example`
 - **Set the site address** on the event screen, then print the QR cards from
   `/admin/qr` — the codes are built from it
-- Play both arcade games on a real phone and tune them: the five Berry Match
-  levels in the admin, the five Dino Run pacing constants in
-  `core/games/dino-run/engine.ts`. Neither has been played by a child
+- Play the three arcade games on a real phone and tune them: the five Berry
+  Match levels and the hunt's missions from `/admin/games`, and the five Dino
+  Run pacing constants in `core/games/dino-run/engine.ts`. None has been
+  played by a child
+- **Hold a phone to your forehead and check Heads Up.** Down should mean "got
+  it" and up should mean "pass". The reading is derived and tested but has
+  never met a real device; if it is backwards, flip the sign of `lean` in
+  `core/games/heads-up/engine.ts`. The on-screen buttons work either way
+- Write the memory timeline (`/admin/memories` does not exist — use
+  http://localhost:8000/admin/memories/memory/) and add the guest list, or
+  the gallery lets nobody in
+- Add the song playlist from `/admin/games`, then play every clip once: a
+  rights holder can block embedding per video and nothing says so in advance

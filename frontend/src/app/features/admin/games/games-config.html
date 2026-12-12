@@ -1,0 +1,140 @@
+<section class="cfg">
+  <header class="page-head">
+    <h1>{{ t().gamesConfig.title }}</h1>
+  </header>
+
+  <div class="cfg__tabs">
+    @for (tab of tabs; track tab.key) {
+      <button
+        type="button"
+        class="cfg__tab"
+        [class.cfg__tab--on]="tabKey() === tab.key"
+        [attr.aria-pressed]="tabKey() === tab.key"
+        (click)="show(tab.key)">
+        {{ tabLabel(tab) }}
+      </button>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="cfg__error">{{ error() }}</p>
+  }
+
+  <div class="cfg__table">
+    <div class="cfg__head" [style.grid-template-columns]="template()">
+      @for (column of tab().columns; track column.field) {
+        <span>{{ label(column) }}</span>
+      }
+      <span></span>
+    </div>
+
+    @if (loading()) {
+      <p class="cfg__empty">{{ t().admin.loading }}</p>
+    } @else if (rows().length === 0 && !adding()) {
+      <p class="cfg__empty">{{ t().gamesConfig.empty }}</p>
+    }
+
+    @for (row of rows(); track row.id) {
+      @if (editingId() === row.id) {
+        <div class="cfg__row cfg__row--edit" [style.grid-template-columns]="template()">
+          @for (column of tab().columns; track column.field) {
+            <span class="cfg__cell">
+              @if (column.kind === 'bool') {
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="label(column)"
+                  [checked]="$any(draftValue(column))"
+                  (change)="setDraft(column, $any($event.target).checked)" />
+              } @else if (column.kind === 'select') {
+                <select
+                  class="field__select field__select--sm"
+                  [attr.aria-label]="label(column)"
+                  [value]="draftValue(column)"
+                  (change)="setDraft(column, $any($event.target).value)">
+                  @for (option of column.options; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
+                </select>
+              } @else {
+                <input
+                  class="field__input field__input--sm"
+                  [type]="column.kind === 'number' ? 'number' : 'text'"
+                  [attr.aria-label]="label(column)"
+                  [value]="draftValue(column)"
+                  (input)="setDraft(column, $any($event.target).value)" />
+              }
+            </span>
+          }
+          <span class="cfg__acts">
+            <button type="button" class="linkbtn" [disabled]="saving()" (click)="save()">
+              {{ t().gamesConfig.save }}
+            </button>
+            <button type="button" class="linkbtn" (click)="cancel()">
+              {{ t().gamesConfig.cancel }}
+            </button>
+          </span>
+        </div>
+      } @else {
+        <div class="cfg__row" [style.grid-template-columns]="template()">
+          @for (column of tab().columns; track column.field) {
+            <span class="cfg__cell">{{ cellOf(row, column) }}</span>
+          }
+          <span class="cfg__acts">
+            <button type="button" class="linkbtn" (click)="edit(row)">{{ t().admin.edit }}</button>
+            <button type="button" class="linkbtn" (click)="remove(row)">
+              {{ t().gamesConfig.remove }}
+            </button>
+          </span>
+        </div>
+      }
+    }
+
+    @if (adding()) {
+      <div class="cfg__row cfg__row--edit" [style.grid-template-columns]="template()">
+        @for (column of tab().columns; track column.field) {
+          <span class="cfg__cell">
+            @if (column.kind === 'bool') {
+              <input
+                type="checkbox"
+                [attr.aria-label]="label(column)"
+                [checked]="$any(draftValue(column))"
+                (change)="setDraft(column, $any($event.target).checked)" />
+            } @else if (column.kind === 'select') {
+              <select
+                class="field__select field__select--sm"
+                [attr.aria-label]="label(column)"
+                [value]="draftValue(column)"
+                (change)="setDraft(column, $any($event.target).value)">
+                @for (option of column.options; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            } @else {
+              <input
+                class="field__input field__input--sm"
+                [type]="column.kind === 'number' ? 'number' : 'text'"
+                [attr.aria-label]="label(column)"
+                [value]="draftValue(column)"
+                (input)="setDraft(column, $any($event.target).value)" />
+            }
+          </span>
+        }
+        <span class="cfg__acts">
+          <button type="button" class="linkbtn" [disabled]="saving()" (click)="save()">
+            {{ t().gamesConfig.save }}
+          </button>
+          <button type="button" class="linkbtn" (click)="cancel()">
+            {{ t().gamesConfig.cancel }}
+          </button>
+        </span>
+      </div>
+    }
+
+    <div class="cfg__foot">
+      <span class="cfg__count">{{ countLine() }}</span>
+      <button type="button" class="btn btn--primary" [disabled]="adding()" (click)="add()">
+        {{ t().gamesConfig.add }}
+      </button>
+    </div>
+  </div>
+</section>

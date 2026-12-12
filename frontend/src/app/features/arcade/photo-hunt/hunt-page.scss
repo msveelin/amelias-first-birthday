@@ -1,0 +1,253 @@
+@use '../../../../styles/breakpoints' as bp;
+
+// A6 — the photo hunt on a guest's phone: gingham header with the hunt's card
+// in it, then one row per mission with a status pill.
+.hunt {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.hunt__head { flex: none; }
+
+.hunt__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(16px + var(--safe-top)) calc(22px + var(--safe-right)) 12px
+           calc(22px + var(--safe-left));
+  font: 600 14px var(--font-body);
+}
+
+.hunt__exit {
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.85;
+
+  &:hover { opacity: 1; }
+}
+
+.hunt__card {
+  margin: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hunt__who {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.hunt__playing {
+  font: 700 20px/1 var(--font-hand);
+  color: var(--strawberry-deep);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hunt__points {
+  flex: none;
+  font: 700 14px var(--font-body);
+}
+
+.hunt__title {
+  margin: 0;
+  font: 400 28px/1.05 var(--font-heading);
+}
+
+.hunt__intro {
+  margin: 0;
+  font: 500 13px/1.45 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// The five-segment bar. One segment per mission, coloured by its state, so
+// the bar and the pills below it cannot tell different stories.
+.hunt__bars {
+  display: flex;
+  gap: 5px;
+}
+
+.hunt__seg {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: #ecd2c8;
+}
+
+.hunt__seg--approved { background: var(--color-accent-2-500); }
+.hunt__seg--waiting  { background: var(--color-accent-300); }
+.hunt__seg--rejected { background: var(--strawberry-pink-deep); }
+
+.hunt__progress {
+  font: 500 12.5px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.hunt__change { align-self: flex-start; }
+
+.hunt__teamlabel {
+  font: 600 12.5px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.hunt__teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+// -- the mission rows ----------------------------------------------------
+.hunt__list {
+  flex: 1;
+  padding: 6px calc(18px + var(--safe-right)) calc(28px + var(--safe-bottom))
+           calc(18px + var(--safe-left));
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hunt__note {
+  margin: 14px 4px;
+  font: 500 13px/1.5 var(--font-body);
+  color: var(--color-neutral-700);
+  text-align: center;
+}
+
+.mrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: var(--color-card);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mrow__art {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  overflow: hidden;
+  // The striped stand-in until the mission artwork is licensed (NFR-7); a
+  // submitted photo's thumbnail covers it once there is one.
+  background: repeating-linear-gradient(45deg, #eadccc 0 6px, #e2d2c0 6px 12px);
+}
+
+.mrow__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mrow__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mrow__title {
+  font: 400 16px var(--font-heading);
+}
+
+.mrow__desc {
+  font: 500 12.5px/1.35 var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+.mrow__hint {
+  font: 500 11.5px/1.35 var(--font-body);
+  color: var(--color-accent-800);
+}
+
+.mrow__end {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+// The actionable pill. It is a button, so it needs a button's manners: a
+// tap target the design's 12px type does not give it on its own, and a
+// visible focus ring for the keyboard.
+.mrow__tap {
+  border: 0;
+  padding: 10px 14px;
+  min-height: 38px;
+  cursor: pointer;
+
+  &:disabled { cursor: progress; }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-2-600);
+    outline-offset: 2px;
+  }
+}
+
+// Off-screen rather than `display:none`: a hidden input cannot be clicked
+// programmatically in every browser, and this one is opened from a button.
+.hunt__picker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+// ===========================================================================
+// A tablet and up
+//
+// The same answer as the arcade's front door, for the same reason: five
+// mission rows stretched across a laptop are five lines of nothing. The hunt
+// card and the rows share one column, and the rows become a shelf.
+// ===========================================================================
+@include bp.up(bp.$md) {
+  .hunt__bar,
+  .hunt__card {
+    @include bp.container(1060px);
+  }
+
+  .hunt__bar { padding-block: 20px 14px; }
+
+  .hunt__card { padding: 22px 26px; }
+
+  .hunt__title { font-size: clamp(30px, 3.4vw, 40px); }
+  .hunt__intro { font-size: 14.5px; max-width: 60ch; }
+
+  .hunt__list {
+    width: 100%;
+    max-width: 1060px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: start;
+    gap: 12px;
+    padding-top: 16px;
+  }
+
+  // The note stands under the shelf, not inside it as a one-column cell.
+  .hunt__note { grid-column: 1 / -1; }
+
+  .mrow { align-items: flex-start; }
+
+  .mrow__art {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+// A pill that is also the button for submitting a photo. 38px is a pill's
+// height; 44 is a finger's.
+@include bp.touch {
+  .mrow__tap { min-height: 44px; }
+}

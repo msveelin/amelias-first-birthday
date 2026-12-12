@@ -1,0 +1,59 @@
+<article class="prd">
+  <olb-guest-header
+    [chapter]="t().keepsakes.predictionsChapter"
+    [heading]="t().keepsakes.predictionsTitle"
+    [subtitle]="t().keepsakes.predictionsIntro" />
+
+  <section class="prd__body">
+    @if (sealed()) {
+      <div class="prd__done">
+        <span class="prd__donetitle">{{ t().keepsakes.sealed }}</span>
+        <span class="prd__donebody">{{ t().keepsakes.waitingForApproval }}</span>
+      </div>
+    } @else {
+      <div class="field">
+        <label class="field__label" for="prd-name">{{ t().keepsakes.yourName }}</label>
+        <input
+          id="prd-name"
+          class="field__input"
+          type="text"
+          autocomplete="name"
+          maxlength="80"
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event)" />
+      </div>
+
+      @if (loaded() && asked().length === 0) {
+        <p class="prd__empty">{{ t().keepsakes.predictionsEmpty }}</p>
+      }
+
+      @for (item of asked(); track item.id) {
+        <div class="qcard">
+          <label class="qcard__q" [attr.for]="'prd-' + item.id">{{ item.question }}</label>
+          <input
+            class="qcard__a"
+            type="text"
+            maxlength="120"
+            [id]="'prd-' + item.id"
+            [placeholder]="item.placeholder"
+            [ngModel]="answerFor(item.id)"
+            (ngModelChange)="setAnswer(item.id, $event)" />
+        </div>
+      }
+
+      <button
+        type="button"
+        class="btn btn--primary btn--block"
+        [disabled]="!canSeal()"
+        (click)="seal()">
+        {{ sending() ? t().keepsakes.loading : t().keepsakes.seal }}
+      </button>
+
+      @if (error()) {
+        <span class="field__error prd__error">{{ error() }}</span>
+      }
+    }
+
+    <span class="prd__later">{{ t().keepsakes.openedAt18 }}</span>
+  </section>
+</article>

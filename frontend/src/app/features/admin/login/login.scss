@@ -1,4 +1,5 @@
 @use '../../../../styles/motifs' as m;
+@use '../../../../styles/breakpoints' as bp;
 
 .signin {
   min-height: 100vh;
@@ -6,8 +7,8 @@
   grid-template-columns: 1fr 1fr;
   background: var(--color-bg);
 
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+  @include bp.down(bp.$lg) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -18,27 +19,23 @@
   justify-content: center;
   padding: 40px;
 
-  @media (max-width: 900px) {
-    min-height: 220px;
-    padding: 28px;
+  @include bp.down(bp.$lg) {
+    min-height: 200px;
+    padding: 24px;
   }
 }
 
 .signin__art {
-  width: 300px;
-  height: 330px;
-  max-width: 100%;
+  // One expression instead of a size and an override: the window is as wide
+  // as the panel lets it be, between a phone's 150px and the design's 300.
+  --arch-w: clamp(150px, 22vw, 300px);
+  height: calc(var(--arch-w) * 1.1);
   box-sizing: border-box;
   @include m.arched-window(10px);
   @include m.art-placeholder();
   display: flex;
   align-items: center;
   justify-content: center;
-
-  @media (max-width: 900px) {
-    width: 160px;
-    height: 170px;
-  }
 }
 
 .signin__form {
@@ -46,11 +43,12 @@
   flex-direction: column;
   justify-content: center;
   gap: 20px;
-  padding: 48px clamp(24px, 9vw, 120px);
+  padding: clamp(32px, 5vw, 48px) clamp(24px, 9vw, 120px);
+  padding-bottom: calc(clamp(32px, 5vw, 48px) + var(--safe-bottom));
 
   h1 {
     margin: 0;
-    font: 400 42px/1.05 var(--font-heading);
+    font: 400 clamp(32px, 4.2vw, 42px)/1.05 var(--font-heading);
   }
 }
 
