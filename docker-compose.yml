@@ -1,4 +1,5 @@
-# The whole project: MariaDB, Django (daphne) and nginx serving the Angular build.
+# MariaDB and Django (daphne). The Angular build and the uploads are served by
+# the server's own nginx straight from this folder (docker/nginx.conf).
 # Start it with ./deploy.sh, which writes the .env this file reads.
 name: amelia-berry
 
@@ -41,24 +42,13 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       DB_HOST: db
       DB_PORT: "3306"
-    volumes:
-      - media:/app/media
-      - static:/app/staticfiles
-
-  web:
-    build:
-      context: .
-      dockerfile: docker/web.Dockerfile
-    restart: unless-stopped
-    depends_on:
-      - backend
+    # loopback only: the server's nginx is the public door
     ports:
-      - "${HTTP_PORT:-80}:80"
+      - "127.0.0.1:${BACKEND_PORT:-8021}:8000"
+    # in the repository folder, where the server's nginx reads them
     volumes:
-      - media:/srv/media:ro
-      - static:/srv/static:ro
+      - ./backend/media:/app/media
+      - ./backend/staticfiles:/app/staticfiles
 
 volumes:
   db-data:
-  media:
-  static:
