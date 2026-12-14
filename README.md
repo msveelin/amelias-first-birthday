@@ -89,6 +89,45 @@ it; until then the specs can only be run against a copy at a clean path.
 npm --prefix frontend test -- --watch=false --browsers=ChromeHeadless
 ```
 
+## On the deployed site
+
+`deploy.sh` puts the whole project behind the server's own nginx. Two things
+about the deployed site are not obvious from a laptop, and both have already
+cost an afternoon.
+
+**Django's admin is at `/django-admin/`, not `/admin/`.** The Angular
+dashboard owns `/admin` in the browser (screens AD1 to AD4), and nginx hands
+every path it does not recognise to the built Angular app — so `/admin/`
+reaches the dashboard and never reaches Django. The path is set by
+`DJANGO_ADMIN_PATH` in `docker-compose.yml` and matched by a `location` block
+in `docker/nginx.conf`; locally, where nothing sits in front of Django, it
+stays at `/admin/`.
+
+**The memory timeline and the gallery are managed there, not in the
+dashboard.** Their entries in the dashboard's sidebar are deliberately
+greyed out: the design handoff draws nav entries for them but no screens, so
+none were built. Until that changes:
+
+| | |
+|---|---|
+| Add a memory (FR-W5) | `/django-admin/memories/memory/add/` — the photo box runs the upload through the same pipeline a guest's does |
+| Manage gallery photos | `/django-admin/gallery/galleryphoto/` |
+| Approve what guests send | the dashboard's **Approvals** screen, which does work |
+| Add guests so the gallery opens | the dashboard's **Guests** screen |
+
+A guest adds their own photographs through `/gallery` after typing a name on
+the guest list — there is no admin upload screen for the gallery because that
+was never the way in.
+
+**Only a superuser can open Django's admin.** Every account can sign into the
+dashboard, but `create_user` sets `is_staff = False`, so an account made any
+way other than `createsuperuser` will be refused by `/django-admin/` while
+working perfectly at `/admin`. To promote one:
+
+```bash
+docker compose exec backend python manage.py shell -c "from django.contrib.auth import get_user_model; U=get_user_model(); u=U.objects.get(email='you@example.com'); u.is_staff=u.is_superuser=True; u.save()"
+```
+
 ## Where things stand
 
 Delivery order is SRS section 10. Done so far:
