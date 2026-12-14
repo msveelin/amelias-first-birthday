@@ -1,0 +1,169 @@
+// The memory timeline in the dashboard: a form that opens above the list,
+// and one row per moment, oldest first as the guest page shows them.
+.amem {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.amem__error {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--strawberry-pink);
+  color: var(--strawberry-ink);
+  font: 600 13px var(--font-body);
+}
+
+.amem__empty {
+  margin: 0;
+  font: 500 14px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// -- the form ------------------------------------------------------------
+.amem__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// Both languages side by side, so a missing Swahili is visible rather than
+// discovered by a guest.
+.amem__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px 16px;
+}
+
+.amem__published {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amem__photo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.amem__chosen {
+  font: 600 13px var(--font-body);
+  color: var(--color-accent-2-700);
+  overflow-wrap: anywhere;
+}
+
+.amem__actions {
+  display: flex;
+  gap: 8px;
+}
+
+// -- the list ------------------------------------------------------------
+.amem__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mrow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+// A draft is dimmed rather than hidden: it is still on this screen, and the
+// pill says why it is not on the guest page.
+.mrow--draft { opacity: 0.72; }
+
+.mrow__art {
+  flex: none;
+  width: 84px;
+  height: 64px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg, #eadccc 0 8px, #e2d2c0 8px 16px);
+}
+
+.mrow__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mrow__nophoto {
+  font: 600 10px var(--font-body);
+  color: var(--color-neutral-600);
+  text-align: center;
+  padding: 0 4px;
+}
+
+.mrow__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mrow__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mrow__age {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--strawberry);
+  color: #fff;
+  font: 700 11.5px var(--font-body);
+}
+
+.mrow__date {
+  font: 500 12.5px var(--font-body);
+  color: var(--color-neutral-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.mrow__title {
+  font: 400 18px var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+.mrow__sw {
+  font: 500 13px var(--font-body);
+  color: var(--color-neutral-700);
+  overflow-wrap: anywhere;
+}
+
+.mrow__caption {
+  font: 600 15px var(--font-hand);
+  color: var(--color-neutral-700);
+  overflow-wrap: anywhere;
+}
+
+.mrow__acts {
+  flex: none;
+  display: flex;
+  gap: 10px;
+}
+
+.amem__picker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

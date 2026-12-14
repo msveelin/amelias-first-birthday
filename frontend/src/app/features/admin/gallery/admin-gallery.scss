@@ -1,0 +1,153 @@
+// The gallery in the dashboard: filter pills, an upload card, and a grid of
+// photographs with their state and what can be done about it.
+.agal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.agal__pill {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  color: var(--color-text);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+
+  &--on {
+    background: var(--color-text);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+.agal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.agal__albums {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+// Why the hunt's photographs are not in this grid, said where somebody
+// would otherwise go looking for them.
+.agal__note {
+  font: 500 12.5px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// -- adding the family's own ---------------------------------------------
+.agal__add {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.agal__who {
+  flex: 1;
+  min-width: 220px;
+}
+
+.agal__album {
+  flex: none;
+}
+
+.agal__addbtn { flex: none; }
+
+.agal__error {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--strawberry-pink);
+  color: var(--strawberry-ink);
+  font: 600 13px var(--font-body);
+}
+
+.agal__empty {
+  margin: 0;
+  font: 500 14px var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+// -- the grid ------------------------------------------------------------
+// Said as a column width rather than a count, so it thins down to a phone
+// without a breakpoint for every step.
+.agal__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+.gshot {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+// The photograph keeps its shape rather than a fixed height: these are
+// family photos and plenty of them are portraits.
+.gshot__frame {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: repeating-linear-gradient(45deg, #eadccc 0 8px, #e2d2c0 8px 16px);
+}
+
+.gshot__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gshot__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 4px 4px;
+}
+
+.gshot__by {
+  font: 500 12.5px var(--font-body);
+  color: var(--color-neutral-700);
+  overflow-wrap: anywhere;
+}
+
+.gshot__acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gshot__act {
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+.gshot__remove {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-neutral-600);
+}
+
+.agal__picker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

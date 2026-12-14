@@ -146,10 +146,15 @@ being able to see all of them is the point of the screen.
 
 ## Known gaps
 
-- **Memories and the gallery have no dashboard screen.** The design draws
-  nav entries for them but no AD screen, so they are edited in the Django
-  admin. The nav items are non-clickable, as the unbuilt sections have been
-  since step 2d.
+- ~~**Memories and the gallery have no dashboard screen.**~~ Built after the
+  party, once the gap stopped being theoretical: on the deployed site the
+  Django admin sits at a different address, so a greyed-out nav entry
+  pointing at it was a dead end. `/admin/memories` and `/admin/gallery` now
+  do the work, and two decisions came with them. An admin uploading to the
+  gallery is **not** required to be on the guest list — the family are not
+  guests — and their uploads do **not** wait for approval, because they are
+  the person who would approve them. The same endpoint answers a guest and an
+  admin differently by who is asking; see `apps/gallery/views.py`.
 - **Nothing prunes `media/`.** Rejected photographs keep their files.
 - **The Swahili across all eight screens is unreviewed**, as everywhere else.
 - The gallery grid loads every approved photograph at once. At this party's

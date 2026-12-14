@@ -44,6 +44,11 @@ export interface GalleryPhoto {
   original_url: string;
   width: number;
   height: number;
+  /**
+   * Always `approved` on the guest screen — it is sent nothing else — and
+   * any of the three on the dashboard's.
+   */
+  status: 'waiting' | 'approved' | 'rejected';
   created_at: string;
 }
 
@@ -52,6 +57,9 @@ export interface GalleryPage {
   name: string;
   /** The design's "2 of your photos are waiting for approval". */
   waiting: number;
+  /** Admin only: how many are in each state, for the filter pills. */
+  counts?: Record<string, number>;
+  total?: number;
 }
 
 export interface GuestOpened {
@@ -142,6 +150,49 @@ export class Keepsakes {
 
   wish(name: string, message: string): Observable<Note> {
     return this.api.post<Note>('/wishes/', { author_name: name, message });
+  }
+
+
+  // -- the dashboard's own calls (screens the design never drew) ------------
+
+  /**
+   * Every photograph, whatever state it is in.
+   *
+   * The same endpoint the gallery screen uses, without a name: the server
+   * answers an authenticated caller with the lot. See `apps/gallery/views.py`
+   * for why that is one endpoint and not two.
+   */
+  allPhotos(status: string, album: Album | ''): Observable<GalleryPage> {
+    const params: Record<string, string> = {};
+    if (status) params['status'] = status;
+    if (album) params['album'] = album;
+    return this.api.get<GalleryPage>('/gallery/photos/', params);
+  }
+
+  removePhoto(id: number): Observable<void> {
+    return this.api.delete<void>(`/gallery/photos/${id}/`);
+  }
+
+  // -- the memory timeline, from the dashboard -----------------------------
+
+  /**
+   * Add or change a memory.
+   *
+   * `FormData` because a memory carries a photograph, and the content type is
+   * left to `HttpClient` — writing `multipart/form-data` by hand omits the
+   * boundary and Django cannot parse the body.
+   */
+  saveMemory(id: number | null, fields: Record<string, string>, photo: File | null) {
+    const form = new FormData();
+    for (const [key, value] of Object.entries(fields)) form.append(key, value);
+    if (photo) form.append('photo', photo, photo.name || 'photo.jpg');
+    return id
+      ? this.api.patch<Memory>(`/memories/${id}/`, form)
+      : this.api.post<Memory>('/memories/', form);
+  }
+
+  removeMemory(id: number): Observable<void> {
+    return this.api.delete<void>(`/memories/${id}/`);
   }
 
   // -- predictions, screen W7 ----------------------------------------------

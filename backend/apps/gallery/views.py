@@ -57,19 +57,54 @@ class OpenGallery(APIView):
 
 class Photos(APIView):
     """
-    `/api/gallery/photos/` — the grid on screen W5.
+    `/api/gallery/photos/` — the grid on screen W5, and the dashboard's.
 
-    `?name=` is the gate and `?album=` is the chip. Approved photographs only,
-    plus the hunt's approved entries under the photo-hunt album: those are
-    already approved photographs of this party, and a guest looking at the
-    gallery has no reason to care which screen they arrived through.
+    **It answers two different people.** A guest gives `?name=` and gets the
+    approved photographs, which is screen W5. A signed-in admin gives no name
+    and gets everything, including what is still waiting, which is the
+    dashboard's gallery screen. One endpoint because it is one collection;
+    the difference is who is asking, not what is being asked for.
+
+    `?album=` is the chip either way, and `?status=` narrows the admin's view.
+
+    The hunt's approved entries come in under the photo-hunt album for a
+    guest: those are already approved photographs of this party, and a guest
+    has no reason to care which screen they arrived through. An admin does
+    not see them here — they belong to the host's own review screen (H4),
+    and a second place to approve them would be a second answer.
     """
 
     permission_classes = (AllowAny,)
 
     def get(self, request):
-        guest = _guest_or_refuse(request.query_params.get("name", ""))
         album = request.query_params.get("album", "")
+        if request.user.is_authenticated:
+            return Response(self.for_an_admin(request, album))
+        return Response(self.for_a_guest(request, album))
+
+    def for_an_admin(self, request, album: str) -> dict:
+        """Everything, in whatever state, for the dashboard."""
+        rows = GalleryPhoto.objects.all()
+        wanted = request.query_params.get("status", "")
+        if wanted in Status.values:
+            rows = rows.filter(status=wanted)
+        if album in Album.values:
+            rows = rows.filter(album=album)
+
+        rows = list(rows)
+        return {
+            "photos": PhotoSerializer(rows, many=True).data,
+            "name": "",
+            "waiting": GalleryPhoto.objects.filter(status=Status.WAITING).count(),
+            "counts": {
+                state: GalleryPhoto.objects.filter(status=state).count()
+                for state in Status.values
+            },
+            "total": GalleryPhoto.objects.count(),
+        }
+
+    def for_a_guest(self, request, album: str) -> dict:
+        guest = _guest_or_refuse(request.query_params.get("name", ""))
 
         # Each entry is paired with the instant it was taken, because the two
         # sources render their timestamps differently and sorting the
@@ -86,15 +121,12 @@ class Photos(APIView):
             dated.extend(self.hunt_photos())
 
         dated.sort(key=lambda pair: pair[0], reverse=True)
-        photos = [payload for _, payload in dated]
-        return Response(
-            {
-                "photos": photos,
-                "name": guest.name,
-                # The design's "2 of your photos are waiting for approval".
-                "waiting": GalleryPhoto.waiting_for(guest.lookup_key),
-            }
-        )
+        return {
+            "photos": [payload for _, payload in dated],
+            "name": guest.name,
+            # The design's "2 of your photos are waiting for approval".
+            "waiting": GalleryPhoto.waiting_for(guest.lookup_key),
+        }
 
     def hunt_photos(self) -> list[tuple[object, dict]]:
         """
@@ -134,7 +166,11 @@ class Photos(APIView):
         ]
 
     def post(self, request):
-        serializer = UploadSerializer(data=request.data)
+        # The serializer is told who is asking: an admin adding the family's
+        # own photographs is not a guest and is not on the guest list.
+        serializer = UploadSerializer(
+            data=request.data, context={"by_admin": request.user.is_authenticated}
+        )
         serializer.is_valid(raise_exception=True)
         photo = serializer.save()
         return Response(

@@ -176,6 +176,16 @@ export const routes: Routes = [
           import('./features/admin/games/games-config').then((m) => m.AdminGamesConfig),
       },
       {
+        path: 'memories',
+        loadComponent: () =>
+          import('./features/admin/memories/admin-memories').then((m) => m.AdminMemories),
+      },
+      {
+        path: 'gallery',
+        loadComponent: () =>
+          import('./features/admin/gallery/admin-gallery').then((m) => m.AdminGallery),
+      },
+      {
         path: 'qr',
         loadComponent: () => import('./features/admin/qr/qr-cards').then((m) => m.AdminQrCards),
       },

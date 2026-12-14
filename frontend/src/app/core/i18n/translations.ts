@@ -585,6 +585,62 @@ export interface GamesConfigStrings {
   empty: string;
 }
 
+export interface AdminMemoryStrings {
+  title: string;
+  kicker: string;
+  add: string;
+  edit: string;
+  remove: string;
+  confirmRemove: string;
+  empty: string;
+  ageLabel: string;
+  ageLabelSw: string;
+  happenedOn: string;
+  titleEn: string;
+  titleSw: string;
+  captionEn: string;
+  captionSw: string;
+  photo: string;
+  photoHelp: string;
+  replacePhoto: string;
+  published: string;
+  publishedHelp: string;
+  save: string;
+  cancel: string;
+  saving: string;
+  noPhoto: string;
+  draft: string;
+}
+
+export interface AdminGalleryStrings {
+  title: string;
+  kicker: string;
+  all: string;
+  waiting: string;
+  approved: string;
+  rejected: string;
+  albumAll: string;
+  albumFirstYear: string;
+  albumPartyDay: string;
+  addPhotos: string;
+  addedBy: string;
+  uploadName: string;
+  uploadNameHelp: string;
+  uploadAlbum: string;
+  uploading: string;
+  approve: string;
+  reject: string;
+  remove: string;
+  confirmRemove: string;
+  empty: string;
+  openFull: string;
+  huntNote: string;
+  /** The state of one photo, as a word. The pills above carry a count too. */
+  stateWaiting: string;
+  stateApproved: string;
+  stateRejected: string;
+}
+
 export interface Strings {
   langName: string;
   /** `title` carries a `{name}` token, filled from the event row (FR-A5). */
@@ -620,6 +676,8 @@ export interface Strings {
   keepsakes: KeepsakeStrings;
   approvals: ApprovalStrings;
   gamesConfig: GamesConfigStrings;
+  adminMemories: AdminMemoryStrings;
+  adminGallery: AdminGalleryStrings;
   admin: AdminStrings;
 }
 
@@ -1128,6 +1186,59 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       remove: 'Remove',
       confirmRemove: 'Remove this row?',
       empty: 'Nothing here yet.',
+    },
+    adminMemories: {
+      title: 'Memory timeline',
+      kicker: 'Her first year, in order',
+      add: '+ Add a memory',
+      edit: 'Edit',
+      remove: 'Remove',
+      confirmRemove: 'Remove this memory and its photo?',
+      empty: 'No memories yet. The timeline is empty until you add one.',
+      ageLabel: 'Age label (English)',
+      ageLabelSw: 'Age label (Kiswahili)',
+      happenedOn: 'Date',
+      titleEn: 'Title (English)',
+      titleSw: 'Title (Kiswahili)',
+      captionEn: 'Caption (English)',
+      captionSw: 'Caption (Kiswahili)',
+      photo: 'Photo',
+      photoHelp: 'Resized, turned the right way up and stripped of camera metadata.',
+      replacePhoto: 'Choosing a new photo replaces the current one.',
+      published: 'Published',
+      publishedHelp: 'Unpublished memories are only visible here.',
+      save: 'Save',
+      cancel: 'Cancel',
+      saving: 'Saving\u2026',
+      noPhoto: 'No photo',
+      draft: 'Draft',
+    },
+    adminGallery: {
+      title: 'Gallery',
+      kicker: 'Everything guests have sent, and your own',
+      all: 'All \u00b7 {n}',
+      waiting: 'Waiting \u00b7 {n}',
+      approved: 'Approved \u00b7 {n}',
+      rejected: 'Rejected \u00b7 {n}',
+      albumAll: 'Every album',
+      albumFirstYear: 'First year',
+      albumPartyDay: 'Party day',
+      addPhotos: '+ Add photos',
+      addedBy: '{name} \u00b7 {album}',
+      uploadName: 'Add them as',
+      uploadNameHelp: 'Shown under the photo in the gallery.',
+      uploadAlbum: 'Album',
+      uploading: 'Uploading\u2026',
+      approve: 'Approve',
+      reject: 'Reject',
+      remove: 'Delete',
+      confirmRemove: 'Delete this photo for good?',
+      empty: 'Nothing here yet.',
+      openFull: 'Open full size',
+      huntNote: 'Photo-hunt entries are reviewed on the host screen, not here.',
+      stateWaiting: 'Waiting',
+      stateApproved: 'Approved',
+      stateRejected: 'Rejected',
     },
     admin: {
       signInTitle: 'Admin sign-in',
@@ -1719,6 +1830,59 @@ export const TRANSLATIONS: Record<Lang, Strings> = {
       remove: 'Ondoa',
       confirmRemove: 'Ondoa safu hii?',
       empty: 'Hakuna kitu hapa bado.',
+    },
+    adminMemories: {
+      title: 'Kumbukumbu',
+      kicker: 'Mwaka wake wa kwanza, kwa mpangilio',
+      add: '+ Ongeza kumbukumbu',
+      edit: 'Hariri',
+      remove: 'Ondoa',
+      confirmRemove: 'Ondoa kumbukumbu hii na picha yake?',
+      empty: 'Hakuna kumbukumbu bado. Ratiba haina kitu hadi uongeze.',
+      ageLabel: 'Umri (Kiingereza)',
+      ageLabelSw: 'Umri (Kiswahili)',
+      happenedOn: 'Tarehe',
+      titleEn: 'Kichwa (Kiingereza)',
+      titleSw: 'Kichwa (Kiswahili)',
+      captionEn: 'Maelezo (Kiingereza)',
+      captionSw: 'Maelezo (Kiswahili)',
+      photo: 'Picha',
+      photoHelp: 'Inapunguzwa, inageuzwa vizuri na data ya kamera inaondolewa.',
+      replacePhoto: 'Ukichagua picha mpya itachukua nafasi ya ya sasa.',
+      published: 'Imechapishwa',
+      publishedHelp: 'Zisizochapishwa zinaonekana hapa tu.',
+      save: 'Hifadhi',
+      cancel: 'Ghairi',
+      saving: 'Inahifadhi\u2026',
+      noPhoto: 'Hakuna picha',
+      draft: 'Rasimu',
+    },
+    adminGallery: {
+      title: 'Picha',
+      kicker: 'Zote walizotuma wageni, na zako',
+      all: 'Zote \u00b7 {n}',
+      waiting: 'Zinasubiri \u00b7 {n}',
+      approved: 'Zimekubaliwa \u00b7 {n}',
+      rejected: 'Zimekataliwa \u00b7 {n}',
+      albumAll: 'Albamu zote',
+      albumFirstYear: 'Mwaka wa kwanza',
+      albumPartyDay: 'Siku ya sherehe',
+      addPhotos: '+ Ongeza picha',
+      addedBy: '{name} \u00b7 {album}',
+      uploadName: 'Ziongeze kama',
+      uploadNameHelp: 'Jina linaloonekana chini ya picha.',
+      uploadAlbum: 'Albamu',
+      uploading: 'Inapakia\u2026',
+      approve: 'Kubali',
+      reject: 'Kataa',
+      remove: 'Ondoa',
+      confirmRemove: 'Ondoa picha hii kabisa?',
+      empty: 'Hakuna kitu hapa bado.',
+      openFull: 'Fungua ukubwa kamili',
+      huntNote: 'Picha za msako hupitiwa kwenye skrini ya mwenyeji, si hapa.',
+      stateWaiting: 'Inasubiri',
+      stateApproved: 'Imekubaliwa',
+      stateRejected: 'Imekataliwa',
     },
     admin: {
       signInTitle: 'Kuingia kwa msimamizi',

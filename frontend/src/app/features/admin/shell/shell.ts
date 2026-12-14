@@ -56,8 +56,8 @@ export class AdminShell implements OnInit {
         count: () => (this.waiting() ? String(this.waiting()) : ''),
       },
       { label: () => nav.event, path: '/admin/event', count: () => '' },
-      { label: () => nav.memories, path: null, count: () => '' },
-      { label: () => nav.gallery, path: null, count: () => '' },
+      { label: () => nav.memories, path: '/admin/memories', count: () => '' },
+      { label: () => nav.gallery, path: '/admin/gallery', count: () => '' },
       { label: () => nav.games, path: '/admin/games', count: () => '' },
       { label: () => nav.scores, path: null, count: () => '' },
     ];

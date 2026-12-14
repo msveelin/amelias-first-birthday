@@ -103,21 +103,24 @@ reaches the dashboard and never reaches Django. The path is set by
 in `docker/nginx.conf`; locally, where nothing sits in front of Django, it
 stays at `/admin/`.
 
-**The memory timeline and the gallery are managed there, not in the
-dashboard.** Their entries in the dashboard's sidebar are deliberately
-greyed out: the design handoff draws nav entries for them but no screens, so
-none were built. Until that changes:
+**The memory timeline and the gallery are managed in the dashboard**, at
+`/admin/memories` and `/admin/gallery`. The design handoff draws nav entries
+for both and no screens, so for a while they were greyed out and Django's
+admin was the only way in; they are built now and Django's admin is a back
+door rather than the route.
 
 | | |
 |---|---|
-| Add a memory (FR-W5) | `/django-admin/memories/memory/add/` — the photo box runs the upload through the same pipeline a guest's does |
-| Manage gallery photos | `/django-admin/gallery/galleryphoto/` |
-| Approve what guests send | the dashboard's **Approvals** screen, which does work |
-| Add guests so the gallery opens | the dashboard's **Guests** screen |
+| Write the timeline (FR-W5) | **Memories** — both languages side by side, photo upload, publish toggle |
+| Look through uploads and decide | **Gallery** — the photographs as photographs, with Approve, Reject and Delete |
+| Add the family's own photos | **Gallery** — they skip the queue, because you are the person who would approve them |
+| Everything else guests write | **Approvals**, which holds all four kinds in one list |
+| Add guests so the gallery opens to them | **Guests** |
 
 A guest adds their own photographs through `/gallery` after typing a name on
-the guest list — there is no admin upload screen for the gallery because that
-was never the way in.
+the guest list, and those wait for approval. Photo-hunt entries are not in
+the gallery screen: the host reviews them during the game on screen H4, and
+a second place to approve them would be a second answer.
 
 **Only a superuser can open Django's admin.** Every account can sign into the
 dashboard, but `create_user` sets `is_staff = False`, so an account made any

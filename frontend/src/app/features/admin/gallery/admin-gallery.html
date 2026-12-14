@@ -1,0 +1,121 @@
+<section class="agal">
+  <header class="page-head">
+    <div>
+      <span class="page-head__kicker">{{ t().adminGallery.kicker }}</span>
+      <h1>{{ t().adminGallery.title }}</h1>
+    </div>
+    <div class="page-head__tools">
+      @for (pill of pills(); track pill.key) {
+        <button
+          type="button"
+          class="agal__pill"
+          [class.agal__pill--on]="filter() === pill.key"
+          [attr.aria-pressed]="filter() === pill.key"
+          (click)="show(pill.key)">
+          {{ pill.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="agal__bar">
+    <div class="agal__albums">
+      @for (chip of albums; track chip) {
+        <button
+          type="button"
+          class="chip"
+          [class.chip--on]="album() === chip"
+          (click)="pickAlbum(chip)">
+          {{ albumLabel(chip) }}
+        </button>
+      }
+    </div>
+    <span class="agal__note">{{ t().adminGallery.huntNote }}</span>
+  </div>
+
+  <!-- Adding the family's own photographs. These do not wait for approval. -->
+  <div class="card agal__add">
+    <label class="field agal__who">
+      <span class="field__label">{{ t().adminGallery.uploadName }}</span>
+      <input class="field__input" type="text" maxlength="80"
+        [ngModel]="uploadAs()"
+        (ngModelChange)="uploadAs.set($event)" />
+      <span class="field__help">{{ t().adminGallery.uploadNameHelp }}</span>
+    </label>
+
+    <div class="field agal__album">
+      <span class="field__label">{{ t().adminGallery.uploadAlbum }}</span>
+      <div class="agal__albums">
+        @for (chip of uploadAlbums; track chip) {
+          <button
+            type="button"
+            class="chip"
+            [class.chip--on]="uploadAlbum() === chip"
+            (click)="uploadAlbum.set(chip)">
+            {{ albumLabel(chip) }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <button type="button" class="btn btn--primary agal__addbtn"
+      [disabled]="!canUpload()" (click)="addPhotos()">
+      {{ uploading() ? t().adminGallery.uploading : t().adminGallery.addPhotos }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="agal__error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="agal__empty">{{ t().admin.loading }}</p>
+  } @else if (photos().length === 0) {
+    <p class="agal__empty">{{ t().adminGallery.empty }}</p>
+  }
+
+  <div class="agal__grid">
+    @for (photo of photos(); track photo.id) {
+      <article class="gshot">
+        <a class="gshot__frame" [href]="photo.original_url" target="_blank" rel="noopener"
+          [attr.title]="t().adminGallery.openFull">
+          <img class="gshot__img" [src]="photo.thumbnail_url || photo.photo_url"
+            [alt]="photo.caption || photo.author_name" loading="lazy" />
+        </a>
+
+        <div class="gshot__foot">
+          <span class="gshot__by">{{ caption(photo) }}</span>
+
+          <span class="pill"
+            [class.pill--approved]="photo.status === 'approved'"
+            [class.pill--waiting]="photo.status === 'waiting'"
+            [class.pill--retry]="photo.status === 'rejected'">
+            {{ stateLabel(photo) }}
+          </span>
+
+          <div class="gshot__acts">
+            @if (photo.status !== 'approved') {
+              <button type="button" class="btn btn--sage gshot__act"
+                [disabled]="isBusy(photo)" (click)="decide(photo, 'approve')">
+                {{ t().adminGallery.approve }}
+              </button>
+            }
+            @if (photo.status !== 'rejected') {
+              <button type="button" class="btn btn--outline gshot__act"
+                [disabled]="isBusy(photo)" (click)="decide(photo, 'reject')">
+                {{ t().adminGallery.reject }}
+              </button>
+            }
+            <button type="button" class="linkbtn gshot__remove"
+              [disabled]="isBusy(photo)" (click)="remove(photo)">
+              {{ t().adminGallery.remove }}
+            </button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  <input #picker class="agal__picker" type="file" accept="image/*" multiple
+    tabindex="-1" aria-hidden="true" (change)="onPicked($event)" />
+</section>

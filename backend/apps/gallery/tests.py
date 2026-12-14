@@ -245,3 +245,79 @@ class ThePhotoHuntAlbumTests(GalleryTestCase):
         self.entry.save()
         listed = self.client.get(PHOTOS, {"name": "Neema Mushi"}).data
         self.assertLess(listed["photos"][0]["id"], 0)
+
+
+@override_settings(MEDIA_ROOT=MEDIA)
+class TheDashboardsGalleryTests(GalleryTestCase):
+    """
+    The same endpoint, answering an admin instead of a guest.
+
+    The dashboard needs what the guest screen must never show: photographs
+    that nobody has approved yet.
+    """
+
+    def test_an_admin_needs_no_name(self):
+        # A guest without one is refused; this is the whole difference.
+        self.as_admin()
+        response = self.client.get(PHOTOS)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+    def test_an_admin_sees_what_is_still_waiting(self):
+        self.upload()
+        self.as_admin()
+        page = self.client.get(PHOTOS).data
+        self.assertEqual(len(page["photos"]), 1)
+        self.assertEqual(page["photos"][0]["status"], Status.WAITING)
+        self.assertEqual(page["counts"]["waiting"], 1)
+
+    def test_a_guest_still_sees_only_approved(self):
+        self.upload()
+        page = self.client.get(PHOTOS, {"name": "Neema Mushi"}).data
+        self.assertEqual(page["photos"], [])
+
+    def test_the_admins_view_narrows_by_status(self):
+        self.upload()
+        self.upload()
+        GalleryPhoto.objects.first().review("approve")
+        self.as_admin()
+        waiting = self.client.get(PHOTOS, {"status": "waiting"}).data
+        self.assertEqual(len(waiting["photos"]), 1)
+
+    def test_an_admin_can_add_a_photo_without_being_on_the_guest_list(self):
+        # The family putting their own photographs in are not guests, and
+        # making them add themselves to the guest list to do it would be a
+        # strange thing to ask.
+        self.as_admin()
+        response = self.client.post(
+            PHOTOS,
+            {"author_name": "Amelia's family", "album": Album.FIRST_YEAR, "photo": a_photo()},
+            format="multipart",
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        photo = GalleryPhoto.objects.get()
+        self.assertEqual(photo.author_name, "Amelia's family")
+        self.assertIsNone(photo.guest)
+
+    def test_an_admins_upload_does_not_wait_for_an_admin(self):
+        # They are the person who would approve it.
+        self.as_admin()
+        self.client.post(
+            PHOTOS, {"author_name": "Amelia's family", "photo": a_photo()}, format="multipart"
+        )
+        self.assertEqual(GalleryPhoto.objects.get().status, Status.APPROVED)
+
+    def test_a_guests_upload_still_waits_and_still_needs_the_guest_list(self):
+        self.assertEqual(self.upload().status_code, status.HTTP_201_CREATED)
+        self.assertEqual(GalleryPhoto.objects.get().status, Status.WAITING)
+
+        refused = self.upload(name="Not A Guest")
+        self.assertEqual(refused.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(refused.data["code"][0], "name_not_found")
+
+    def test_an_admins_upload_is_not_counted_against_a_guest(self):
+        self.as_admin()
+        self.client.post(
+            PHOTOS, {"author_name": "Amelia's family", "photo": a_photo()}, format="multipart"
+        )
+        self.guest.refresh_from_db()
+        self.assertEqual(self.guest.upload_count, 0)

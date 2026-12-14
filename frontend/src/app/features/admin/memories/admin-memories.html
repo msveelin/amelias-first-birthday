@@ -1,0 +1,151 @@
+<section class="amem">
+  <header class="page-head">
+    <div>
+      <span class="page-head__kicker">{{ t().adminMemories.kicker }}</span>
+      <h1>{{ t().adminMemories.title }}</h1>
+    </div>
+    <div class="page-head__tools">
+      <button type="button" class="btn btn--primary" [disabled]="open()" (click)="add()">
+        {{ t().adminMemories.add }}
+      </button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="amem__error">{{ error() }}</p>
+  }
+
+  @if (open()) {
+    <div class="card amem__form">
+      <div class="amem__grid">
+        <label class="field">
+          <span class="field__label">{{ t().adminMemories.ageLabel }}</span>
+          <input class="field__input" type="text" maxlength="40"
+            [ngModel]="draft().age_label_en"
+            (ngModelChange)="set('age_label_en', $event)" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().adminMemories.ageLabelSw }}</span>
+          <input class="field__input" type="text" maxlength="40"
+            [ngModel]="draft().age_label_sw"
+            (ngModelChange)="set('age_label_sw', $event)" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().adminMemories.happenedOn }}</span>
+          <input class="field__input" type="date"
+            [ngModel]="draft().happened_on"
+            (ngModelChange)="set('happened_on', $event)" />
+        </label>
+
+        <label class="field amem__published">
+          <span class="field__label">{{ t().adminMemories.published }}</span>
+          <input type="checkbox"
+            [checked]="draft().published"
+            (change)="set('published', $any($event.target).checked)" />
+          <span class="field__help">{{ t().adminMemories.publishedHelp }}</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().adminMemories.titleEn }}</span>
+          <input class="field__input" type="text" maxlength="80"
+            [ngModel]="draft().title_en"
+            (ngModelChange)="set('title_en', $event)" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().adminMemories.titleSw }}</span>
+          <input class="field__input" type="text" maxlength="80"
+            [ngModel]="draft().title_sw"
+            (ngModelChange)="set('title_sw', $event)" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().adminMemories.captionEn }}</span>
+          <input class="field__input" type="text" maxlength="160"
+            [ngModel]="draft().caption_en"
+            (ngModelChange)="set('caption_en', $event)" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">{{ t().adminMemories.captionSw }}</span>
+          <input class="field__input" type="text" maxlength="160"
+            [ngModel]="draft().caption_sw"
+            (ngModelChange)="set('caption_sw', $event)" />
+        </label>
+      </div>
+
+      <div class="amem__photo">
+        <button type="button" class="btn btn--outline" (click)="choosePhoto()">
+          {{ t().adminMemories.photo }}
+        </button>
+        @if (chosenName()) {
+          <span class="amem__chosen">{{ chosenName() }}</span>
+        }
+        <span class="field__help">
+          {{ t().adminMemories.photoHelp }}
+          @if (!isNew()) { {{ t().adminMemories.replacePhoto }} }
+        </span>
+      </div>
+
+      <div class="amem__actions">
+        <button type="button" class="btn btn--primary" [disabled]="!canSave()" (click)="save()">
+          {{ saving() ? t().adminMemories.saving : t().adminMemories.save }}
+        </button>
+        <button type="button" class="btn btn--outline" (click)="cancel()">
+          {{ t().adminMemories.cancel }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="amem__empty">{{ t().admin.loading }}</p>
+  } @else if (memories().length === 0) {
+    <p class="amem__empty">{{ t().adminMemories.empty }}</p>
+  }
+
+  <div class="amem__list">
+    @for (memory of memories(); track memory.id) {
+      <article class="mrow" [class.mrow--draft]="!memory.published">
+        <div class="mrow__art">
+          @if (memory.thumbnail_url) {
+            <img class="mrow__img" [src]="memory.thumbnail_url" [alt]="memory.title_en" />
+          } @else {
+            <span class="mrow__nophoto">{{ t().adminMemories.noPhoto }}</span>
+          }
+        </div>
+
+        <div class="mrow__body">
+          <div class="mrow__top">
+            <span class="mrow__age">{{ memory.age_label_en }}</span>
+            <span class="mrow__date">{{ memory.happened_on }}</span>
+            @if (!memory.published) {
+              <span class="pill pill--waiting">{{ t().adminMemories.draft }}</span>
+            }
+          </div>
+          <span class="mrow__title">{{ memory.title_en }}</span>
+          @if (memory.title_sw) {
+            <span class="mrow__sw">{{ memory.title_sw }}</span>
+          }
+          @if (memory.caption_en) {
+            <span class="mrow__caption">{{ memory.caption_en }}</span>
+          }
+        </div>
+
+        <div class="mrow__acts">
+          <button type="button" class="linkbtn" (click)="edit(memory)">
+            {{ t().adminMemories.edit }}
+          </button>
+          <button type="button" class="linkbtn" (click)="remove(memory)">
+            {{ t().adminMemories.remove }}
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+
+  <input #picker class="amem__picker" type="file" accept="image/*"
+    tabindex="-1" aria-hidden="true" (change)="onPicked($event)" />
+</section>
